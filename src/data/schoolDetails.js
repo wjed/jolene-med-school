@@ -9,8 +9,9 @@
 //   free-flow (no traffic). Left out where there is no road route (Hawaii, Puerto Rico).
 // - tuitionResident/tuitionNonresident: first-year tuition + required fees in USD. Health insurance
 //   is not included (schools waive it for students who already have coverage), and neither are
-//   estimated or age-based charges such as e-textbooks or disability insurance. Each cost source's
-//   label says what it covers. "Resident" means a resident of the school's own state.
+//   charges a school lists only as estimates or that vary by student (such as LECOM's e-textbooks and
+//   age-based disability insurance). Each cost source's label says what it covers. "Resident" means a
+//   resident of the school's own state.
 // - coaResident/coaNonresident: the school's published total first-year cost of attendance,
 //   including living costs. Only present when the school publishes one.
 // - costYear: academic year of the tuition figures. coaYear appears only when the cost of attendance
@@ -1561,17 +1562,20 @@ export const SCHOOL_DETAILS = {
     ],
   },
   // Drexel University College of Medicine (MD, Philadelphia, PA)
-  // Location: University City campus (60 N. 36th St.), home of first- and second-year MD students since August 2023.
   115: {
     lat: 39.95, lon: -75.2,
     driveHours: 3.4, driveMiles: 159,
     tuitionResident: 81158, tuitionNonresident: 81158,
+    coaResident: 116945, coaNonresident: 116945,
     costYear: '2026-27',
     usNewsResearch: 'Tier 3', usNewsPrimaryCare: 'Tier 3', usNewsEdition: '2026',
+    childrensHospital: 'St. Christopher\'s Hospital for Children',
+    website: 'https://drexel.edu/medicine/admissions/overview/',
     sources: [
-      { label: 'AAMC Tuition and Student Fees report, 2026-27 (first-year tuition + fees; health insurance not included)', url: 'https://www.aamc.org/data-reports/reporting-tools/report/tuition-and-student-fees-reports' },
+      { label: 'Drexel Central, MD program cost of attendance 2026-27, year 1 (tuition + university, immunization, disability-insurance and AMBOSS fees)', url: 'https://drexel.edu/drexelcentral/cost/med/' },
       { label: 'U.S. News 2026 Best Medical Schools: Research', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/research-rankings' },
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
+      { label: 'Drexel Department of Pediatrics: St. Christopher\'s is a primary academic campus of the College of Medicine', url: 'https://drexel.edu/medicine/about/departments/pediatrics/' },
     ],
   },
   // Geisinger Commonwealth School of Medicine (MD, Scranton, PA)
@@ -1579,12 +1583,16 @@ export const SCHOOL_DETAILS = {
     lat: 41.41, lon: -75.66,
     driveHours: 5.1, driveMiles: 232,
     tuitionResident: 67458, tuitionNonresident: 74620,
+    coaResident: 107910, coaNonresident: 115072,
     costYear: '2026-27',
     usNewsResearch: 'Tier 3', usNewsPrimaryCare: 'Tier 2', usNewsEdition: '2026',
+    childrensHospital: 'Geisinger Janet Weis Children\'s Hospital',
+    website: 'https://www.geisinger.edu/gchs/education/gcsom/admissions-financial-aid',
     sources: [
-      { label: 'AAMC Tuition and Student Fees report, 2026-27 (first-year tuition + fees; health insurance not included)', url: 'https://www.aamc.org/data-reports/reporting-tools/report/tuition-and-student-fees-reports' },
+      { label: 'Geisinger Commonwealth MD cost of attendance 2026-27, year 1 (tuition + student services, technology and disability-insurance fees; resident = Pennsylvania)', url: 'https://www.geisinger.edu/gchs/education/departments/division-enrollment-management/financial-aid/md-program' },
       { label: 'U.S. News 2026 Best Medical Schools: Research', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/research-rankings' },
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
+      { label: 'Geisinger Commonwealth pediatric sub-internship', url: 'https://www.geisinger.edu/gchs/education/departments/visiting-students/pediatric-sub-internship' },
     ],
   },
   // Thomas Jefferson University Sidney Kimmel Medical College (MD, Philadelphia, PA)
@@ -1592,12 +1600,17 @@ export const SCHOOL_DETAILS = {
     lat: 39.95, lon: -75.16,
     driveHours: 3.5, driveMiles: 161,
     tuitionResident: 73104, tuitionNonresident: 73104,
-    costYear: '2026-27',
+    coaResident: 96404, coaNonresident: 96404,
+    costYear: '2026-27', coaYear: '2025-26',
     usNewsResearch: 'Tier 2', usNewsPrimaryCare: 'Tier 2', usNewsEdition: '2026',
+    childrensHospital: 'Nemours Children\'s Hospital (Wilmington, DE)',
+    website: 'https://www.jefferson.edu/academics/colleges-schools-institutes/skmc/admissions.html',
     sources: [
-      { label: 'AAMC Tuition and Student Fees report, 2026-27 (first-year tuition + fees; health insurance not included)', url: 'https://www.aamc.org/data-reports/reporting-tools/report/tuition-and-student-fees-reports' },
+      { label: 'Jefferson tuition and fees 2026-27, Sidney Kimmel Medical College (tuition + IT and library fees)', url: 'https://www.jefferson.edu/tuition-and-financial-aid/tuition-information.html' },
+      { label: 'SKMC cost of attendance 2025-26, first year (latest published; health insurance not included)', url: 'https://www.jefferson.edu/content/dam/academic/tuition-financial-aid/resources/SKMC-2526-COA.pdf' },
       { label: 'U.S. News 2026 Best Medical Schools: Research', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/research-rankings' },
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
+      { label: 'Department of Pediatrics for Nemours Children\'s Health and Sidney Kimmel Medical College', url: 'https://www.jefferson.edu/academics/colleges-schools-institutes/skmc/departments/pediatrics.html' },
     ],
   },
   // Penn State University College of Medicine (MD, Hershey, PA)
@@ -1608,10 +1621,14 @@ export const SCHOOL_DETAILS = {
     costYear: '2026-27',
     usNewsResearch: 'Unranked', usNewsPrimaryCare: 'Unranked', usNewsEdition: '2026',
     usNewsNote: 'Unranked: the school declined to fill out the U.S. News statistical survey.',
+    childrensHospital: 'Penn State Health Golisano Children\'s Hospital',
+    website: 'https://med.psu.edu/education/degree-programs/md-doctor-medicine/apply',
     sources: [
       { label: 'AAMC Tuition and Student Fees report, 2026-27 (first-year tuition + fees; health insurance not included)', url: 'https://www.aamc.org/data-reports/reporting-tools/report/tuition-and-student-fees-reports' },
+      { label: 'Penn State tuition rates effective fall 2026, College of Medicine (confirms the tuition)', url: 'https://tuition.psu.edu/rates-effective-2026-fall-semester-medicine-law-great-valley-school-graduate-professional-studies' },
       { label: 'U.S. News 2026 Best Medical Schools: Research', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/research-rankings' },
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
+      { label: 'Penn State College of Medicine Department of Pediatrics', url: 'https://med.psu.edu/departments-faculty/pediatrics' },
     ],
   },
   // University of Pennsylvania Perelman School of Medicine (MD, Philadelphia, PA)
@@ -1619,13 +1636,17 @@ export const SCHOOL_DETAILS = {
     lat: 39.95, lon: -75.19,
     driveHours: 3.4, driveMiles: 158,
     tuitionResident: 80511, tuitionNonresident: 80511,
+    coaResident: 117173, coaNonresident: 117173,
     costYear: '2026-27',
     usNewsResearch: 'Unranked', usNewsPrimaryCare: 'Unranked', usNewsEdition: '2026',
     usNewsNote: 'Unranked: the school declined to fill out the U.S. News statistical survey.',
+    childrensHospital: 'Children\'s Hospital of Philadelphia',
+    website: 'https://www.med.upenn.edu/admissions/',
     sources: [
-      { label: 'AAMC Tuition and Student Fees report, 2026-27 (first-year tuition + fees; health insurance not included)', url: 'https://www.aamc.org/data-reports/reporting-tools/report/tuition-and-student-fees-reports' },
+      { label: 'Perelman School of Medicine MD student budget 2026-27, year 1 (tuition + general, clinical, technology and disability fees)', url: 'https://www.med.upenn.edu/student/assets/user-content/documents/policies/tuition-2026-27.pdf' },
       { label: 'U.S. News 2026 Best Medical Schools: Research', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/research-rankings' },
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
+      { label: 'Department of Pediatrics at CHOP and Penn\'s Perelman School of Medicine', url: 'https://www.chop.edu/centers-programs/department-pediatrics' },
     ],
   },
   // University of Pittsburgh School of Medicine (MD, Pittsburgh, PA)
@@ -1633,12 +1654,16 @@ export const SCHOOL_DETAILS = {
     lat: 40.44, lon: -79.96,
     driveHours: 4.8, driveMiles: 233,
     tuitionResident: 69256, tuitionNonresident: 76062,
+    coaResident: 103135, coaNonresident: 109941,
     costYear: '2026-27',
     usNewsResearch: 'Tier 1', usNewsPrimaryCare: 'Tier 3', usNewsEdition: '2026',
+    childrensHospital: 'UPMC Children\'s Hospital of Pittsburgh',
+    website: 'https://www.medadmissions.pitt.edu/',
     sources: [
-      { label: 'AAMC Tuition and Student Fees report, 2026-27 (first-year tuition + fees; health insurance not included)', url: 'https://www.aamc.org/data-reports/reporting-tools/report/tuition-and-student-fees-reports' },
+      { label: 'Pitt School of Medicine 2026-27 estimated first-year costs (resident = Pennsylvania)', url: 'https://www.medadmissions.pitt.edu/financial-aid/cost-attendance' },
       { label: 'U.S. News 2026 Best Medical Schools: Research', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/research-rankings' },
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
+      { label: 'Pitt Department of Pediatrics', url: 'https://www.pediatrics.pitt.edu/' },
     ],
   },
   // Temple University Lewis Katz School of Medicine (MD, Philadelphia, PA)
@@ -1648,10 +1673,13 @@ export const SCHOOL_DETAILS = {
     tuitionResident: 62382, tuitionNonresident: 66064,
     costYear: '2026-27',
     usNewsResearch: 'Tier 2', usNewsPrimaryCare: 'Tier 4', usNewsEdition: '2026',
+    childrensHospital: 'St. Christopher\'s Hospital for Children',
+    website: 'https://medicine.temple.edu/education/md-program/how-apply',
     sources: [
       { label: 'AAMC Tuition and Student Fees report, 2026-27 (first-year tuition + fees; health insurance not included)', url: 'https://www.aamc.org/data-reports/reporting-tools/report/tuition-and-student-fees-reports' },
       { label: 'U.S. News 2026 Best Medical Schools: Research', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/research-rankings' },
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
+      { label: 'Temple pediatrics clerkship and sub-internship', url: 'https://medicine.temple.edu/departments-centers/clinical-departments/pediatrics/clerkship-subinternship' },
     ],
   },
   // Universidad Central del Caribe School of Medicine (MD, Bayamón, PR)
@@ -2315,6 +2343,7 @@ export const SCHOOL_DETAILS = {
     driveHours: 18, driveMiles: 957,
     tuitionResident: 43745, tuitionNonresident: 44100,
     costYear: '2026-27',
+    website: 'https://lecom.edu/college-of-osteopathic-medicine/com-entrance-requirements/',
     sources: [
       { label: 'LECOM Bradenton tuition and fees 2026-27 (OMS1 tuition + curriculum, technology, board-prep and student-government fees; leaves out estimated e-textbooks, age-based disability insurance and health insurance)', url: 'https://lecom.edu/college-of-osteopathic-medicine/com-tuition-and-fees/com-bradenton-tuition/' },
     ],
@@ -2357,10 +2386,13 @@ export const SCHOOL_DETAILS = {
   174: {
     lat: 34.05, lon: -84.07,
     driveHours: 11.8, driveMiles: 584,
-    tuitionResident: 66815, tuitionNonresident: 66815,
+    tuitionResident: 68465, tuitionNonresident: 68465,
+    coaResident: 100157, coaNonresident: 100157,
     costYear: '2026-27',
+    website: 'https://www.pcom.edu/do/apply.html',
     sources: [
-      { label: 'AACOM Choose DO Explorer, 2026-27 tuition + annual fees; health insurance not included', url: 'https://aacom.org/detail-pages/com/pcom-georgia' },
+      { label: 'PCOM cost of attendance 2026-27, DO year 1 (tuition + comprehensive fee; one DO budget for all PCOM campuses)', url: 'https://www.pcom.edu/about/departments/financial-aid/costs-of-attendance/' },
+      { label: 'PCOM bursar tuition rates 2026-27', url: 'https://www.pcom.edu/about/departments/bursar/tuition-rates/' },
     ],
   },
   // Idaho College of Osteopathic Medicine (DO, Meridian, ID)
@@ -2668,12 +2700,13 @@ export const SCHOOL_DETAILS = {
   199: {
     lat: 42.13, lon: -80.08,
     driveHours: 7, driveMiles: 358,
-    tuitionResident: 45390, tuitionNonresident: 45390,
+    tuitionResident: 43175, tuitionNonresident: 43175,
     costYear: '2026-27',
     usNewsResearch: 'Unranked', usNewsPrimaryCare: 'Unranked', usNewsEdition: '2026',
     usNewsNote: 'Unranked: the school declined to fill out the U.S. News statistical survey.',
+    website: 'https://lecom.edu/college-of-osteopathic-medicine/com-entrance-requirements/',
     sources: [
-      { label: 'AACOM Choose DO Explorer, 2026-27 tuition + annual fees (Erie rates); health insurance not included', url: 'https://aacom.org/detail-pages/com/lake-erie-college-of-osteopathic-medicine' },
+      { label: 'LECOM Erie tuition and fees 2026-27 (OMS1 tuition + curriculum, technology, board-prep and student-government fees; leaves out estimated e-textbooks, age-based disability insurance and health insurance)', url: 'https://lecom.edu/college-of-osteopathic-medicine/com-tuition-and-fees/com-erie-tuition/' },
       { label: 'U.S. News 2026 Best Medical Schools: Research', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/research-rankings' },
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
@@ -2682,9 +2715,15 @@ export const SCHOOL_DETAILS = {
   200: {
     lat: 40.01, lon: -75.22,
     driveHours: 3.6, driveMiles: 160,
+    tuitionResident: 68465, tuitionNonresident: 68465,
+    coaResident: 100157, coaNonresident: 100157,
+    costYear: '2026-27',
     usNewsResearch: 'Unranked', usNewsPrimaryCare: 'Unranked', usNewsEdition: '2026',
     usNewsNote: 'Unranked: the school declined to fill out the U.S. News statistical survey.',
+    website: 'https://www.pcom.edu/do/apply.html',
     sources: [
+      { label: 'PCOM cost of attendance 2026-27, DO year 1 (tuition + comprehensive fee; one DO budget for all PCOM campuses)', url: 'https://www.pcom.edu/about/departments/financial-aid/costs-of-attendance/' },
+      { label: 'PCOM bursar tuition rates 2026-27', url: 'https://www.pcom.edu/about/departments/bursar/tuition-rates/' },
       { label: 'U.S. News 2026 Best Medical Schools: Research', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/research-rankings' },
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
@@ -2694,10 +2733,11 @@ export const SCHOOL_DETAILS = {
     lat: 40.44, lon: -79.99,
     driveHours: 4.8, driveMiles: 234,
     tuitionResident: 68198, tuitionNonresident: 68198,
-    costYear: '2025-26',
+    costYear: '2026-27',
     usNewsResearch: 'Unranked', usNewsPrimaryCare: 'Unranked', usNewsEdition: '2026',
+    website: 'https://www.duq.edu/academics/colleges-and-schools/college-of-osteopathic-medicine/index.php',
     sources: [
-      { label: 'AACOM Choose DO Explorer, 2025-26 tuition + annual fees; health insurance not included', url: 'https://aacom.org/detail-pages/com/duquesne-university-college-of-osteopathic-medicine' },
+      { label: 'Duquesne tuition and fees 2026-27, College of Osteopathic Medicine (two semesters of tuition + network, technology and administrative fee)', url: 'https://www.duq.edu/admission-and-aid/tuition-and-fees/college-of-osteopathic-medicine.php' },
       { label: 'U.S. News 2026 Best Medical Schools: Research', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/research-rankings' },
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
