@@ -1,20 +1,56 @@
-// Comprehensive U.S. MD/DO school list generated from public accreditation-list sources.
-// Admissions statistics are curated when available in this project; otherwise they are estimates for planning only.
+// U.S. MD (LCME) and DO (COCA) medical schools for MedPredictor.
+// Reviewed 2026-12-12. The school list was checked against the LCME directory of accredited U.S. programs
+// (updated 2026-11-13) and the COCA directory of colleges of osteopathic medicine (Sept 2026).
+//
+// Where gpa / mcat come from (sourceType): the school's own admissions or class-profile page ('school'),
+// then AAMC public data ('aamc'), then AACOM college profiles for DO schools ('aacom'). A third-party
+// compilation is a labeled fallback only ('aggregator'). Schools with nothing sourced keep the old tier
+// placeholder (dataQuality 'estimated', sourceType 'estimate'). Numbers are never interpolated.
+//
+// acceptRate: most schools do not publish how many offers they make, so most values are carried-over
+// estimates (see acceptRateSource) and probably run high: AAMC counts about 1.07M MD applications for
+// about 23K seats. A school-published offers/applicants figure replaces the estimate where one exists.
+//
+// Optional fields (absent means not found; never guessed):
+//   asOf / statsType             which entering class gpa / mcat describe; 'median' or 'mean'
+//   gpaNote                      e.g. when the published GPA is science-only (BCPM)
+//   acceptRateSource             where acceptRate comes from
+//   classStats                   school-published counts: asOf, applications, interviews, offers, matriculants
+//   applications, matriculants,  MD: AAMC FACTS Table A-1, 2025-26 (applications; matriculants; percent of
+//   inStatePercent,              matriculants and of applications from in-state residents). DO: AACOM
+//   inStateApplicantPercent      profile (first-year matriculants and their in-state share).
+//   residencyNote                residency preference or restriction the school publishes
+//   mcatMin / gpaMin             published minimums
+//   requirements                 short plain-text rules: MCAT age, Casper/PREview, citizenship, deadlines
+//   accreditation                set only when not full accreditation (preliminary, provisional,
+//                                pre-accreditation, probation, warning)
+//   formerName, otherSources     previous name; extra pages used [{ label, url }]
+//
+// inStateBonus (a 1.5x boost for residents in scoring) is true when the school publishes a residency
+// preference or is bound by one (Texas public schools), or when a public / state-related school's
+// matriculants are at least 50% in-state, or in-state applicants' odds of matriculating are at least
+// 4x out-of-state applicants' odds: (m / a) / ((100 - m) / (100 - a)) >= 4, with m = inStatePercent
+// and a = inStateApplicantPercent. Private schools are false unless they publish a preference.
+//
+// tier: for MD schools with sourced numbers it follows the MCAT: 521+ -> 1, 517-520 -> 2, 512-516 -> 3,
+// below 512 -> 4. DO schools are 5. Schools without sourced numbers keep their earlier tier.
 
 export const MED_SCHOOL_SOURCE_INFO = {
-  generatedAt: "2026-04-19",
-  schoolListSource: "Wikipedia list of medical schools in the United States, citing LCME and AOA/Choose DO",
-  schoolListUrl: "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States",
+  generatedAt: "2026-12-12",
+  schoolListSource: "LCME directory of accredited U.S. MD programs (updated Nov 13, 2026) and the COCA directory of colleges of osteopathic medicine (Sept 2026)",
+  schoolListUrl: "https://lcme.org/directory/accredited-programs/",
   lcmeUrl: "https://lcme.org/directory/accredited-programs/",
-  aoaUrl: "https://osteopathic.org/about/affiliated-organizations/osteopathic-medical-schools/",
-  aamcFactsUrl: "https://www.aamc.org/data-reports/students-residents/data/facts-applicants-and-matriculants-data",
-  note: "Use MSAR and official school pages to verify school-specific medians, residency preference, prerequisites, and deadlines before applying.",
+  aoaUrl: "https://osteopathic.org/wp-content/uploads/2018/03/colleges-of-osteopathic-medicine.pdf",
+  aamcFactsUrl: "https://www.aamc.org/data-reports/students-residents/data/facts-applicants-and-matriculants",
+  aamcTableA1Url: "https://www.aamc.org/media/86591/download?attachment",
+  aacomProfilesUrl: "https://www.aacom.org/become-a-doctor/prepare-for-medical-school/us-colleges-of-osteopathic-medicine",
+  note: "Each school cites the page its numbers came from (source, sourceUrl, asOf). Most schools do not publish offers, so acceptRate is often an estimate. Check MSAR or Choose DO and each school's admissions page before applying.",
 };
 
 export const MED_SCHOOLS = [
   {
     "id": 1,
-    "name": "University of Alabama at Birmingham School of Medicine",
+    "name": "University of Alabama at Birmingham Marnix E. Heersink School of Medicine",
     "degree": "MD",
     "stateName": "Alabama",
     "state": "AL",
@@ -29,8 +65,15 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 4206,
+    "matriculants": 196,
+    "inStatePercent": 82.1,
+    "inStateApplicantPercent": 13.3,
+    "formerName": "University of Alabama at Birmingham School of Medicine"
   },
   {
     "id": 2,
@@ -49,8 +92,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 1906,
+    "matriculants": 79,
+    "inStatePercent": 93.7,
+    "inStateApplicantPercent": 25.6
   },
   {
     "id": 3,
@@ -69,8 +118,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 7342,
+    "matriculants": 118,
+    "inStatePercent": 71.2,
+    "inStateApplicantPercent": 10.6
   },
   {
     "id": 4,
@@ -89,8 +144,37 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 5831,
+    "matriculants": 130,
+    "inStatePercent": 66.9,
+    "inStateApplicantPercent": 13.1
+  },
+  {
+    "id": 213,
+    "name": "Arizona State University John Shufeldt School of Medicine and Medical Engineering",
+    "degree": "MD",
+    "stateName": "Arizona",
+    "state": "AZ",
+    "city": "Phoenix",
+    "ownership": "Public",
+    "established": 2025,
+    "additionalCampuses": "",
+    "gpa": 3.76,
+    "mcat": 512,
+    "acceptRate": 8.0,
+    "tier": 4,
+    "inStateBonus": false,
+    "pediatricsFocus": 3,
+    "dataQuality": "estimated",
+    "source": "Estimate (tier placeholder; new school, no class stats yet). Listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "accreditation": "LCME Preliminary (initial accreditation 2025)"
   },
   {
     "id": 5,
@@ -109,8 +193,15 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 2,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 2021,
+    "matriculants": 48,
+    "inStatePercent": 31.3,
+    "inStateApplicantPercent": 8.7,
+    "accreditation": "LCME Preliminary (initial accreditation 2024)"
   },
   {
     "id": 6,
@@ -129,8 +220,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 3337,
+    "matriculants": 174,
+    "inStatePercent": 83.3,
+    "inStateApplicantPercent": 9.3
   },
   {
     "id": 7,
@@ -149,8 +246,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 3412,
+    "matriculants": 118,
+    "inStatePercent": 93.2,
+    "inStateApplicantPercent": 69
   },
   {
     "id": 8,
@@ -169,8 +272,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 4630,
+    "matriculants": 130,
+    "inStatePercent": 97.7,
+    "inStateApplicantPercent": 78.7
   },
   {
     "id": 9,
@@ -189,8 +298,15 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 6639,
+    "matriculants": 60,
+    "inStatePercent": 71.7,
+    "inStateApplicantPercent": 37.3,
+    "accreditation": "LCME Provisional (initial accreditation 2022)"
   },
   {
     "id": 10,
@@ -209,8 +325,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 2,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 6596,
+    "matriculants": 49,
+    "inStatePercent": 71.4,
+    "inStateApplicantPercent": 59.8
   },
   {
     "id": 11,
@@ -229,8 +351,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 9612,
+    "matriculants": 120,
+    "inStatePercent": 80.8,
+    "inStateApplicantPercent": 50.4
   },
   {
     "id": 12,
@@ -249,8 +377,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 5642,
+    "matriculants": 176,
+    "inStatePercent": 44.3,
+    "inStateApplicantPercent": 47.9
   },
   {
     "id": 13,
@@ -265,12 +399,18 @@ export const MED_SCHOOLS = [
     "gpa": 3.77,
     "mcat": 520,
     "acceptRate": 2.5,
-    "tier": 1,
+    "tier": 2,
     "inStateBonus": false,
     "pediatricsFocus": 3,
-    "dataQuality": "curated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "dataQuality": "estimated",
+    "source": "Unverified numbers carried over from the earlier list (which cited only Wikipedia); no school or AAMC source found. School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 9793,
+    "matriculants": 90,
+    "inStatePercent": 40,
+    "inStateApplicantPercent": 33.7
   },
   {
     "id": 14,
@@ -289,8 +429,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 8294,
+    "matriculants": 139,
+    "inStatePercent": 97.1,
+    "inStateApplicantPercent": 65
   },
   {
     "id": 15,
@@ -309,8 +455,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 7440,
+    "matriculants": 114,
+    "inStatePercent": 88.6,
+    "inStateApplicantPercent": 71.9
   },
   {
     "id": 16,
@@ -329,8 +481,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 6508,
+    "matriculants": 90,
+    "inStatePercent": 96.7,
+    "inStateApplicantPercent": 75.9
   },
   {
     "id": 17,
@@ -349,8 +507,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 10400,
+    "matriculants": 140,
+    "inStatePercent": 74.3,
+    "inStateApplicantPercent": 53.6
   },
   {
     "id": 18,
@@ -369,8 +533,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 10372,
+    "matriculants": 177,
+    "inStatePercent": 71.8,
+    "inStateApplicantPercent": 46.3
   },
   {
     "id": 19,
@@ -389,8 +559,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 12474,
+    "matriculants": 175,
+    "inStatePercent": 59.4,
+    "inStateApplicantPercent": 43
   },
   {
     "id": 20,
@@ -409,8 +585,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 10405,
+    "matriculants": 181,
+    "inStatePercent": 48.1,
+    "inStateApplicantPercent": 6
   },
   {
     "id": 21,
@@ -429,8 +611,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 5734,
+    "matriculants": 114,
+    "inStatePercent": 68.4,
+    "inStateApplicantPercent": 9
   },
   {
     "id": 22,
@@ -449,8 +637,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 9426,
+    "matriculants": 95,
+    "inStatePercent": 5.3,
+    "inStateApplicantPercent": 4.3
   },
   {
     "id": 23,
@@ -468,9 +662,15 @@ export const MED_SCHOOLS = [
     "tier": 1,
     "inStateBonus": false,
     "pediatricsFocus": 2,
-    "dataQuality": "curated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "dataQuality": "estimated",
+    "source": "Unverified numbers carried over from the earlier list (which cited only Wikipedia); no school or AAMC source found. School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 7352,
+    "matriculants": 104,
+    "inStatePercent": 5.8,
+    "inStateApplicantPercent": 3.7
   },
   {
     "id": 24,
@@ -489,8 +689,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 17194,
+    "matriculants": 130,
+    "inStatePercent": 3.8,
+    "inStateApplicantPercent": 0.5
   },
   {
     "id": 25,
@@ -508,9 +714,15 @@ export const MED_SCHOOLS = [
     "tier": 3,
     "inStateBonus": false,
     "pediatricsFocus": 3,
-    "dataQuality": "curated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "dataQuality": "estimated",
+    "source": "Unverified numbers carried over from the earlier list (which cited only Wikipedia); no school or AAMC source found. School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 14542,
+    "matriculants": 203,
+    "inStatePercent": 3.4,
+    "inStateApplicantPercent": 0.6
   },
   {
     "id": 26,
@@ -529,8 +741,15 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 8908,
+    "matriculants": 128,
+    "inStatePercent": 1.6,
+    "inStateApplicantPercent": 0.6,
+    "accreditation": "LCME Full, on probation"
   },
   {
     "id": 27,
@@ -549,8 +768,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 6013,
+    "matriculants": 121,
+    "inStatePercent": 90.9,
+    "inStateApplicantPercent": 43.3
   },
   {
     "id": 28,
@@ -569,8 +794,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 5612,
+    "matriculants": 136,
+    "inStatePercent": 86.8,
+    "inStateApplicantPercent": 46
   },
   {
     "id": 29,
@@ -589,8 +820,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 4165,
+    "matriculants": 78,
+    "inStatePercent": 71.8,
+    "inStateApplicantPercent": 54.4
   },
   {
     "id": 30,
@@ -609,8 +846,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 6730,
+    "matriculants": 120,
+    "inStatePercent": 97.5,
+    "inStateApplicantPercent": 42.8
   },
   {
     "id": 31,
@@ -629,8 +872,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 9912,
+    "matriculants": 202,
+    "inStatePercent": 37.1,
+    "inStateApplicantPercent": 22.8
   },
   {
     "id": 32,
@@ -649,8 +898,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 5790,
+    "matriculants": 65,
+    "inStatePercent": 73.8,
+    "inStateApplicantPercent": 39
   },
   {
     "id": 33,
@@ -669,8 +924,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 5395,
+    "matriculants": 120,
+    "inStatePercent": 69.2,
+    "inStateApplicantPercent": 46.2
   },
   {
     "id": 34,
@@ -689,8 +950,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 5677,
+    "matriculants": 131,
+    "inStatePercent": 51.1,
+    "inStateApplicantPercent": 43.2
   },
   {
     "id": 35,
@@ -708,9 +975,15 @@ export const MED_SCHOOLS = [
     "tier": 2,
     "inStateBonus": false,
     "pediatricsFocus": 5,
-    "dataQuality": "curated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "dataQuality": "estimated",
+    "source": "Unverified numbers carried over from the earlier list (which cited only Wikipedia); no school or AAMC source found. School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 12671,
+    "matriculants": 136,
+    "inStatePercent": 25,
+    "inStateApplicantPercent": 7.5
   },
   {
     "id": 36,
@@ -729,8 +1002,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 3368,
+    "matriculants": 304,
+    "inStatePercent": 98.7,
+    "inStateApplicantPercent": 40.9
   },
   {
     "id": 37,
@@ -749,8 +1028,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 1246,
+    "matriculants": 176,
+    "inStatePercent": 100,
+    "inStateApplicantPercent": 99.8
   },
   {
     "id": 38,
@@ -769,8 +1054,37 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 2,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 6873,
+    "matriculants": 110,
+    "inStatePercent": 56.4,
+    "inStateApplicantPercent": 12
+  },
+  {
+    "id": 214,
+    "name": "University of Georgia School of Medicine",
+    "degree": "MD",
+    "stateName": "Georgia",
+    "state": "GA",
+    "city": "Athens",
+    "ownership": "Public",
+    "established": 2026,
+    "additionalCampuses": "",
+    "gpa": 3.76,
+    "mcat": 512,
+    "acceptRate": 8.0,
+    "tier": 4,
+    "inStateBonus": false,
+    "pediatricsFocus": 3,
+    "dataQuality": "estimated",
+    "source": "Estimate (tier placeholder; new school, no class stats yet). Listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "accreditation": "LCME Preliminary (initial accreditation 2026)"
   },
   {
     "id": 39,
@@ -789,8 +1103,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 2369,
+    "matriculants": 77,
+    "inStatePercent": 79.2,
+    "inStateApplicantPercent": 8.5
   },
   {
     "id": 40,
@@ -806,11 +1126,17 @@ export const MED_SCHOOLS = [
     "mcat": 512,
     "acceptRate": 8.0,
     "tier": 4,
-    "inStateBonus": true,
+    "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 2889,
+    "matriculants": 64,
+    "inStatePercent": 23.4,
+    "inStateApplicantPercent": 18.9
   },
   {
     "id": 41,
@@ -829,8 +1155,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 11973,
+    "matriculants": 203,
+    "inStatePercent": 43.8,
+    "inStateApplicantPercent": 11.6
   },
   {
     "id": 42,
@@ -849,8 +1181,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 7738,
+    "matriculants": 91,
+    "inStatePercent": 18.7,
+    "inStateApplicantPercent": 11.1
   },
   {
     "id": 43,
@@ -869,8 +1207,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 11273,
+    "matriculants": 302,
+    "inStatePercent": 61.3,
+    "inStateApplicantPercent": 15.7
   },
   {
     "id": 44,
@@ -888,9 +1232,15 @@ export const MED_SCHOOLS = [
     "tier": 4,
     "inStateBonus": false,
     "pediatricsFocus": 3,
-    "dataQuality": "curated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "dataQuality": "estimated",
+    "source": "Unverified numbers carried over from the earlier list (which cited only Wikipedia); no school or AAMC source found. School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 13289,
+    "matriculants": 175,
+    "inStatePercent": 39.4,
+    "inStateApplicantPercent": 11.5
   },
   {
     "id": 45,
@@ -905,12 +1255,18 @@ export const MED_SCHOOLS = [
     "gpa": 3.89,
     "mcat": 521,
     "acceptRate": 5.4,
-    "tier": 2,
+    "tier": 1,
     "inStateBonus": false,
     "pediatricsFocus": 3,
-    "dataQuality": "curated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "dataQuality": "estimated",
+    "source": "Unverified numbers carried over from the earlier list (which cited only Wikipedia); no school or AAMC source found. School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 8610,
+    "matriculants": 140,
+    "inStatePercent": 25.7,
+    "inStateApplicantPercent": 11.4
   },
   {
     "id": 46,
@@ -928,9 +1284,15 @@ export const MED_SCHOOLS = [
     "tier": 4,
     "inStateBonus": false,
     "pediatricsFocus": 5,
-    "dataQuality": "curated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "dataQuality": "estimated",
+    "source": "Unverified numbers carried over from the earlier list (which cited only Wikipedia); no school or AAMC source found. School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 13237,
+    "matriculants": 144,
+    "inStatePercent": 21.5,
+    "inStateApplicantPercent": 10.3
   },
   {
     "id": 47,
@@ -949,8 +1311,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 1218,
+    "matriculants": 80,
+    "inStatePercent": 100,
+    "inStateApplicantPercent": 93.1
   },
   {
     "id": 48,
@@ -969,8 +1337,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 7822,
+    "matriculants": 366,
+    "inStatePercent": 86.6,
+    "inStateApplicantPercent": 8.8
   },
   {
     "id": 49,
@@ -989,8 +1363,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 4527,
+    "matriculants": 153,
+    "inStatePercent": 64.1,
+    "inStateApplicantPercent": 6.5
   },
   {
     "id": 50,
@@ -1009,8 +1389,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 4978,
+    "matriculants": 211,
+    "inStatePercent": 81.5,
+    "inStateApplicantPercent": 8.6
   },
   {
     "id": 51,
@@ -1029,8 +1415,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 5766,
+    "matriculants": 208,
+    "inStatePercent": 75.5,
+    "inStateApplicantPercent": 9.8
   },
   {
     "id": 52,
@@ -1049,8 +1441,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 5317,
+    "matriculants": 168,
+    "inStatePercent": 75,
+    "inStateApplicantPercent": 9
   },
   {
     "id": 53,
@@ -1069,8 +1467,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 2,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 3865,
+    "matriculants": 195,
+    "inStatePercent": 87.7,
+    "inStateApplicantPercent": 16.6
   },
   {
     "id": 54,
@@ -1089,8 +1493,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 2,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 3201,
+    "matriculants": 150,
+    "inStatePercent": 81.3,
+    "inStateApplicantPercent": 18.8
   },
   {
     "id": 55,
@@ -1105,12 +1515,41 @@ export const MED_SCHOOLS = [
     "gpa": 3.68,
     "mcat": 511,
     "acceptRate": 5.8,
-    "tier": 3,
+    "tier": 4,
     "inStateBonus": false,
     "pediatricsFocus": 3,
-    "dataQuality": "curated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "dataQuality": "estimated",
+    "source": "Unverified numbers carried over from the earlier list (which cited only Wikipedia); no school or AAMC source found. School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 13814,
+    "matriculants": 190,
+    "inStatePercent": 15.3,
+    "inStateApplicantPercent": 2.9
+  },
+  {
+    "id": 215,
+    "name": "Xavier Ochsner College of Medicine",
+    "degree": "MD",
+    "stateName": "Louisiana",
+    "state": "LA",
+    "city": "New Orleans",
+    "ownership": "Private",
+    "established": 2026,
+    "additionalCampuses": "",
+    "gpa": 3.78,
+    "mcat": 513,
+    "acceptRate": 6.5,
+    "tier": 4,
+    "inStateBonus": false,
+    "pediatricsFocus": 3,
+    "dataQuality": "estimated",
+    "source": "Estimate (tier placeholder; new school, no class stats yet). Listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "accreditation": "LCME Preliminary (initial accreditation 2026)"
   },
   {
     "id": 56,
@@ -1128,9 +1567,15 @@ export const MED_SCHOOLS = [
     "tier": 1,
     "inStateBonus": false,
     "pediatricsFocus": 5,
-    "dataQuality": "curated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "dataQuality": "estimated",
+    "source": "Unverified numbers carried over from the earlier list (which cited only Wikipedia); no school or AAMC source found. School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 8057,
+    "matriculants": 118,
+    "inStatePercent": 7.6,
+    "inStateApplicantPercent": 6.4
   },
   {
     "id": 57,
@@ -1148,9 +1593,15 @@ export const MED_SCHOOLS = [
     "tier": 3,
     "inStateBonus": true,
     "pediatricsFocus": 3,
-    "dataQuality": "curated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "dataQuality": "estimated",
+    "source": "Unverified numbers carried over from the earlier list (which cited only Wikipedia); no school or AAMC source found. School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 7186,
+    "matriculants": 171,
+    "inStatePercent": 69,
+    "inStateApplicantPercent": 15.2
   },
   {
     "id": 58,
@@ -1169,8 +1620,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 2238,
+    "matriculants": 177,
+    "inStatePercent": 10.7,
+    "inStateApplicantPercent": 8.5
   },
   {
     "id": 59,
@@ -1189,8 +1646,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 11429,
+    "matriculants": 138,
+    "inStatePercent": 32.6,
+    "inStateApplicantPercent": 8.6
   },
   {
     "id": 60,
@@ -1208,13 +1671,19 @@ export const MED_SCHOOLS = [
     "tier": 1,
     "inStateBonus": false,
     "pediatricsFocus": 2,
-    "dataQuality": "curated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "dataQuality": "estimated",
+    "source": "Unverified numbers carried over from the earlier list (which cited only Wikipedia); no school or AAMC source found. School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 8275,
+    "matriculants": 165,
+    "inStatePercent": 15.2,
+    "inStateApplicantPercent": 8.3
   },
   {
     "id": 61,
-    "name": "University of Massachusetts Chan Medical School",
+    "name": "University of Massachusetts T.H. Chan School of Medicine",
     "degree": "MD",
     "stateName": "Massachusetts",
     "state": "MA",
@@ -1229,8 +1698,15 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 5630,
+    "matriculants": 233,
+    "inStatePercent": 61.4,
+    "inStateApplicantPercent": 20.3,
+    "formerName": "University of Massachusetts Chan Medical School"
   },
   {
     "id": 62,
@@ -1245,16 +1721,22 @@ export const MED_SCHOOLS = [
     "gpa": 3.7,
     "mcat": 513,
     "acceptRate": 7.4,
-    "tier": 4,
+    "tier": 3,
     "inStateBonus": false,
     "pediatricsFocus": 3,
-    "dataQuality": "curated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "dataQuality": "estimated",
+    "source": "Unverified numbers carried over from the earlier list (which cited only Wikipedia); no school or AAMC source found. School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 15455,
+    "matriculants": 204,
+    "inStatePercent": 26,
+    "inStateApplicantPercent": 7.4
   },
   {
     "id": 63,
-    "name": "Central Michigan University College of Medicine",
+    "name": "Covenant HealthCare College of Medicine at Central Michigan University",
     "degree": "MD",
     "stateName": "Michigan",
     "state": "MI",
@@ -1269,8 +1751,15 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 8513,
+    "matriculants": 104,
+    "inStatePercent": 82.7,
+    "inStateApplicantPercent": 16.3,
+    "formerName": "Central Michigan University College of Medicine"
   },
   {
     "id": 64,
@@ -1285,12 +1774,18 @@ export const MED_SCHOOLS = [
     "gpa": 3.79,
     "mcat": 515,
     "acceptRate": 7.5,
-    "tier": 2,
-    "inStateBonus": true,
+    "tier": 3,
+    "inStateBonus": false,
     "pediatricsFocus": 3,
-    "dataQuality": "curated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "dataQuality": "estimated",
+    "source": "Unverified numbers carried over from the earlier list (which cited only Wikipedia); no school or AAMC source found. School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 10277,
+    "matriculants": 168,
+    "inStatePercent": 32.1,
+    "inStateApplicantPercent": 11.6
   },
   {
     "id": 65,
@@ -1309,8 +1804,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 8296,
+    "matriculants": 193,
+    "inStatePercent": 72,
+    "inStateApplicantPercent": 18.9
   },
   {
     "id": 66,
@@ -1329,8 +1830,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 7492,
+    "matriculants": 124,
+    "inStatePercent": 62.1,
+    "inStateApplicantPercent": 19.3
   },
   {
     "id": 67,
@@ -1349,8 +1856,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 10438,
+    "matriculants": 299,
+    "inStatePercent": 71.6,
+    "inStateApplicantPercent": 16.1
   },
   {
     "id": 68,
@@ -1369,8 +1882,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 5897,
+    "matriculants": 86,
+    "inStatePercent": 48.8,
+    "inStateApplicantPercent": 21.6
   },
   {
     "id": 69,
@@ -1385,12 +1904,18 @@ export const MED_SCHOOLS = [
     "gpa": 3.91,
     "mcat": 521,
     "acceptRate": 2.1,
-    "tier": 2,
+    "tier": 1,
     "inStateBonus": false,
     "pediatricsFocus": 5,
-    "dataQuality": "curated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "dataQuality": "estimated",
+    "source": "Unverified numbers carried over from the earlier list (which cited only Wikipedia); no school or AAMC source found. School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 5920,
+    "matriculants": 109,
+    "inStatePercent": 6.4,
+    "inStateApplicantPercent": 5.3
   },
   {
     "id": 70,
@@ -1409,8 +1934,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 6843,
+    "matriculants": 264,
+    "inStatePercent": 85.6,
+    "inStateApplicantPercent": 12.9
   },
   {
     "id": 71,
@@ -1429,8 +1960,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 3677,
+    "matriculants": 136,
+    "inStatePercent": 85.3,
+    "inStateApplicantPercent": 15.4
   },
   {
     "id": 72,
@@ -1449,8 +1986,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 1589,
+    "matriculants": 134,
+    "inStatePercent": 60.4,
+    "inStateApplicantPercent": 19.8
   },
   {
     "id": 73,
@@ -1469,8 +2012,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 6672,
+    "matriculants": 174,
+    "inStatePercent": 29.3,
+    "inStateApplicantPercent": 6
   },
   {
     "id": 74,
@@ -1489,8 +2038,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 6138,
+    "matriculants": 123,
+    "inStatePercent": 8.9,
+    "inStateApplicantPercent": 4.7
   },
   {
     "id": 75,
@@ -1509,8 +2064,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 326,
+    "matriculants": 170,
+    "inStatePercent": 100,
+    "inStateApplicantPercent": 99.4
   },
   {
     "id": 76,
@@ -1528,9 +2089,15 @@ export const MED_SCHOOLS = [
     "tier": 4,
     "inStateBonus": false,
     "pediatricsFocus": 3,
-    "dataQuality": "curated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "dataQuality": "estimated",
+    "source": "Unverified numbers carried over from the earlier list (which cited only Wikipedia); no school or AAMC source found. School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 6162,
+    "matriculants": 250,
+    "inStatePercent": 4,
+    "inStateApplicantPercent": 2.9
   },
   {
     "id": 77,
@@ -1549,8 +2116,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 2311,
+    "matriculants": 142,
+    "inStatePercent": 84.5,
+    "inStateApplicantPercent": 13.2
   },
   {
     "id": 78,
@@ -1569,8 +2142,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 2382,
+    "matriculants": 72,
+    "inStatePercent": 65.3,
+    "inStateApplicantPercent": 10.7
   },
   {
     "id": 79,
@@ -1589,8 +2168,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 2375,
+    "matriculants": 66,
+    "inStatePercent": 74.2,
+    "inStateApplicantPercent": 10
   },
   {
     "id": 80,
@@ -1609,8 +2194,15 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 792,
+    "matriculants": 64,
+    "inStatePercent": 18.8,
+    "inStateApplicantPercent": 15.5,
+    "accreditation": "LCME Preliminary (initial accreditation 2025)"
   },
   {
     "id": 81,
@@ -1629,8 +2221,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 10330,
+    "matriculants": 96,
+    "inStatePercent": 4.2,
+    "inStateApplicantPercent": 1
   },
   {
     "id": 82,
@@ -1648,9 +2246,15 @@ export const MED_SCHOOLS = [
     "tier": 4,
     "inStateBonus": true,
     "pediatricsFocus": 3,
-    "dataQuality": "curated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "dataQuality": "estimated",
+    "source": "Unverified numbers carried over from the earlier list (which cited only Wikipedia); no school or AAMC source found. School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 4619,
+    "matriculants": 118,
+    "inStatePercent": 72,
+    "inStateApplicantPercent": 28.7
   },
   {
     "id": 83,
@@ -1668,9 +2272,15 @@ export const MED_SCHOOLS = [
     "tier": 4,
     "inStateBonus": false,
     "pediatricsFocus": 2,
-    "dataQuality": "curated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "dataQuality": "estimated",
+    "source": "Unverified numbers carried over from the earlier list (which cited only Wikipedia); no school or AAMC source found. School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 5708,
+    "matriculants": 166,
+    "inStatePercent": 58.4,
+    "inStateApplicantPercent": 21.6
   },
   {
     "id": 84,
@@ -1689,8 +2299,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 2,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 6479,
+    "matriculants": 174,
+    "inStatePercent": 83.3,
+    "inStateApplicantPercent": 24.2
   },
   {
     "id": 85,
@@ -1709,8 +2325,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 2,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 5112,
+    "matriculants": 165,
+    "inStatePercent": 72.1,
+    "inStateApplicantPercent": 29.7
   },
   {
     "id": 86,
@@ -1729,8 +2351,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 1719,
+    "matriculants": 103,
+    "inStatePercent": 78.6,
+    "inStateApplicantPercent": 11.5
   },
   {
     "id": 87,
@@ -1748,9 +2376,15 @@ export const MED_SCHOOLS = [
     "tier": 4,
     "inStateBonus": false,
     "pediatricsFocus": 3,
-    "dataQuality": "curated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "dataQuality": "estimated",
+    "source": "Unverified numbers carried over from the earlier list (which cited only Wikipedia); no school or AAMC source found. School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 14157,
+    "matriculants": 141,
+    "inStatePercent": 33.3,
+    "inStateApplicantPercent": 14.6
   },
   {
     "id": 88,
@@ -1769,8 +2403,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 6264,
+    "matriculants": 186,
+    "inStatePercent": 91.4,
+    "inStateApplicantPercent": 34.6
   },
   {
     "id": 89,
@@ -1789,8 +2429,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 59,
+    "matriculants": 59,
+    "inStatePercent": 98.3,
+    "inStateApplicantPercent": 98.3
   },
   {
     "id": 90,
@@ -1809,8 +2455,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 7490,
+    "matriculants": 197,
+    "inStatePercent": 84.3,
+    "inStateApplicantPercent": 33.4
   },
   {
     "id": 91,
@@ -1828,9 +2480,15 @@ export const MED_SCHOOLS = [
     "tier": 1,
     "inStateBonus": false,
     "pediatricsFocus": 3,
-    "dataQuality": "curated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "dataQuality": "estimated",
+    "source": "Unverified numbers carried over from the earlier list (which cited only Wikipedia); no school or AAMC source found. School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 7677,
+    "matriculants": 138,
+    "inStatePercent": 11.6,
+    "inStateApplicantPercent": 15.3
   },
   {
     "id": 92,
@@ -1849,8 +2507,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 5,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 8599,
+    "matriculants": 106,
+    "inStatePercent": 33,
+    "inStateApplicantPercent": 16.6
   },
   {
     "id": 93,
@@ -1869,8 +2533,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 14035,
+    "matriculants": 148,
+    "inStatePercent": 47.3,
+    "inStateApplicantPercent": 15
   },
   {
     "id": 94,
@@ -1885,12 +2555,18 @@ export const MED_SCHOOLS = [
     "gpa": 3.84,
     "mcat": 521,
     "acceptRate": 4.8,
-    "tier": 2,
+    "tier": 1,
     "inStateBonus": false,
     "pediatricsFocus": 2,
-    "dataQuality": "curated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "dataQuality": "estimated",
+    "source": "Unverified numbers carried over from the earlier list (which cited only Wikipedia); no school or AAMC source found. School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 9551,
+    "matriculants": 128,
+    "inStatePercent": 26.6,
+    "inStateApplicantPercent": 16.9
   },
   {
     "id": 95,
@@ -1909,8 +2585,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 8385,
+    "matriculants": 99,
+    "inStatePercent": 21.2,
+    "inStateApplicantPercent": 14
   },
   {
     "id": 96,
@@ -1929,8 +2611,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 4738,
+    "matriculants": 24,
+    "inStatePercent": 62.5,
+    "inStateApplicantPercent": 24.6
   },
   {
     "id": 97,
@@ -1949,8 +2637,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 9525,
+    "matriculants": 233,
+    "inStatePercent": 60.1,
+    "inStateApplicantPercent": 21.6
   },
   {
     "id": 98,
@@ -1969,8 +2663,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 5689,
+    "matriculants": 141,
+    "inStatePercent": 86.5,
+    "inStateApplicantPercent": 37.1
   },
   {
     "id": 99,
@@ -1989,12 +2689,18 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 5891,
+    "matriculants": 103,
+    "inStatePercent": 27.2,
+    "inStateApplicantPercent": 21.8
   },
   {
     "id": 100,
-    "name": "State University of New York Upstate Medical University Norton College of Medicine",
+    "name": "State University of New York Upstate Medical University Alan and Marlene Norton College of Medicine",
     "degree": "MD",
     "stateName": "New York",
     "state": "NY",
@@ -2009,8 +2715,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 6198,
+    "matriculants": 182,
+    "inStatePercent": 75.8,
+    "inStateApplicantPercent": 36.1
   },
   {
     "id": 101,
@@ -2029,8 +2741,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 2,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 5368,
+    "matriculants": 104,
+    "inStatePercent": 57.7,
+    "inStateApplicantPercent": 30.4
   },
   {
     "id": 102,
@@ -2048,9 +2766,15 @@ export const MED_SCHOOLS = [
     "tier": 1,
     "inStateBonus": false,
     "pediatricsFocus": 3,
-    "dataQuality": "curated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "dataQuality": "estimated",
+    "source": "Unverified numbers carried over from the earlier list (which cited only Wikipedia); no school or AAMC source found. School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 9234,
+    "matriculants": 123,
+    "inStatePercent": 15.4,
+    "inStateApplicantPercent": 7.7
   },
   {
     "id": 103,
@@ -2069,8 +2793,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 2267,
+    "matriculants": 91,
+    "inStatePercent": 100,
+    "inStateApplicantPercent": 47.5
   },
   {
     "id": 104,
@@ -2089,8 +2819,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 6264,
+    "matriculants": 229,
+    "inStatePercent": 83.4,
+    "inStateApplicantPercent": 18.1
   },
   {
     "id": 105,
@@ -2109,8 +2845,37 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 2,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 12800,
+    "matriculants": 194,
+    "inStatePercent": 25.3,
+    "inStateApplicantPercent": 8
+  },
+  {
+    "id": 216,
+    "name": "Methodist University Cape Fear Valley Health School of Medicine",
+    "degree": "MD",
+    "stateName": "North Carolina",
+    "state": "NC",
+    "city": "Fayetteville",
+    "ownership": "Private",
+    "established": 2025,
+    "additionalCampuses": "",
+    "gpa": 3.78,
+    "mcat": 513,
+    "acceptRate": 6.5,
+    "tier": 4,
+    "inStateBonus": false,
+    "pediatricsFocus": 3,
+    "dataQuality": "estimated",
+    "source": "Estimate (tier placeholder; new school, no class stats yet). Listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "accreditation": "LCME Preliminary (initial accreditation 2025)"
   },
   {
     "id": 106,
@@ -2129,8 +2894,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 1864,
+    "matriculants": 75,
+    "inStatePercent": 64,
+    "inStateApplicantPercent": 5.8
   },
   {
     "id": 107,
@@ -2148,9 +2919,15 @@ export const MED_SCHOOLS = [
     "tier": 3,
     "inStateBonus": false,
     "pediatricsFocus": 3,
-    "dataQuality": "curated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "dataQuality": "estimated",
+    "source": "Unverified numbers carried over from the earlier list (which cited only Wikipedia); no school or AAMC source found. School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 9454,
+    "matriculants": 216,
+    "inStatePercent": 15.3,
+    "inStateApplicantPercent": 8.4
   },
   {
     "id": 108,
@@ -2169,8 +2946,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 6636,
+    "matriculants": 175,
+    "inStatePercent": 62.9,
+    "inStateApplicantPercent": 17.1
   },
   {
     "id": 109,
@@ -2189,8 +2972,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 4883,
+    "matriculants": 197,
+    "inStatePercent": 81.2,
+    "inStateApplicantPercent": 23.2
   },
   {
     "id": 110,
@@ -2208,9 +2997,15 @@ export const MED_SCHOOLS = [
     "tier": 3,
     "inStateBonus": true,
     "pediatricsFocus": 3,
-    "dataQuality": "curated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "dataQuality": "estimated",
+    "source": "Unverified numbers carried over from the earlier list (which cited only Wikipedia); no school or AAMC source found. School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 8685,
+    "matriculants": 211,
+    "inStatePercent": 57.8,
+    "inStateApplicantPercent": 13.7
   },
   {
     "id": 111,
@@ -2229,8 +3024,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 6637,
+    "matriculants": 175,
+    "inStatePercent": 63.4,
+    "inStateApplicantPercent": 17.6
   },
   {
     "id": 112,
@@ -2249,8 +3050,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 5986,
+    "matriculants": 128,
+    "inStatePercent": 71.9,
+    "inStateApplicantPercent": 19
   },
   {
     "id": 113,
@@ -2269,8 +3076,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 2590,
+    "matriculants": 202,
+    "inStatePercent": 55,
+    "inStateApplicantPercent": 13.1
   },
   {
     "id": 114,
@@ -2289,8 +3102,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 7114,
+    "matriculants": 150,
+    "inStatePercent": 76,
+    "inStateApplicantPercent": 6.6
   },
   {
     "id": 115,
@@ -2302,15 +3121,35 @@ export const MED_SCHOOLS = [
     "ownership": "Private",
     "established": 1848,
     "additionalCampuses": "Chester, Pennsylvania York, Pennsylvania Abington Township, Pennsylvania Pittsburgh, Pennsylvania West Reading, Pennsylvania",
-    "gpa": 3.74,
+    "gpa": 3.79,
     "mcat": 512,
     "acceptRate": 8.7,
-    "tier": 4,
+    "tier": 3,
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "curated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Drexel University College of Medicine: medical student demographics (Class of 2030)",
+    "sourceUrl": "https://drexel.edu/medicine/academics/md-program/md-program-admissions/medical-student-demographics/",
+    "sourceType": "school",
+    "asOf": "Class entering 2026 (Class of 2030)",
+    "statsType": "mean",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "classStats": {
+      "asOf": "Class entering 2026 (18,000+ applicants)",
+      "interviews": 1356,
+      "matriculants": 305
+    },
+    "applications": 16547,
+    "matriculants": 305,
+    "inStatePercent": 14.8,
+    "inStateApplicantPercent": 6.9,
+    "requirements": "U.S. citizens or permanent residents only. MCATs no older than three years (2024 or later for the 2027 cycle), taken by December 2026. Secondary application ($120) and all materials due January 1. Early Decision deadline August 30.",
+    "otherSources": [
+      {
+        "label": "Drexel MD application process",
+        "url": "https://drexel.edu/medicine/academics/md-program/md-program-admissions/application-process/"
+      }
+    ]
   },
   {
     "id": 116,
@@ -2322,19 +3161,38 @@ export const MED_SCHOOLS = [
     "ownership": "Private",
     "established": 2008,
     "additionalCampuses": "Wilkes-Barre, Pennsylvania Sayre, Pennsylvania Danville, Pennsylvania Atlantic City, New Jersey Lewistown, Pennsylvania",
-    "gpa": 3.78,
-    "mcat": 513,
+    "gpa": 3.87,
+    "mcat": 514.03,
     "acceptRate": 6.5,
-    "tier": 4,
+    "tier": 3,
     "inStateBonus": false,
     "pediatricsFocus": 2,
-    "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "dataQuality": "curated",
+    "source": "Geisinger Commonwealth School of Medicine: MD class profile (Class of 2030)",
+    "sourceUrl": "https://www.geisinger.edu/gchs/education/gcsom/admissions-financial-aid/md-class-profile",
+    "sourceType": "school",
+    "asOf": "Class entering 2026 (Class of 2030)",
+    "statsType": "mean",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "classStats": {
+      "asOf": "Class entering 2026 (81 of 126 are Pennsylvania residents)",
+      "matriculants": 126
+    },
+    "applications": 6964,
+    "matriculants": 124,
+    "inStatePercent": 73.4,
+    "inStateApplicantPercent": 13.7,
+    "requirements": "U.S. citizens or permanent residents only. Bachelor's degree from an accredited U.S. or Canadian school. The 2026-27 cycle accepts MCATs taken June 2023 through September 2026. Online coursework not accepted (COVID-era exceptions).",
+    "otherSources": [
+      {
+        "label": "Geisinger Commonwealth admission requirements",
+        "url": "https://www.geisinger.edu/gchs/education/gcsom/admissions-financial-aid/admissions-requirements"
+      }
+    ]
   },
   {
     "id": 117,
-    "name": "Thomas Jefferson University Sidney Kimmel Medical College",
+    "name": "Sidney Kimmel Medical College at Thomas Jefferson University",
     "degree": "MD",
     "stateName": "Pennsylvania",
     "state": "PA",
@@ -2342,15 +3200,28 @@ export const MED_SCHOOLS = [
     "ownership": "Private",
     "established": 1824,
     "additionalCampuses": "",
-    "gpa": 3.78,
-    "mcat": 513,
+    "gpa": 3.8,
+    "mcat": 514,
     "acceptRate": 6.5,
-    "tier": 4,
+    "tier": 3,
     "inStateBonus": false,
     "pediatricsFocus": 5,
-    "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "dataQuality": "curated",
+    "source": "Sidney Kimmel Medical College admissions: selection factors (2026 entering class profile)",
+    "sourceUrl": "https://www.jefferson.edu/academics/colleges-schools-institutes/skmc/admissions/selection-factors.html",
+    "sourceType": "school",
+    "asOf": "Class entering 2026",
+    "statsType": "mean",
+    "gpaNote": "Published GPA is the science (BCPM) average; the page gives no overall GPA.",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "classStats": {
+      "asOf": "Class entering 2026",
+      "applications": 13758
+    },
+    "applications": 12033,
+    "matriculants": 286,
+    "inStatePercent": 30.4,
+    "inStateApplicantPercent": 9.5
   },
   {
     "id": 118,
@@ -2362,19 +3233,44 @@ export const MED_SCHOOLS = [
     "ownership": "State-related",
     "established": 1967,
     "additionalCampuses": "State College, Pennsylvania",
-    "gpa": 3.78,
-    "mcat": 513,
+    "gpa": 3.75,
+    "mcat": 511,
     "acceptRate": 6.5,
     "tier": 4,
-    "inStateBonus": false,
+    "inStateBonus": true,
     "pediatricsFocus": 5,
-    "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "dataQuality": "curated",
+    "source": "Third-party: Shemmassian Consulting, 'Average GPA and MCAT Score for Every Medical School' (school-reported averages; Penn State publishes no class GPA/MCAT)",
+    "sourceUrl": "https://www.shemmassianconsulting.com/blog/average-gpa-and-mcat-score-for-every-medical-school",
+    "sourceType": "aggregator",
+    "asOf": "Year not stated (third-party compilation, read Dec 2026)",
+    "statsType": "mean",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "classStats": {
+      "asOf": "Class entering 2025 (45% Pennsylvania residents)",
+      "applications": 11207,
+      "interviews": 617,
+      "matriculants": 150
+    },
+    "applications": 14288,
+    "matriculants": 150,
+    "inStatePercent": 43.3,
+    "inStateApplicantPercent": 8.3,
+    "requirements": "MCAT must be from the three years before matriculation (2024 or later for the class entering 2027). Bachelor's degree from an accredited U.S. or Canadian school required.",
+    "otherSources": [
+      {
+        "label": "Penn State College of Medicine: MD class profiles",
+        "url": "https://med.psu.edu/education/degree-programs/md-doctor-medicine/class-profiles"
+      },
+      {
+        "label": "Penn State College of Medicine: admission requirements",
+        "url": "https://med.psu.edu/education/degree-programs/md-doctor-medicine/apply/requirements"
+      }
+    ]
   },
   {
     "id": 119,
-    "name": "University of Pennsylvania Perelman School of Medicine",
+    "name": "Raymond and Ruth Perelman School of Medicine at the University of Pennsylvania",
     "degree": "MD",
     "stateName": "Pennsylvania",
     "state": "PA",
@@ -2382,15 +3278,27 @@ export const MED_SCHOOLS = [
     "ownership": "Private",
     "established": 1765,
     "additionalCampuses": "",
-    "gpa": 3.9,
-    "mcat": 523,
+    "gpa": 3.98,
+    "mcat": 522,
     "acceptRate": 3.9,
     "tier": 1,
     "inStateBonus": false,
     "pediatricsFocus": 5,
     "dataQuality": "curated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Penn Medicine MD admissions: 2026-27 entering class profile",
+    "sourceUrl": "https://www.med.upenn.edu/admissions/entering-class-profile",
+    "sourceType": "school",
+    "asOf": "Class entering 2026 (AY 2026-27)",
+    "statsType": "median",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "classStats": {
+      "asOf": "Class entering 2026 (MD and MD/PhD)",
+      "matriculants": 154
+    },
+    "applications": 7097,
+    "matriculants": 153,
+    "inStatePercent": 11.8,
+    "inStateApplicantPercent": 8.4
   },
   {
     "id": 120,
@@ -2402,35 +3310,65 @@ export const MED_SCHOOLS = [
     "ownership": "State-related",
     "established": 1886,
     "additionalCampuses": "",
-    "gpa": 3.72,
-    "mcat": 515,
-    "acceptRate": 6.4,
-    "tier": 3,
-    "inStateBonus": false,
+    "gpa": 3.97,
+    "mcat": 521,
+    "acceptRate": 3.4,
+    "tier": 1,
+    "inStateBonus": true,
     "pediatricsFocus": 5,
     "dataQuality": "curated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "University of Pittsburgh School of Medicine admissions: class profile (2026)",
+    "sourceUrl": "https://medadmissions.pitt.edu/admissions/who-we-are/class-profile",
+    "sourceType": "school",
+    "asOf": "Class entering 2026 (Class of 2030)",
+    "statsType": "median",
+    "acceptRateSource": "School: 404 offers / 11,844 applicants (class entering 2026)",
+    "classStats": {
+      "asOf": "Class entering 2026 (28% in-state)",
+      "applications": 11844,
+      "interviews": 815,
+      "offers": 404,
+      "matriculants": 149
+    },
+    "applications": 11887,
+    "matriculants": 151,
+    "inStatePercent": 31.8,
+    "inStateApplicantPercent": 8.7
   },
   {
     "id": 121,
-    "name": "Temple University Lewis Katz School of Medicine",
+    "name": "Lewis Katz School of Medicine at Temple University",
     "degree": "MD",
     "stateName": "Pennsylvania",
     "state": "PA",
     "city": "Philadelphia",
-    "ownership": "Private",
+    "ownership": "State-related",
     "established": 1901,
     "additionalCampuses": "Bethlehem, Pennsylvania",
-    "gpa": 3.69,
-    "mcat": 512,
+    "gpa": 3.7,
+    "mcat": 510,
     "acceptRate": 8.1,
     "tier": 4,
-    "inStateBonus": false,
+    "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "curated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Third-party: Shemmassian Consulting, 'Average GPA and MCAT Score for Every Medical School' (school-reported averages; Temple's site publishes no class GPA/MCAT)",
+    "sourceUrl": "https://www.shemmassianconsulting.com/blog/average-gpa-and-mcat-score-for-every-medical-school",
+    "sourceType": "aggregator",
+    "asOf": "Year not stated (third-party compilation, read Dec 2026)",
+    "statsType": "mean",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 14278,
+    "matriculants": 227,
+    "inStatePercent": 41.4,
+    "inStateApplicantPercent": 8.2,
+    "requirements": "U.S. citizens, permanent residents, refugees or asylees only. MCAT within three years of matriculation and by September of the application year (2024 through September 2026 for entering 2027). Casper required; PREview and Duet not used. AMCAS deadline December 15; supplemental materials January 15. Prefers 90+ semester hours from a U.S. or Canadian school.",
+    "otherSources": [
+      {
+        "label": "Lewis Katz School of Medicine: how to apply",
+        "url": "https://medicine.temple.edu/education/md-program/how-apply"
+      }
+    ]
   },
   {
     "id": 122,
@@ -2449,8 +3387,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 2,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 1204,
+    "matriculants": 75,
+    "inStatePercent": 92,
+    "inStateApplicantPercent": 46.3
   },
   {
     "id": 123,
@@ -2469,8 +3413,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 2255,
+    "matriculants": 194,
+    "inStatePercent": 57.7,
+    "inStateApplicantPercent": 25.2
   },
   {
     "id": 124,
@@ -2489,8 +3439,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 801,
+    "matriculants": 105,
+    "inStatePercent": 94.3,
+    "inStateApplicantPercent": 43.6
   },
   {
     "id": 125,
@@ -2509,8 +3465,15 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 2,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 1553,
+    "matriculants": 69,
+    "inStatePercent": 68.1,
+    "inStateApplicantPercent": 32,
+    "accreditation": "LCME Full, on probation"
   },
   {
     "id": 126,
@@ -2529,8 +3492,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 9186,
+    "matriculants": 144,
+    "inStatePercent": 10.4,
+    "inStateApplicantPercent": 0.9
   },
   {
     "id": 127,
@@ -2549,12 +3518,18 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 3413,
+    "matriculants": 179,
+    "inStatePercent": 91.1,
+    "inStateApplicantPercent": 16.8
   },
   {
     "id": 128,
-    "name": "University of South Carolina School of Medicine Columbia",
+    "name": "USC Kay and C. Edward Floyd, M.D. School of Medicine",
     "degree": "MD",
     "stateName": "South Carolina",
     "state": "SC",
@@ -2569,8 +3544,15 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 3011,
+    "matriculants": 99,
+    "inStatePercent": 75.8,
+    "inStateApplicantPercent": 17.3,
+    "formerName": "University of South Carolina School of Medicine Columbia"
   },
   {
     "id": 129,
@@ -2589,8 +3571,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 4157,
+    "matriculants": 110,
+    "inStatePercent": 66.4,
+    "inStateApplicantPercent": 12.7
   },
   {
     "id": 130,
@@ -2609,8 +3597,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 1076,
+    "matriculants": 71,
+    "inStatePercent": 78.9,
+    "inStateApplicantPercent": 12
   },
   {
     "id": 131,
@@ -2629,8 +3623,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 4009,
+    "matriculants": 78,
+    "inStatePercent": 82.1,
+    "inStateApplicantPercent": 15.5
   },
   {
     "id": 132,
@@ -2649,8 +3649,15 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 7949,
+    "matriculants": 115,
+    "inStatePercent": 11.3,
+    "inStateApplicantPercent": 4,
+    "accreditation": "LCME Full, on probation"
   },
   {
     "id": 133,
@@ -2669,8 +3676,15 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 2831,
+    "matriculants": 54,
+    "inStatePercent": 22.2,
+    "inStateApplicantPercent": 15.2,
+    "accreditation": "LCME Preliminary, on probation (initial accreditation 2023)"
   },
   {
     "id": 134,
@@ -2689,8 +3703,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 2744,
+    "matriculants": 174,
+    "inStatePercent": 89.1,
+    "inStateApplicantPercent": 24.1
   },
   {
     "id": 135,
@@ -2705,12 +3725,18 @@ export const MED_SCHOOLS = [
     "gpa": 3.88,
     "mcat": 522,
     "acceptRate": 5.6,
-    "tier": 2,
+    "tier": 1,
     "inStateBonus": false,
     "pediatricsFocus": 3,
-    "dataQuality": "curated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "dataQuality": "estimated",
+    "source": "Unverified numbers carried over from the earlier list (which cited only Wikipedia); no school or AAMC source found. School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 7685,
+    "matriculants": 95,
+    "inStatePercent": 6.3,
+    "inStateApplicantPercent": 5
   },
   {
     "id": 136,
@@ -2729,8 +3755,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 5,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 6073,
+    "matriculants": 224,
+    "inStatePercent": 87.5,
+    "inStateApplicantPercent": 72.4
   },
   {
     "id": 137,
@@ -2749,12 +3781,18 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 5247,
+    "matriculants": 60,
+    "inStatePercent": 93.3,
+    "inStateApplicantPercent": 81.7
   },
   {
     "id": 138,
-    "name": "McGovern Medical School at The University of Texas Health Science Center at Houston",
+    "name": "McGovern Medical School at UTHealth Houston",
     "degree": "MD",
     "stateName": "Texas",
     "state": "TX",
@@ -2769,8 +3807,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 6104,
+    "matriculants": 240,
+    "inStatePercent": 94.2,
+    "inStateApplicantPercent": 76.6
   },
   {
     "id": 139,
@@ -2789,12 +3833,18 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 6273,
+    "matriculants": 60,
+    "inStatePercent": 18.3,
+    "inStateApplicantPercent": 22.6
   },
   {
     "id": 140,
-    "name": "Texas A&M Health Science Center College of Medicine",
+    "name": "Texas A&M University Naresh K. Vashisht College of Medicine",
     "degree": "MD",
     "stateName": "Texas",
     "state": "TX",
@@ -2809,8 +3859,15 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 6086,
+    "matriculants": 200,
+    "inStatePercent": 84.5,
+    "inStateApplicantPercent": 76.1,
+    "formerName": "Texas A&M Health Science Center College of Medicine"
   },
   {
     "id": 141,
@@ -2829,8 +3886,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 5348,
+    "matriculants": 182,
+    "inStatePercent": 95.6,
+    "inStateApplicantPercent": 81.8
   },
   {
     "id": 142,
@@ -2849,8 +3912,15 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 4990,
+    "matriculants": 40,
+    "inStatePercent": 95,
+    "inStateApplicantPercent": 82.7,
+    "accreditation": "LCME Preliminary (initial accreditation 2022)"
   },
   {
     "id": 143,
@@ -2869,8 +3939,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 4811,
+    "matriculants": 130,
+    "inStatePercent": 90,
+    "inStateApplicantPercent": 83.2
   },
   {
     "id": 144,
@@ -2889,12 +3965,18 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 5684,
+    "matriculants": 50,
+    "inStatePercent": 98,
+    "inStateApplicantPercent": 79.6
   },
   {
     "id": 145,
-    "name": "University of Texas Medical Branch",
+    "name": "University of Texas Medical Branch John Sealy School of Medicine",
     "degree": "MD",
     "stateName": "Texas",
     "state": "TX",
@@ -2909,8 +3991,15 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 5450,
+    "matriculants": 230,
+    "inStatePercent": 90,
+    "inStateApplicantPercent": 82.3,
+    "formerName": "University of Texas Medical Branch"
   },
   {
     "id": 146,
@@ -2929,12 +4018,18 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 4789,
+    "matriculants": 55,
+    "inStatePercent": 96.4,
+    "inStateApplicantPercent": 83.5
   },
   {
     "id": 147,
-    "name": "University of Texas Health Sciences Center at San Antonio Long School of Medicine",
+    "name": "The University of Texas at San Antonio Joe R. and Teresa Lozano Long School of Medicine",
     "degree": "MD",
     "stateName": "Texas",
     "state": "TX",
@@ -2949,8 +4044,15 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 5774,
+    "matriculants": 232,
+    "inStatePercent": 87.5,
+    "inStateApplicantPercent": 79,
+    "formerName": "University of Texas Health Science Center at San Antonio Long School of Medicine"
   },
   {
     "id": 148,
@@ -2969,12 +4071,18 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 6025,
+    "matriculants": 229,
+    "inStatePercent": 87.8,
+    "inStateApplicantPercent": 75.3
   },
   {
     "id": 149,
-    "name": "University of Utah School of Medicine",
+    "name": "Spencer Fox Eccles School of Medicine at the University of Utah",
     "degree": "MD",
     "stateName": "Utah",
     "state": "UT",
@@ -2989,12 +4097,42 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 3085,
+    "matriculants": 125,
+    "inStatePercent": 72.8,
+    "inStateApplicantPercent": 17.9,
+    "formerName": "University of Utah School of Medicine"
+  },
+  {
+    "id": 217,
+    "name": "Brigham Young University School of Medicine",
+    "degree": "MD",
+    "stateName": "Utah",
+    "state": "UT",
+    "city": "Provo",
+    "ownership": "Private",
+    "established": 2026,
+    "additionalCampuses": "",
+    "gpa": 3.78,
+    "mcat": 513,
+    "acceptRate": 6.5,
+    "tier": 4,
+    "inStateBonus": false,
+    "pediatricsFocus": 3,
+    "dataQuality": "estimated",
+    "source": "Estimate (tier placeholder; new school, no class stats yet). Listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "accreditation": "LCME Preliminary (initial accreditation 2026)"
   },
   {
     "id": 150,
-    "name": "University of Vermont Larner College of Medicine",
+    "name": "Robert Larner, M.D. College of Medicine at the University of Vermont",
     "degree": "MD",
     "stateName": "Vermont",
     "state": "VT",
@@ -3005,16 +4143,23 @@ export const MED_SCHOOLS = [
     "gpa": 3.7,
     "mcat": 511,
     "acceptRate": 5.9,
-    "tier": 3,
+    "tier": 4,
     "inStateBonus": true,
     "pediatricsFocus": 3,
-    "dataQuality": "curated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "dataQuality": "estimated",
+    "source": "Unverified numbers carried over from the earlier list (which cited only Wikipedia); no school or AAMC source found. School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 10377,
+    "matriculants": 122,
+    "inStatePercent": 26.2,
+    "inStateApplicantPercent": 0.7,
+    "formerName": "University of Vermont Larner College of Medicine"
   },
   {
     "id": 151,
-    "name": "Eastern Virginia Medical School at Old Dominion University",
+    "name": "Macon & Joan Brock Virginia Health Sciences Eastern Virginia Medical School at Old Dominion University",
     "degree": "MD",
     "stateName": "Virginia",
     "state": "VA",
@@ -3022,15 +4167,26 @@ export const MED_SCHOOLS = [
     "ownership": "Public",
     "established": 1973,
     "additionalCampuses": "",
-    "gpa": 3.76,
-    "mcat": 512,
+    "gpa": 3.7,
+    "mcat": 513,
     "acceptRate": 8.0,
-    "tier": 4,
+    "tier": 3,
     "inStateBonus": true,
     "pediatricsFocus": 3,
-    "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "dataQuality": "curated",
+    "source": "ODU Eastern Virginia Medical School: MD admissions criteria",
+    "sourceUrl": "https://www.odu.edu/eastern-virginia-medical-school/admissions-criteria",
+    "sourceType": "school",
+    "asOf": "Recent entering classes (school says 'in recent years')",
+    "statsType": "mean",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 7613,
+    "matriculants": 151,
+    "inStatePercent": 50.3,
+    "inStateApplicantPercent": 14.9,
+    "residencyNote": "Publishes a preference for Virginia residents, especially from Hampton Roads.",
+    "requirements": "MCAT required before applying; the 2026-27 cycle accepts scores from January 2024 to September 2026. At least 90 semester hours completed before applying. U.S. citizens and permanent residents only.",
+    "formerName": "Eastern Virginia Medical School"
   },
   {
     "id": 152,
@@ -3042,15 +4198,29 @@ export const MED_SCHOOLS = [
     "ownership": "Public",
     "established": 1825,
     "additionalCampuses": "Falls Church, Virginia (shared with VCU )",
-    "gpa": 3.76,
-    "mcat": 512,
+    "gpa": 3.91,
+    "mcat": 520,
     "acceptRate": 8.0,
-    "tier": 4,
+    "tier": 2,
     "inStateBonus": true,
     "pediatricsFocus": 3,
-    "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "dataQuality": "curated",
+    "source": "UVA School of Medicine: admissions statistics overview",
+    "sourceUrl": "https://med.virginia.edu/education/md-program/admissions/about-uva-school-of-medicine/statistics-overview",
+    "sourceType": "school",
+    "asOf": "Class entering 2026 (Class of 2030)",
+    "statsType": "mean",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "classStats": {
+      "asOf": "Class entering 2026",
+      "applications": 7248,
+      "interviews": 627,
+      "matriculants": 155
+    },
+    "applications": 7148,
+    "matriculants": 156,
+    "inStatePercent": 51.9,
+    "inStateApplicantPercent": 14
   },
   {
     "id": 153,
@@ -3062,15 +4232,36 @@ export const MED_SCHOOLS = [
     "ownership": "Public",
     "established": 1838,
     "additionalCampuses": "Falls Church, Virginia (shared with UVA )",
-    "gpa": 3.68,
+    "gpa": 3.79,
     "mcat": 512,
     "acceptRate": 9.3,
     "tier": 3,
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "curated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "VCU School of Medicine: prospective students (admissions)",
+    "sourceUrl": "https://medschool.vcu.edu/admissions/prospective/",
+    "sourceType": "school",
+    "asOf": "Recent entering class (year not stated on page)",
+    "statsType": "mean",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "classStats": {
+      "asOf": "Class entering 2025 (Class of 2029)",
+      "matriculants": 185
+    },
+    "applications": 8306,
+    "matriculants": 184,
+    "inStatePercent": 63,
+    "inStateApplicantPercent": 14.1,
+    "mcatMin": 503,
+    "gpaMin": 3.3,
+    "requirements": "Published minimums: MCAT 503 and undergraduate GPA 3.3. AMCAS deadline October 15.",
+    "otherSources": [
+      {
+        "label": "VCU: Welcome, Class of 2029 (185 students, 64% Virginians)",
+        "url": "https://medschool.vcu.edu/news/student-life/welcome-class-of-2029/"
+      }
+    ]
   },
   {
     "id": 154,
@@ -3082,15 +4273,29 @@ export const MED_SCHOOLS = [
     "ownership": "Public",
     "established": 2008,
     "additionalCampuses": "",
-    "gpa": 3.76,
-    "mcat": 512,
+    "gpa": 3.66,
+    "mcat": 511,
     "acceptRate": 8.0,
     "tier": 4,
-    "inStateBonus": true,
+    "inStateBonus": false,
     "pediatricsFocus": 2,
-    "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "dataQuality": "curated",
+    "source": "Virginia Tech Carilion School of Medicine: class statistics",
+    "sourceUrl": "https://medicine.vtc.vt.edu/admissions/class-statistics.html",
+    "sourceType": "school",
+    "asOf": "Class entering 2026 (Class of 2030)",
+    "statsType": "mean",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "classStats": {
+      "asOf": "Class entering 2026",
+      "applications": 6542,
+      "interviews": 332,
+      "matriculants": 64
+    },
+    "applications": 6370,
+    "matriculants": 55,
+    "inStatePercent": 21.8,
+    "inStateApplicantPercent": 14.3
   },
   {
     "id": 155,
@@ -3109,8 +4314,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 5275,
+    "matriculants": 280,
+    "inStatePercent": 51.4,
+    "inStateApplicantPercent": 17.6
   },
   {
     "id": 156,
@@ -3129,8 +4340,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 1574,
+    "matriculants": 80,
+    "inStatePercent": 100,
+    "inStateApplicantPercent": 51.3
   },
   {
     "id": 157,
@@ -3149,8 +4366,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 3026,
+    "matriculants": 82,
+    "inStatePercent": 57.3,
+    "inStateApplicantPercent": 4.3
   },
   {
     "id": 158,
@@ -3169,8 +4392,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 6314,
+    "matriculants": 115,
+    "inStatePercent": 47.8,
+    "inStateApplicantPercent": 2.3
   },
   {
     "id": 159,
@@ -3189,8 +4418,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 10711,
+    "matriculants": 274,
+    "inStatePercent": 51.5,
+    "inStateApplicantPercent": 6.6
   },
   {
     "id": 160,
@@ -3209,8 +4444,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
+    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "applications": 7744,
+    "matriculants": 171,
+    "inStatePercent": 74.9,
+    "inStateApplicantPercent": 9.1
   },
   {
     "id": 161,
@@ -3229,8 +4470,10 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the COCA directory.",
+    "sourceUrl": "https://osteopathic.org/wp-content/uploads/2018/03/colleges-of-osteopathic-medicine.pdf",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)"
   },
   {
     "id": 162,
@@ -3249,8 +4492,10 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the COCA directory.",
+    "sourceUrl": "https://osteopathic.org/wp-content/uploads/2018/03/colleges-of-osteopathic-medicine.pdf",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)"
   },
   {
     "id": 163,
@@ -3269,8 +4514,10 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the COCA directory.",
+    "sourceUrl": "https://osteopathic.org/wp-content/uploads/2018/03/colleges-of-osteopathic-medicine.pdf",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)"
   },
   {
     "id": 164,
@@ -3289,8 +4536,34 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the COCA directory.",
+    "sourceUrl": "https://osteopathic.org/wp-content/uploads/2018/03/colleges-of-osteopathic-medicine.pdf",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)"
+  },
+  {
+    "id": 218,
+    "name": "The Valley College of Osteopathic Medicine",
+    "degree": "DO",
+    "stateName": "Arizona",
+    "state": "AZ",
+    "city": "Phoenix",
+    "ownership": "Private",
+    "established": 2026,
+    "additionalCampuses": "",
+    "gpa": 3.55,
+    "mcat": 505,
+    "acceptRate": 12.0,
+    "tier": 5,
+    "inStateBonus": false,
+    "pediatricsFocus": 3,
+    "dataQuality": "estimated",
+    "source": "Estimate (tier placeholder; new school, no class stats yet). AACOM college profile.",
+    "sourceUrl": "https://www.aacom.org/detail-pages/com/the-valley-college-of-osteopathic-medicine",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "requirements": "Oldest MCAT accepted: May 4, 2023. No supplemental application. AACOMAS deadline April 1, 2027. Does not accept international students (per AACOM profile).",
+    "accreditation": "COCA pre-accreditation"
   },
   {
     "id": 165,
@@ -3309,8 +4582,10 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the COCA directory.",
+    "sourceUrl": "https://osteopathic.org/wp-content/uploads/2018/03/colleges-of-osteopathic-medicine.pdf",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)"
   },
   {
     "id": 166,
@@ -3329,8 +4604,10 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the COCA directory.",
+    "sourceUrl": "https://osteopathic.org/wp-content/uploads/2018/03/colleges-of-osteopathic-medicine.pdf",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)"
   },
   {
     "id": 167,
@@ -3349,8 +4626,10 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the COCA directory.",
+    "sourceUrl": "https://osteopathic.org/wp-content/uploads/2018/03/colleges-of-osteopathic-medicine.pdf",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)"
   },
   {
     "id": 168,
@@ -3369,8 +4648,10 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the COCA directory.",
+    "sourceUrl": "https://osteopathic.org/wp-content/uploads/2018/03/colleges-of-osteopathic-medicine.pdf",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)"
   },
   {
     "id": 169,
@@ -3381,7 +4662,7 @@ export const MED_SCHOOLS = [
     "city": "Parker",
     "ownership": "Private",
     "established": 2006,
-    "additionalCampuses": "Ivins, Utah Billings, Montana",
+    "additionalCampuses": "Ivins, Utah",
     "gpa": 3.55,
     "mcat": 505,
     "acceptRate": 12.0,
@@ -3389,8 +4670,36 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the COCA directory.",
+    "sourceUrl": "https://osteopathic.org/wp-content/uploads/2018/03/colleges-of-osteopathic-medicine.pdf",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)"
+  },
+  {
+    "id": 219,
+    "name": "University of Northern Colorado College of Osteopathic Medicine",
+    "degree": "DO",
+    "stateName": "Colorado",
+    "state": "CO",
+    "city": "Greeley",
+    "ownership": "Public",
+    "established": 2026,
+    "additionalCampuses": "",
+    "gpa": 3.55,
+    "mcat": 505,
+    "acceptRate": 12.0,
+    "tier": 5,
+    "inStateBonus": false,
+    "pediatricsFocus": 3,
+    "dataQuality": "estimated",
+    "source": "Estimate (tier placeholder; new school, no class stats yet). AACOM college profile.",
+    "sourceUrl": "https://www.aacom.org/detail-pages/com/university-of-northern-colorado-college-of-osteopathic-medicine",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "mcatMin": 498,
+    "gpaMin": 3,
+    "requirements": "Minimum MCAT 498 and minimum overall GPA 3.0 (BCPM GPA of 3.4+ recommended). Oldest MCAT accepted: July 1, 2024. Supplemental application required. AACOMAS deadline April 1, 2027.",
+    "accreditation": "COCA pre-accreditation"
   },
   {
     "id": 170,
@@ -3409,8 +4718,10 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the COCA directory.",
+    "sourceUrl": "https://osteopathic.org/wp-content/uploads/2018/03/colleges-of-osteopathic-medicine.pdf",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)"
   },
   {
     "id": 171,
@@ -3429,8 +4740,10 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the COCA directory.",
+    "sourceUrl": "https://osteopathic.org/wp-content/uploads/2018/03/colleges-of-osteopathic-medicine.pdf",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)"
   },
   {
     "id": 172,
@@ -3449,8 +4762,10 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the COCA directory.",
+    "sourceUrl": "https://osteopathic.org/wp-content/uploads/2018/03/colleges-of-osteopathic-medicine.pdf",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)"
   },
   {
     "id": 173,
@@ -3469,8 +4784,11 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the COCA directory.",
+    "sourceUrl": "https://osteopathic.org/wp-content/uploads/2018/03/colleges-of-osteopathic-medicine.pdf",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "accreditation": "COCA pre-accreditation"
   },
   {
     "id": 174,
@@ -3489,8 +4807,10 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the COCA directory.",
+    "sourceUrl": "https://osteopathic.org/wp-content/uploads/2018/03/colleges-of-osteopathic-medicine.pdf",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)"
   },
   {
     "id": 175,
@@ -3509,12 +4829,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the COCA directory.",
+    "sourceUrl": "https://osteopathic.org/wp-content/uploads/2018/03/colleges-of-osteopathic-medicine.pdf",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)"
   },
   {
     "id": 176,
-    "name": "The Chicago School Illinois College of Osteopathic Medicine ,",
+    "name": "Illinois College of Osteopathic Medicine",
     "degree": "DO",
     "stateName": "Illinois",
     "state": "IL",
@@ -3529,8 +4851,12 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the COCA directory.",
+    "sourceUrl": "https://osteopathic.org/wp-content/uploads/2018/03/colleges-of-osteopathic-medicine.pdf",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "accreditation": "COCA pre-accreditation",
+    "formerName": "The Chicago School Illinois College of Osteopathic Medicine"
   },
   {
     "id": 177,
@@ -3549,12 +4875,37 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the COCA directory.",
+    "sourceUrl": "https://osteopathic.org/wp-content/uploads/2018/03/colleges-of-osteopathic-medicine.pdf",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)"
+  },
+  {
+    "id": 221,
+    "name": "Niazee College of Osteopathic Medicine",
+    "degree": "DO",
+    "stateName": "Illinois",
+    "state": "IL",
+    "city": "Schaumburg",
+    "ownership": "Private",
+    "established": 2027,
+    "additionalCampuses": "",
+    "gpa": 3.55,
+    "mcat": 505,
+    "acceptRate": 12.0,
+    "tier": 5,
+    "inStateBonus": false,
+    "pediatricsFocus": 3,
+    "dataQuality": "estimated",
+    "source": "Estimate (tier placeholder; first class planned for 2027). Listed in the COCA directory.",
+    "sourceUrl": "https://osteopathic.org/wp-content/uploads/2018/03/colleges-of-osteopathic-medicine.pdf",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "accreditation": "COCA pre-accreditation (granted Aug 2026)"
   },
   {
     "id": 178,
-    "name": "Marian University College of Osteopathic Medicine",
+    "name": "Marian University Tom and Julie Wood College of Osteopathic Medicine",
     "degree": "DO",
     "stateName": "Indiana",
     "state": "IN",
@@ -3569,8 +4920,11 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the COCA directory.",
+    "sourceUrl": "https://osteopathic.org/wp-content/uploads/2018/03/colleges-of-osteopathic-medicine.pdf",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "formerName": "Marian University College of Osteopathic Medicine"
   },
   {
     "id": 179,
@@ -3589,12 +4943,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the COCA directory.",
+    "sourceUrl": "https://osteopathic.org/wp-content/uploads/2018/03/colleges-of-osteopathic-medicine.pdf",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)"
   },
   {
     "id": 180,
-    "name": "Kansas Health Science Center-Kansas College of Osteopathic Medicine",
+    "name": "Kansas Health Science University Kansas College of Osteopathic Medicine",
     "degree": "DO",
     "stateName": "Kansas",
     "state": "KS",
@@ -3609,8 +4965,11 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the COCA directory.",
+    "sourceUrl": "https://osteopathic.org/wp-content/uploads/2018/03/colleges-of-osteopathic-medicine.pdf",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "accreditation": "COCA accreditation with warning"
   },
   {
     "id": 181,
@@ -3629,8 +4988,10 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the COCA directory.",
+    "sourceUrl": "https://osteopathic.org/wp-content/uploads/2018/03/colleges-of-osteopathic-medicine.pdf",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)"
   },
   {
     "id": 182,
@@ -3649,8 +5010,10 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the COCA directory.",
+    "sourceUrl": "https://osteopathic.org/wp-content/uploads/2018/03/colleges-of-osteopathic-medicine.pdf",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)"
   },
   {
     "id": 183,
@@ -3669,8 +5032,10 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the COCA directory.",
+    "sourceUrl": "https://osteopathic.org/wp-content/uploads/2018/03/colleges-of-osteopathic-medicine.pdf",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)"
   },
   {
     "id": 184,
@@ -3679,7 +5044,7 @@ export const MED_SCHOOLS = [
     "stateName": "Maryland",
     "state": "MD",
     "city": "Hagerstown",
-    "ownership": "Unknown",
+    "ownership": "Private",
     "established": 2022,
     "additionalCampuses": null,
     "gpa": 3.55,
@@ -3689,8 +5054,11 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 2,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the COCA directory.",
+    "sourceUrl": "https://osteopathic.org/wp-content/uploads/2018/03/colleges-of-osteopathic-medicine.pdf",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "accreditation": "COCA pre-accreditation"
   },
   {
     "id": 185,
@@ -3709,8 +5077,10 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the COCA directory.",
+    "sourceUrl": "https://osteopathic.org/wp-content/uploads/2018/03/colleges-of-osteopathic-medicine.pdf",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)"
   },
   {
     "id": 186,
@@ -3729,8 +5099,10 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the COCA directory.",
+    "sourceUrl": "https://osteopathic.org/wp-content/uploads/2018/03/colleges-of-osteopathic-medicine.pdf",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)"
   },
   {
     "id": 187,
@@ -3749,8 +5121,10 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the COCA directory.",
+    "sourceUrl": "https://osteopathic.org/wp-content/uploads/2018/03/colleges-of-osteopathic-medicine.pdf",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)"
   },
   {
     "id": 188,
@@ -3769,12 +5143,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the COCA directory.",
+    "sourceUrl": "https://osteopathic.org/wp-content/uploads/2018/03/colleges-of-osteopathic-medicine.pdf",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)"
   },
   {
     "id": 189,
-    "name": "Touro University Montana College of Osteopathic Medicine",
+    "name": "Touro College of Osteopathic Medicine Montana",
     "degree": "DO",
     "stateName": "Montana",
     "state": "MT",
@@ -3789,8 +5165,36 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the COCA directory.",
+    "sourceUrl": "https://osteopathic.org/wp-content/uploads/2018/03/colleges-of-osteopathic-medicine.pdf",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "formerName": "Touro University Montana College of Osteopathic Medicine"
+  },
+  {
+    "id": 223,
+    "name": "Rocky Vista University Montana College of Osteopathic Medicine",
+    "degree": "DO",
+    "stateName": "Montana",
+    "state": "MT",
+    "city": "Billings",
+    "ownership": "Private",
+    "established": 2023,
+    "additionalCampuses": "",
+    "gpa": 3.55,
+    "mcat": 505,
+    "acceptRate": 12.0,
+    "tier": 5,
+    "inStateBonus": false,
+    "pediatricsFocus": 3,
+    "dataQuality": "estimated",
+    "source": "Estimate (tier placeholder; AACOM profile lists no GPA/MCAT). AACOM college profile.",
+    "sourceUrl": "https://www.aacom.org/detail-pages/com/montana-college-of-osteopathic-medicine",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "matriculants": 171,
+    "inStatePercent": 8.8,
+    "requirements": "Oldest MCAT accepted: January 1, 2024. Supplemental application required. AACOMAS deadline April 30, 2027."
   },
   {
     "id": 190,
@@ -3809,8 +5213,10 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the COCA directory.",
+    "sourceUrl": "https://osteopathic.org/wp-content/uploads/2018/03/colleges-of-osteopathic-medicine.pdf",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)"
   },
   {
     "id": 191,
@@ -3829,12 +5235,14 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 2,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the COCA directory.",
+    "sourceUrl": "https://osteopathic.org/wp-content/uploads/2018/03/colleges-of-osteopathic-medicine.pdf",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)"
   },
   {
     "id": 192,
-    "name": "Burrell College of Osteopathic Medicine at New Mexico State University",
+    "name": "Burrell College of Health Sciences School of Osteopathic Medicine",
     "degree": "DO",
     "stateName": "New Mexico",
     "state": "NM",
@@ -3849,12 +5257,15 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the COCA directory.",
+    "sourceUrl": "https://osteopathic.org/wp-content/uploads/2018/03/colleges-of-osteopathic-medicine.pdf",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "formerName": "Burrell College of Osteopathic Medicine at New Mexico State University"
   },
   {
     "id": 193,
-    "name": "D'Youville University College of Osteopathic Medicine [ 7 ]",
+    "name": "D'Youville University College of Osteopathic Medicine",
     "degree": "DO",
     "stateName": "New York",
     "state": "NY",
@@ -3869,8 +5280,11 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the COCA directory.",
+    "sourceUrl": "https://osteopathic.org/wp-content/uploads/2018/03/colleges-of-osteopathic-medicine.pdf",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "accreditation": "COCA pre-accreditation"
   },
   {
     "id": 194,
@@ -3889,8 +5303,10 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the COCA directory.",
+    "sourceUrl": "https://osteopathic.org/wp-content/uploads/2018/03/colleges-of-osteopathic-medicine.pdf",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)"
   },
   {
     "id": 195,
@@ -3901,20 +5317,22 @@ export const MED_SCHOOLS = [
     "city": "New York City",
     "ownership": "Private",
     "established": 2007,
-    "additionalCampuses": "Middletown, Orange County, New York Great Falls, Montana",
+    "additionalCampuses": "Middletown, New York",
     "gpa": 3.44,
     "mcat": 500,
     "acceptRate": 11.0,
     "tier": 5,
     "inStateBonus": false,
     "pediatricsFocus": 3,
-    "dataQuality": "curated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "dataQuality": "estimated",
+    "source": "Unverified numbers carried over from the earlier list (which cited only Wikipedia); no school or AAMC source found. School listed in the COCA directory.",
+    "sourceUrl": "https://osteopathic.org/wp-content/uploads/2018/03/colleges-of-osteopathic-medicine.pdf",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)"
   },
   {
     "id": 196,
-    "name": "Campbell University School of Osteopathic Medicine",
+    "name": "Campbell University Jerry M. Wallace School of Osteopathic Medicine",
     "degree": "DO",
     "stateName": "North Carolina",
     "state": "NC",
@@ -3929,8 +5347,11 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the COCA directory.",
+    "sourceUrl": "https://osteopathic.org/wp-content/uploads/2018/03/colleges-of-osteopathic-medicine.pdf",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "formerName": "Campbell University School of Osteopathic Medicine"
   },
   {
     "id": 197,
@@ -3949,8 +5370,34 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the COCA directory.",
+    "sourceUrl": "https://osteopathic.org/wp-content/uploads/2018/03/colleges-of-osteopathic-medicine.pdf",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)"
+  },
+  {
+    "id": 222,
+    "name": "Xavier University College of Osteopathic Medicine",
+    "degree": "DO",
+    "stateName": "Ohio",
+    "state": "OH",
+    "city": "Cincinnati",
+    "ownership": "Private",
+    "established": 2027,
+    "additionalCampuses": "",
+    "gpa": 3.55,
+    "mcat": 505,
+    "acceptRate": 12.0,
+    "tier": 5,
+    "inStateBonus": false,
+    "pediatricsFocus": 3,
+    "dataQuality": "estimated",
+    "source": "Estimate (tier placeholder; first class enrolls 2027). AACOM college profile.",
+    "sourceUrl": "https://www.aacom.org/detail-pages/com/xavier-university-college-of-osteopathic-medicine",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "requirements": "No minimum GPA or MCAT; holistic review. Oldest MCAT accepted: January 12, 2024. Supplemental application required. AACOMAS deadline April 15, 2027.",
+    "accreditation": "COCA pre-accreditation (granted June 2026)"
   },
   {
     "id": 198,
@@ -3969,8 +5416,10 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the COCA directory.",
+    "sourceUrl": "https://osteopathic.org/wp-content/uploads/2018/03/colleges-of-osteopathic-medicine.pdf",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)"
   },
   {
     "id": 199,
@@ -3982,15 +5431,22 @@ export const MED_SCHOOLS = [
     "ownership": "Private",
     "established": 1992,
     "additionalCampuses": "Greensburg, Pennsylvania Elmira, New York",
-    "gpa": 3.47,
-    "mcat": 501,
+    "gpa": 3.64,
+    "mcat": 502.3,
     "acceptRate": 12.8,
     "tier": 5,
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "curated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "AACOM college profile: Lake Erie College of Osteopathic Medicine",
+    "sourceUrl": "https://www.aacom.org/detail-pages/com/lake-erie-college-of-osteopathic-medicine",
+    "sourceType": "aacom",
+    "asOf": "AACOM profile, read Dec 2026 (enrollment data for 2024-25)",
+    "statsType": "mean",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "matriculants": 328,
+    "inStatePercent": 18,
+    "requirements": "MCATs from July 1, 2022 through January 31, 2027 accepted (MCAT can be waived in certain circumstances, e.g. LECOM early-acceptance pathways). Supplemental application required. AACOMAS deadline April 1, 2027. At least 75% of bachelor's credits from a regionally accredited U.S. or Canadian school."
   },
   {
     "id": 200,
@@ -4002,25 +5458,60 @@ export const MED_SCHOOLS = [
     "ownership": "Private",
     "established": 1899,
     "additionalCampuses": "Moultrie, Georgia",
-    "gpa": 3.52,
-    "mcat": 503,
+    "gpa": 3.58,
+    "mcat": 502.5,
     "acceptRate": 14.2,
     "tier": 5,
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "curated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "AACOM college profile: Philadelphia College of Osteopathic Medicine",
+    "sourceUrl": "https://www.aacom.org/detail-pages/com/philadelphia-college-of-osteopathic-medicine",
+    "sourceType": "aacom",
+    "asOf": "AACOM profile, read Dec 2026 (2024-25 data; Philadelphia and South Georgia combined)",
+    "statsType": "mean",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "matriculants": 365,
+    "inStatePercent": 35.6,
+    "requirements": "MCATs from January 30, 2024 onward accepted. No supplemental application. AACOMAS deadline February 1, 2027. No international or DACA applicants."
   },
   {
     "id": 201,
-    "name": "Duquesne University College of Osteopathic Medicine [ 8 ]",
+    "name": "Duquesne University Nasuti College of Osteopathic Medicine",
     "degree": "DO",
     "stateName": "Pennsylvania",
     "state": "PA",
     "city": "Pittsburgh",
     "ownership": "Private",
     "established": 2024,
+    "additionalCampuses": "",
+    "gpa": 3.63,
+    "mcat": 505.7,
+    "acceptRate": 12.0,
+    "tier": 5,
+    "inStateBonus": false,
+    "pediatricsFocus": 3,
+    "dataQuality": "curated",
+    "source": "AACOM college profile: Duquesne University Nasuti College of Osteopathic Medicine",
+    "sourceUrl": "https://www.aacom.org/detail-pages/com/duquesne-university-college-of-osteopathic-medicine",
+    "sourceType": "aacom",
+    "asOf": "AACOM profile, read Dec 2026 (first class, entering 2024)",
+    "statsType": "mean",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "matriculants": 129,
+    "requirements": "MCATs from July 30, 2024 onward accepted. Supplemental application required. AACOMAS deadline April 1, 2027. No international or DACA applicants.",
+    "accreditation": "COCA pre-accreditation",
+    "formerName": "Duquesne University College of Osteopathic Medicine"
+  },
+  {
+    "id": 220,
+    "name": "Indiana University of Pennsylvania College of Osteopathic Medicine",
+    "degree": "DO",
+    "stateName": "Pennsylvania",
+    "state": "PA",
+    "city": "Indiana",
+    "ownership": "Public",
+    "established": 2027,
     "additionalCampuses": "",
     "gpa": 3.55,
     "mcat": 505,
@@ -4029,8 +5520,12 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; first class enrolls 2027). AACOM college profile.",
+    "sourceUrl": "https://www.aacom.org/detail-pages/com/indiana-university-of-pennsylvania-college-of-osteopathic-medicine",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "requirements": "Oldest MCAT accepted: July 1, 2024. No supplemental application. AACOMAS deadline April 1, 2027.",
+    "accreditation": "COCA pre-accreditation"
   },
   {
     "id": 202,
@@ -4049,8 +5544,10 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the COCA directory.",
+    "sourceUrl": "https://osteopathic.org/wp-content/uploads/2018/03/colleges-of-osteopathic-medicine.pdf",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)"
   },
   {
     "id": 203,
@@ -4069,8 +5566,10 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the COCA directory.",
+    "sourceUrl": "https://osteopathic.org/wp-content/uploads/2018/03/colleges-of-osteopathic-medicine.pdf",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)"
   },
   {
     "id": 204,
@@ -4089,8 +5588,11 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the COCA directory.",
+    "sourceUrl": "https://osteopathic.org/wp-content/uploads/2018/03/colleges-of-osteopathic-medicine.pdf",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "accreditation": "COCA pre-accreditation"
   },
   {
     "id": 205,
@@ -4109,8 +5611,10 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the COCA directory.",
+    "sourceUrl": "https://osteopathic.org/wp-content/uploads/2018/03/colleges-of-osteopathic-medicine.pdf",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)"
   },
   {
     "id": 206,
@@ -4129,8 +5633,10 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the COCA directory.",
+    "sourceUrl": "https://osteopathic.org/wp-content/uploads/2018/03/colleges-of-osteopathic-medicine.pdf",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)"
   },
   {
     "id": 207,
@@ -4149,8 +5655,10 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the COCA directory.",
+    "sourceUrl": "https://osteopathic.org/wp-content/uploads/2018/03/colleges-of-osteopathic-medicine.pdf",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)"
   },
   {
     "id": 208,
@@ -4169,8 +5677,10 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the COCA directory.",
+    "sourceUrl": "https://osteopathic.org/wp-content/uploads/2018/03/colleges-of-osteopathic-medicine.pdf",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)"
   },
   {
     "id": 209,
@@ -4182,15 +5692,22 @@ export const MED_SCHOOLS = [
     "ownership": "Private",
     "established": 2003,
     "additionalCampuses": "",
-    "gpa": 3.55,
-    "mcat": 505,
+    "gpa": 3.68,
+    "mcat": 503.2,
     "acceptRate": 12.0,
     "tier": 5,
     "inStateBonus": false,
     "pediatricsFocus": 3,
-    "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "dataQuality": "curated",
+    "source": "AACOM college profile: VCOM-Virginia",
+    "sourceUrl": "https://www.aacom.org/detail-pages/com/edward-via-college-of-osteopathic-medicine-virginia-campus",
+    "sourceType": "aacom",
+    "asOf": "AACOM profile, read Dec 2026 (enrollment data for 2024-25)",
+    "statsType": "mean",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "matriculants": 180,
+    "inStatePercent": 56.7,
+    "requirements": "MCATs from April 1, 2023 through January 31, 2027 accepted. Supplemental application required. In-person interviews only. No international or DACA applicants. AACOMAS deadline April 15, 2027. Early Decision offered."
   },
   {
     "id": 210,
@@ -4202,15 +5719,22 @@ export const MED_SCHOOLS = [
     "ownership": "Private",
     "established": 2012,
     "additionalCampuses": "",
-    "gpa": 3.55,
-    "mcat": 505,
+    "gpa": 3.63,
+    "mcat": 503.3,
     "acceptRate": 12.0,
     "tier": 5,
     "inStateBonus": false,
     "pediatricsFocus": 3,
-    "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "dataQuality": "curated",
+    "source": "AACOM college profile: Liberty University College of Osteopathic Medicine",
+    "sourceUrl": "https://www.aacom.org/detail-pages/com/liberty-university-college-of-osteopathic-medicine",
+    "sourceType": "aacom",
+    "asOf": "AACOM profile, read Dec 2026 (enrollment data for 2024-25)",
+    "statsType": "mean",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "matriculants": 159,
+    "inStatePercent": 19.5,
+    "requirements": "MCATs from May 5, 2023 through January 15, 2027 accepted. Supplemental application ($50) due March 15, 2027; AACOMAS deadline March 1, 2027. No international or DACA applicants. Has minimum GPA and MCAT cutoffs (values not published on the AACOM profile)."
   },
   {
     "id": 211,
@@ -4229,8 +5753,10 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the COCA directory.",
+    "sourceUrl": "https://osteopathic.org/wp-content/uploads/2018/03/colleges-of-osteopathic-medicine.pdf",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)"
   },
   {
     "id": 212,
@@ -4249,8 +5775,10 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 2,
     "dataQuality": "estimated",
-    "source": "Wikipedia list compiled from LCME/MSAR and Choose DO references",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_medical_schools_in_the_United_States"
+    "source": "Estimate (tier placeholder; no published class stats found). School listed in the COCA directory.",
+    "sourceUrl": "https://osteopathic.org/wp-content/uploads/2018/03/colleges-of-osteopathic-medicine.pdf",
+    "sourceType": "estimate",
+    "acceptRateSource": "Estimate (school does not publish offers)"
   }
 ];
 
