@@ -9,7 +9,7 @@ const MyList = lazy(() => import('./components/MyList'));
 const Timeline = lazy(() => import('./components/ApplicationPlan'));
 const ProfileEditor = lazy(() => import('./components/ProfileEditor'));
 
-const SITE_TITLE = "Jolene's med school plan";
+const SITE_TITLE = "Jolene's Med School Plan";
 
 // The open tab lives in the address (#/schools), so a refresh or the back button keeps your place.
 function tabFromHash() {

@@ -84,7 +84,7 @@ export default function McatChart({ gpa, mcat }) {
         Applicants for fall 2023, 2024, and 2025, combined. Tap or hover over a bar for the counts.
       </figcaption>
       <details className="chart-table">
-        <summary>Show the numbers as a table</summary>
+        <summary>Show the Numbers as a Table</summary>
         <table>
           <thead>
             <tr><th scope="col">MCAT</th><th scope="col">Applicants</th><th scope="col">Accepted</th><th scope="col">Rate</th></tr>

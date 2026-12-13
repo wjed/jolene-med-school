@@ -12,9 +12,9 @@ import CostDistanceChart from './charts/CostDistanceChart';
 import { Sources } from './Evidence';
 
 const SORTS = [
-  { id: 'odds', label: 'Best odds' },
-  { id: 'cost', label: 'Lowest cost' },
-  { id: 'distance', label: 'Closest to home' },
+  { id: 'odds', label: 'Best Odds' },
+  { id: 'cost', label: 'Lowest Cost' },
+  { id: 'distance', label: 'Closest to Home' },
 ];
 
 function yearlyCost(school) {
@@ -30,15 +30,9 @@ function sortKey(school, sortBy) {
   return -school.probability;
 }
 
-function balanceAdvice(buckets, total) {
+function balanceLine(buckets, total) {
   const count = Object.fromEntries(buckets.map((b) => [b.id, b.count]));
-  const reaches = count.reach + count.longshot;
-  if (count.safety + count.target === 0) {
-    return 'None of these are safety or target schools yet. Add a few where your odds are better, so you have a real chance somewhere.';
-  }
-  if (reaches > total * 0.75) return 'Most of these are reaches. Add a few more target schools to balance the list.';
-  if (reaches === 0) return "Every school here is a likely admit. There's room for a few reaches you'd love to attend.";
-  return 'A good mix: a few reaches, with safer schools to fall back on.';
+  return `Safety or target: ${count.safety + count.target} of ${total}. Reach or long shot: ${count.reach + count.longshot} of ${total}.`;
 }
 
 function CompareRow({ school, onRemove }) {
@@ -75,18 +69,18 @@ function CompareRow({ school, onRemove }) {
         {ranking && <span className="ranking">{ranking}</span>}
       </div>
       <div className="compare-cell compare-odds">
-        <span className="compare-label">Your odds</span>
+        <span className="compare-label">Your Odds</span>
         <span className="compare-value">{formatOdds(school.probability)}</span>
         <span className="compare-note">{CLASSIFICATION_LABELS[school.classification]}</span>
         <Meter value={Math.max(school.probability, 1)} className="meter-odds" />
       </div>
       <div className="compare-cell compare-cost">
-        <span className="compare-label">Per year</span>
+        <span className="compare-label">Per Year</span>
         <span className={`compare-value${cost == null ? ' is-missing' : ''}`}>{cost != null ? formatMoney(cost) : 'Not listed'}</span>
         <span className="compare-note">{costNote}</span>
       </div>
       <div className="compare-cell compare-distance">
-        <span className="compare-label">From home</span>
+        <span className="compare-label">From Home</span>
         <span className={`compare-value${travel ? '' : ' is-missing'}`}>{distance}</span>
         <span className="compare-note">{distanceNote}</span>
       </div>
@@ -108,12 +102,12 @@ export default function MyList({ onNavigate }) {
   if (schools.length === 0) {
     return (
       <>
-        <PageHeader title="My list" />
+        <PageHeader title="My List" />
         <div className="empty-card">
           <Star size={28} aria-hidden="true" />
-          <h2>No schools on your list yet</h2>
+          <h2>No Schools on Your List Yet</h2>
           <p>Star schools on the Schools tab and they'll show up here, side by side, with your odds, the cost, and how far each one is from home.</p>
-          <button type="button" className="button button-primary" onClick={() => onNavigate('schools')}>Find schools</button>
+          <button type="button" className="button button-primary" onClick={() => onNavigate('schools')}>Find Schools</button>
         </div>
       </>
     );
@@ -133,22 +127,21 @@ export default function MyList({ onNavigate }) {
 
   return (
     <>
-      <PageHeader title="My list">
+      <PageHeader title="My List">
         {schools.length} {schools.length === 1 ? 'school' : 'schools'} you've starred, side by side.
-        {schools.length < 15 ? ' Most people apply to 15 to 25.' : ''}
       </PageHeader>
 
       <section className="section" aria-labelledby="list-balance">
-        <h2 id="list-balance">Balance</h2>
-        <p className="section-note">{balanceAdvice(buckets, schools.length)}</p>
+        <h2 id="list-balance">Odds Balance</h2>
+        <p className="section-note">{balanceLine(buckets, schools.length)}</p>
         <OddsSplit buckets={buckets} total={schools.length} showExamples={false} />
       </section>
 
       <section className="section" aria-labelledby="list-compare">
         <div className="section-head">
-          <h2 id="list-compare">Side by side</h2>
+          <h2 id="list-compare">Side by Side</h2>
           <div className="field field-inline">
-            <label htmlFor="list-sort">Sort by</label>
+            <label htmlFor="list-sort">Sort By</label>
             <select id="list-sort" className="select" value={sortBy} onChange={(e) => setSortBy(e.target.value)}>
               {SORTS.map((sort) => <option key={sort.id} value={sort.id}>{sort.label}</option>)}
             </select>
@@ -161,12 +154,12 @@ export default function MyList({ onNavigate }) {
         </ol>
         <p className="fine-print section-body">
           Open a school on the Schools tab for its sources and more detail.{' '}
-          <button type="button" className="link-button" onClick={clearAll}>Remove all</button>
+          <button type="button" className="link-button" onClick={clearAll}>Remove All</button>
         </p>
       </section>
 
       <section className="section" aria-labelledby="list-map">
-        <h2 id="list-map">Cost and distance</h2>
+        <h2 id="list-map">Cost and Distance</h2>
         <CostDistanceChart schools={schools} />
         {!schools.some((s) => yearlyCost(s) != null) && (
           <p className="section-note">Costs and drive times will show up here as they're added for each school.</p>
@@ -174,7 +167,7 @@ export default function MyList({ onNavigate }) {
       </section>
 
       <section className="section" aria-labelledby="list-fees">
-        <h2 id="list-fees">What applying will cost</h2>
+        <h2 id="list-fees">Application Fees</h2>
         <p className="fee-total">
           <span className="fee-amount">{formatMoney(fees.total)}</span>
           <span>in primary application fees for {counted} {counted === 1 ? 'school' : 'schools'}</span>

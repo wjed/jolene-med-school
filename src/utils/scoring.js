@@ -117,7 +117,7 @@ export const CLASSIFICATION_LABELS = {
   safety: 'Safety',
   target: 'Target',
   reach: 'Reach',
-  longshot: 'Long shot',
+  longshot: 'Long Shot',
 };
 
 export function classifySchool(probability) {

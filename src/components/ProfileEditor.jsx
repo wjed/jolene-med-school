@@ -2,8 +2,7 @@ import { useRef, useState } from 'react';
 import { Download, RotateCcw, Upload } from 'lucide-react';
 import { useProfileStore } from '../store/profileStore';
 import { ACTIVITY_CATEGORIES } from '../data/activities';
-import { activityStanding } from '../utils/summary';
-import { PageHeader, Meter } from './ui';
+import { PageHeader } from './ui';
 import { Sources } from './Evidence';
 
 const US_STATES = [
@@ -101,20 +100,20 @@ export default function ProfileEditor() {
       )}
 
       <section className="form-section" aria-labelledby="about">
-        <h2 id="about">About you</h2>
+        <h2 id="about">About You</h2>
         <div className="form-grid">
-          <TextField id="name" label="Full name" value={profile.name} onChange={(name) => updateProfile({ name })} />
+          <TextField id="name" label="Full Name" value={profile.name} onChange={(name) => updateProfile({ name })} />
           <TextField id="school" label="College" value={profile.school} onChange={(school) => updateProfile({ school })} />
           <TextField id="major" label="Major" value={profile.major} onChange={(major) => updateProfile({ major })} />
           <div className="field">
-            <label htmlFor="class-year">Class year</label>
+            <label htmlFor="class-year">Class Year</label>
             <select id="class-year" className="select" value={profile.year ?? ''} onChange={(e) => updateProfile({ year: e.target.value })}>
               {!CLASS_YEARS.includes(profile.year) && <option value={profile.year ?? ''}>{profile.year || 'Choose one'}</option>}
               {CLASS_YEARS.map((year) => <option key={year} value={year}>{year}</option>)}
             </select>
           </div>
           <div className="field">
-            <label htmlFor="grad-year">Graduation year</label>
+            <label htmlFor="grad-year">Graduation Year</label>
             <input
               id="grad-year"
               className="input"
@@ -126,14 +125,14 @@ export default function ProfileEditor() {
             />
           </div>
           <div className="field">
-            <label htmlFor="state">State you're a resident of</label>
+            <label htmlFor="state">State of Residence</label>
             <select id="state" className="select" value={profile.state} onChange={(e) => updateProfile({ state: e.target.value })}>
               {US_STATES.map(([code, name]) => <option key={code} value={code}>{name}</option>)}
             </select>
             <span className="field-hint">Public schools favor their own state's residents.</span>
           </div>
           <div className="field">
-            <label htmlFor="specialty">Specialty you're aiming for</label>
+            <label htmlFor="specialty">Intended Specialty</label>
             <select id="specialty" className="select" value={profile.targetSpecialty} onChange={(e) => updateProfile({ targetSpecialty: e.target.value })}>
               {SPECIALTIES.map((s) => <option key={s} value={s}>{s}</option>)}
             </select>
@@ -157,7 +156,7 @@ export default function ProfileEditor() {
             <span className="field-hint">Biology, chemistry, physics, and math</span>
           </div>
           <div className="field">
-            <label htmlFor="mcat">MCAT score</label>
+            <label htmlFor="mcat">MCAT Score</label>
             <input id="mcat" className="input" type="number" min="472" max="528" value={profile.mcat ?? ''} placeholder="Not taken yet"
               onChange={(e) => updateProfile({ mcat: e.target.value ? parseInt(e.target.value, 10) : null })} />
             <span className="field-hint">472 to 528. A practice score works too.</span>
@@ -165,8 +164,8 @@ export default function ProfileEditor() {
         </div>
         {!profile.mcat && (
           <p className="notice">
-            With no MCAT score, the school odds assume you'd score right at each school's median, and the application score uses a placeholder.
-            Add a practice score to see a more realistic list.
+            With no MCAT score, the school odds assume you'd score right at each school's median.
+            Add a practice score to see the odds at that score.
           </p>
         )}
         <Sources ids={['aamcFacts2025', 'mcatPercentiles', 'msar']} />
@@ -176,7 +175,6 @@ export default function ProfileEditor() {
         <h2 id="experience">Experience</h2>
         <ul>
           {ACTIVITY_CATEGORIES.map((category) => {
-            const value = Number(profile.activities[category.id]) || 0;
             const inputId = `activity-${category.id}`;
             return (
               <li key={category.id} className="activity-row">
@@ -192,8 +190,6 @@ export default function ProfileEditor() {
                   value={profile.activities[category.id] ?? 0}
                   onChange={(e) => updateActivity(category.id, e.target.value)}
                 />
-                <Meter value={value} max={category.minGreat} />
-                <p className="activity-mark">{activityStanding(category, value)}</p>
               </li>
             );
           })}

@@ -12,9 +12,9 @@ import { ExternalLink, Sources } from './Evidence';
 
 const MCAT_CHOICES = Array.from({ length: 29 }, (_, i) => 500 + i);
 const SORTS = [
-  { id: 'odds', label: 'Best odds' },
-  { id: 'distance', label: 'Closest to home' },
-  { id: 'cost', label: 'Lowest tuition' },
+  { id: 'odds', label: 'Best Odds' },
+  { id: 'distance', label: 'Closest to Home' },
+  { id: 'cost', label: 'Lowest Tuition' },
 ];
 const LAST = Number.MAX_VALUE;
 
@@ -76,7 +76,7 @@ function SchoolDetails({ school }) {
     <div id={`school-${school.id}-details`} className="school-details">
       <dl className="facts">
         {costs && (
-          <Fact label="Cost per year">
+          <Fact label="Cost per Year">
             {costs.tuition != null && (
               <span className="fact-line">
                 {formatMoney(costs.tuition)} tuition and fees{costs.rate ? `, at the ${costs.rate} rate` : ''}
@@ -88,7 +88,7 @@ function SchoolDetails({ school }) {
           </Fact>
         )}
         {travel && (
-          <Fact label="From home">
+          <Fact label="From Home">
             {travel.flight ? (
               <span className="fact-line">You'd need to fly.</span>
             ) : (
@@ -107,7 +107,7 @@ function SchoolDetails({ school }) {
             {usNews.note && <span className="fact-note">{usNews.note}</span>}
           </Fact>
         )}
-        {details?.childrensHospital && <Fact label="Pediatric training">{details.childrensHospital}</Fact>}
+        {details?.childrensHospital && <Fact label="Pediatric Training">{details.childrensHospital}</Fact>}
         {classLine && (
           <Fact label="Applicants">
             <span className="fact-line">{classLine}</span>
@@ -125,7 +125,7 @@ function SchoolDetails({ school }) {
         {school.residencyNote && <Fact label="Residency">{school.residencyNote}</Fact>}
         {school.accreditation && <Fact label="Accreditation">{school.accreditation}</Fact>}
         {minimums.length > 0 && <Fact label="Minimums">{minimums.join(', ')}</Fact>}
-        {school.requirements && <Fact label="Also required">{school.requirements}</Fact>}
+        {school.requirements && <Fact label="Also Required">{school.requirements}</Fact>}
         {['Public', 'Private', 'State-related'].includes(school.ownership) && (
           <Fact label="Type">
             {school.ownership}{school.established ? `, opened in ${school.established}` : ''}
@@ -269,7 +269,7 @@ export default function SchoolMatcher({ onNavigate }) {
   } else if (profile.mcat) {
     mcatNote = `Using your ${profile.mcat}. Pick another score to see how the list would change.`;
   } else {
-    mcatNote = "With no score yet, the odds assume you'd score right at each school's median. Pick a score to see a more realistic list.";
+    mcatNote = "With no score yet, the odds assume you'd score right at each school's median. Pick a score to see the odds at that score.";
   }
 
   function resetFilters() {
@@ -281,14 +281,14 @@ export default function SchoolMatcher({ onNavigate }) {
   return (
     <>
       <PageHeader title="Schools">
-        All {ranked.length} U.S. MD and DO schools, sorted by your estimated odds. Star the ones you might apply to. Aim for 15 to 25.
+        All {ranked.length} U.S. MD and DO schools, sorted by your estimated odds. Star the ones you might apply to.
       </PageHeader>
 
       <div className="mcat-pick">
         <div className="field">
-          <label htmlFor="odds-mcat">MCAT score for these odds</label>
+          <label htmlFor="odds-mcat">MCAT Score for These Odds</label>
           <select id="odds-mcat" className="select" value={mcatChoice} onChange={(e) => setMcatChoice(e.target.value)}>
-            <option value="">{profile.mcat ? `Your score (${profile.mcat})` : 'Not taken yet'}</option>
+            <option value="">{profile.mcat ? `Your Score (${profile.mcat})` : 'Not Taken Yet'}</option>
             {MCAT_CHOICES.map((score) => (
               <option key={score} value={score}>{score} ({ordinal(mcatPercentile(score))} percentile)</option>
             ))}
@@ -303,7 +303,7 @@ export default function SchoolMatcher({ onNavigate }) {
           <input id="school-search" className="input" type="search" placeholder="School, city, or state" value={query} onChange={(e) => setQuery(e.target.value)} />
         </div>
         <div className="field">
-          <label htmlFor="school-odds">Your odds</label>
+          <label htmlFor="school-odds">Your Odds</label>
           <select id="school-odds" className="select" value={odds} onChange={(e) => setOdds(e.target.value)}>
             <option value="all">Any</option>
             {ODDS_ORDER.map((id) => <option key={id} value={id}>{CLASSIFICATION_LABELS[id]} ({counts[id]})</option>)}
@@ -319,7 +319,7 @@ export default function SchoolMatcher({ onNavigate }) {
         </div>
         {showSort && (
           <div className="field">
-            <label htmlFor="school-sort">Sort by</label>
+            <label htmlFor="school-sort">Sort By</label>
             <select id="school-sort" className="select" value={sortBy} onChange={(e) => setSortBy(e.target.value)}>
               {SORTS.map((sort) => <option key={sort.id} value={sort.id}>{sort.label}</option>)}
             </select>
@@ -334,7 +334,7 @@ export default function SchoolMatcher({ onNavigate }) {
         </p>
         {starredCount > 0 && (
           <button type="button" className="more-link" onClick={() => onNavigate('my-list')}>
-            Compare your list
+            Compare Your List
             <ArrowRight size={16} aria-hidden="true" />
           </button>
         )}
@@ -352,13 +352,13 @@ export default function SchoolMatcher({ onNavigate }) {
           <span className="num">GPA</span>
           <span className="num">MCAT</span>
           <span className="num">Accepts</span>
-          <span>Your odds</span>
+          <span>Your Odds</span>
         </div>
         {shown.length === 0 ? (
           <div className="empty-state">
             <p>No schools match these filters.</p>
             <p className="section-body">
-              <button type="button" className="button" onClick={resetFilters}>Clear filters</button>
+              <button type="button" className="button" onClick={resetFilters}>Clear Filters</button>
             </p>
           </div>
         ) : (

@@ -14,13 +14,13 @@ export default function Layout({ activeTab, onNavigate, children }) {
 
   return (
     <>
-      <a className="skip-link" href="#main">Skip to content</a>
+      <a className="skip-link" href="#main">Skip to Content</a>
       <header className="site-header">
         <div className="site-header-inner">
           <button type="button" className="brand" onClick={() => onNavigate('overview')}>
             <img src={joleneHeadshot} alt="" width="44" height="44" />
             <span className="brand-text">
-              <span className="brand-name">{firstName}'s med school plan</span>
+              <span className="brand-name">{firstName}'s Med School Plan</span>
               <span className="brand-sub">{[school, profile.gradYear && `Class of ${profile.gradYear}`].filter(Boolean).join(', ')}</span>
             </span>
           </button>

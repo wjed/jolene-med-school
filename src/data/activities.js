@@ -5,7 +5,7 @@
 export const ACTIVITY_CATEGORIES = [
   {
     id: "clinical_hours",
-    label: "Clinical hours",
+    label: "Clinical Hours",
     unit: "hours",
     description: "Hands-on patient care, like EMT shifts, scribing, or clinical volunteering.",
     impactPer100: 8,
@@ -25,7 +25,7 @@ export const ACTIVITY_CATEGORIES = [
   },
   {
     id: "volunteering_hours",
-    label: "Non-clinical volunteering",
+    label: "Non-Clinical Volunteering",
     unit: "hours",
     description: "Service that isn't patient care.",
     impactPer100: 5,
@@ -45,7 +45,7 @@ export const ACTIVITY_CATEGORIES = [
   },
   {
     id: "leadership",
-    label: "Leadership roles",
+    label: "Leadership Roles",
     unit: "roles",
     description: "Officer positions, club president, team captain, and similar roles.",
     impactPer100: 9,
@@ -55,7 +55,7 @@ export const ACTIVITY_CATEGORIES = [
   },
   {
     id: "teaching",
-    label: "Teaching and tutoring",
+    label: "Teaching and Tutoring",
     unit: "hours",
     description: "TA work, tutoring, and learning assistant jobs.",
     impactPer100: 6,
@@ -65,7 +65,7 @@ export const ACTIVITY_CATEGORIES = [
   },
   {
     id: "publications",
-    label: "Posters and papers",
+    label: "Posters and Papers",
     unit: "count",
     description: "Papers you wrote or helped write, plus conference abstracts and posters.",
     impactPer100: 10,
@@ -75,7 +75,7 @@ export const ACTIVITY_CATEGORIES = [
   },
   {
     id: "awards",
-    label: "Honors and awards",
+    label: "Honors and Awards",
     unit: "count",
     description: "Scholarships, Dean's List, and department honors.",
     impactPer100: 5,

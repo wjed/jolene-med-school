@@ -49,12 +49,12 @@ export default function Timeline() {
   const phase = (id, title, when, note) => ({ kind: 'phase', id, title, when, note });
   const [opens, submit, sent, ...rest] = milestones;
   const entries = [
-    phase('Now', 'Now', `${monthName(today.getMonth())} ${today.getFullYear()}`, 'Worth starting this semester.'),
-    phase('Next', 'Before applications open', `Through April ${applyYear}`, 'Get these done before AMCAS opens, so you can submit early.'),
+    phase('Now', 'Now', `${monthName(today.getMonth())} ${today.getFullYear()}`, ''),
+    phase('Next', 'Before Applications Open', `Through April ${applyYear}`, ''),
     opens,
     submit,
     sent,
-    phase('Later', 'While you apply', `Summer ${applyYear}`, 'Secondary applications arrive once schools have your application.'),
+    phase('Later', 'While You Apply', `Summer ${applyYear}`, 'Secondary applications arrive once schools have your application.'),
     ...rest,
   ];
   const sourceIds = [...new Set([...tasks.flatMap((task) => task.sourceIds), ...milestones.flatMap((m) => m.sourceIds)])];
@@ -66,7 +66,7 @@ export default function Timeline() {
       </PageHeader>
 
       <fieldset className="start-picker">
-        <legend>When do you want to start medical school?</legend>
+        <legend>Start Year</legend>
         <div className="segmented">
           {options.map((year) => (
             <label key={year} className="segment">
@@ -83,7 +83,7 @@ export default function Timeline() {
           ))}
         </div>
         <p className="start-note">
-          You'd apply in the summer of {applyYear}. {describeWait(opens.date)} until AMCAS opens.
+          Application cycle: summer {applyYear}. AMCAS opens: {opens.when}.
         </p>
       </fieldset>
 
@@ -100,9 +100,9 @@ export default function Timeline() {
               <li key={entry.id} className={`tl-item tl-phase${entry.id === 'Now' ? ' is-now' : ''}`}>
                 <span className="tl-marker" aria-hidden="true" />
                 <div className="tl-body">
-                  <p className="tl-when">{entry.id === 'Now' ? `You are here: ${entry.when}` : entry.when}</p>
+                  <p className="tl-when">{entry.when}</p>
                   <h2 className="tl-title">{entry.title}</h2>
-                  <p className="tl-note">{entry.note}</p>
+                  {entry.note && <p className="tl-note">{entry.note}</p>}
                   <ul className="task-list">
                     {phaseTasks.map((task) => (
                       <TaskItem

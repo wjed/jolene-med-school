@@ -49,7 +49,7 @@ export default function CostDistanceChart({ schools }) {
   const present = ODDS_ORDER.filter((id) => points.some((p) => p.school.classification === id));
   const active = points.find((p) => p.school.id === activeId);
   const missing = schools.length - points.length;
-  const costLabel = useTotal ? 'Total cost per year' : 'Tuition and fees per year';
+  const costLabel = useTotal ? 'Total Cost per Year' : 'Tuition and Fees per Year';
 
   function describe(point) {
     const { school } = point;
@@ -97,7 +97,7 @@ export default function CostDistanceChart({ schools }) {
           {xTicks.map((tick) => <span key={tick} style={{ left: `${left(tick)}%` }}>{tick} hr</span>)}
         </div>
       </div>
-      <p className="axis-title is-x">Hours by car from home</p>
+      <p className="axis-title is-x">Hours by Car from Home</p>
       <p className="chart-readout" aria-live="polite">
         {active ? describe(active) : 'Tap or hover over a dot to see which school it is.'}
       </p>
