@@ -1181,11 +1181,12 @@ export const SCHOOL_DETAILS = {
   81: {
     lat: 43.71, lon: -72.28,
     driveHours: 10.6, driveMiles: 512,
-    tuitionResident: 77729, tuitionNonresident: 77729,
+    tuitionResident: 77784, tuitionNonresident: 77784,
+    coaResident: 105580, coaNonresident: 105580,
     costYear: '2026-27',
     usNewsResearch: 'Tier 2', usNewsPrimaryCare: 'Tier 1', usNewsEdition: '2026',
     sources: [
-      { label: 'AAMC Tuition and Student Fees report, 2026-27 (first-year tuition + fees; health insurance not included)', url: 'https://www.aamc.org/data-reports/reporting-tools/report/tuition-and-student-fees-reports' },
+      { label: 'Geisel School of Medicine cost of attendance, MD program 2026-27, Phase 1 year 1 (tuition + activity, health access, document, student services, clinical access and disability insurance fees; health insurance not included)', url: 'https://geiselmed.dartmouth.edu/financial-aid/info/cost-of-attendance/' },
       { label: 'U.S. News 2026 Best Medical Schools: Research', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/research-rankings' },
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
@@ -1289,11 +1290,12 @@ export const SCHOOL_DETAILS = {
   88: {
     lat: 42.9, lon: -78.87,
     driveHours: 8.1, driveMiles: 374,
-    tuitionResident: 49121, tuitionNonresident: 73840,
+    tuitionResident: 50022, tuitionNonresident: 74742,
+    coaResident: 83331, coaNonresident: 108051,
     costYear: '2026-27',
     usNewsResearch: 'Tier 3', usNewsPrimaryCare: 'Tier 3', usNewsEdition: '2026',
     sources: [
-      { label: 'AAMC Tuition and Student Fees report, 2026-27 (first-year tuition + fees; health insurance not included)', url: 'https://www.aamc.org/data-reports/reporting-tools/report/tuition-and-student-fees-reports' },
+      { label: 'Jacobs School of Medicine 2026-27 MD estimated cost of attendance, Class of 2030 (tuition + university fees + medical school direct charges; resident = New York)', url: 'https://medicine.buffalo.edu/education/md/about-the-program/tuition-and-fees.html' },
       { label: 'U.S. News 2026 Best Medical Schools: Research', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/research-rankings' },
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
@@ -1440,11 +1442,12 @@ export const SCHOOL_DETAILS = {
   98: {
     lat: 40.91, lon: -73.12,
     driveHours: 6.6, driveMiles: 306,
-    tuitionResident: 50958, tuitionNonresident: 75678,
+    tuitionResident: 50682, tuitionNonresident: 75402,
     costYear: '2026-27',
     usNewsResearch: 'Tier 2', usNewsPrimaryCare: 'Tier 3', usNewsEdition: '2026',
     sources: [
-      { label: 'AAMC Tuition and Student Fees report, 2026-27 (first-year tuition + fees; health insurance not included)', url: 'https://www.aamc.org/data-reports/reporting-tools/report/tuition-and-student-fees-reports' },
+      { label: 'Renaissance School of Medicine cost of attendance, entering 2026 students, Class of 2030 (tuition + fees; the page\'s fee line includes health insurance, which is left out here; no single total published; resident = New York)', url: 'https://renaissance.stonybrookmedicine.edu/admissions/financial_info' },
+      { label: 'Stony Brook University medical student billing rates, fall 2026 (activity, comprehensive and clinical skills fees per semester)', url: 'https://www.stonybrook.edu/sfs/tuition-fees/professional-program-medicine.html' },
       { label: 'U.S. News 2026 Best Medical Schools: Research', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/research-rankings' },
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
