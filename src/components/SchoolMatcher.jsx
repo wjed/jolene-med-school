@@ -26,6 +26,11 @@ function capitalize(text) {
   return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
+// "Class entering 2025" -> "class entering 2025", but "AACOM profile" and "GPA: ..." stay as written.
+function lowerFirst(text) {
+  return /^[A-Z][a-z]/.test(text) ? text.charAt(0).toLowerCase() + text.slice(1) : text;
+}
+
 function sortValue(school, sortBy) {
   if (sortBy === 'distance') return school.travel?.hours ?? LAST;
   if (sortBy === 'cost') return school.costs?.tuition ?? LAST;
@@ -34,6 +39,7 @@ function sortValue(school, sortBy) {
 
 function hasMoreToShow(school) {
   return Boolean(school.details)
+    || school.sourceType === 'estimate'
     || school.inStatePercent != null
     || school.mcatMin != null
     || school.gpaMin != null
@@ -70,25 +76,37 @@ function SchoolDetails({ school }) {
   const sources = [
     ...(details?.sources ?? []),
     ...(school.dataQuality === 'curated' && school.sourceUrl ? [{ label: school.source, url: school.sourceUrl }] : []),
-  ];
+    ...(school.otherSources ?? []),
+  ].filter((source, index, all) => all.findIndex((other) => other.url === source.url) === index);
+  const statNotes = [school.statsNote, school.gpaNote, school.mcatNote].filter(Boolean);
+  const placeholder = school.sourceType === 'estimate';
 
   return (
     <div id={`school-${school.id}-details`} className="school-details">
       <dl className="facts">
-        {costs && (
+        {placeholder && (
+          <Fact label="GPA and MCAT">
+            <span className="fact-line">The numbers shown are placeholders, not published class numbers.</span>
+            {statNotes.map((note) => <span key={note} className="fact-line">{note}</span>)}
+            {school.sourceUrl && (
+              <span className="fact-note"><ExternalLink href={school.sourceUrl}>Source</ExternalLink></span>
+            )}
+          </Fact>
+        )}
+        {(costs || details?.costNote) && (
           <Fact label="Cost per Year">
-            {costs.tuition != null && (
+            {costs?.tuition != null && (
               <span className="fact-line">
                 {formatMoney(costs.tuition)} tuition and fees{costs.rate ? `, at the ${costs.rate} rate` : ''}
               </span>
             )}
-            {costs.total != null && (
+            {costs?.total != null && (
               <span className="fact-line">
                 {formatMoney(costs.total)} with housing, food, and other costs{costs.totalYear ? ` (${costs.totalYear} figure)` : ''}
               </span>
             )}
             {details.costNote && <span className="fact-line">{details.costNote}</span>}
-            {costs.year && <span className="fact-note">{costs.year} figures</span>}
+            {costs?.year && <span className="fact-note">{costs.year} figures</span>}
           </Fact>
         )}
         {travel && (
@@ -137,10 +155,13 @@ function SchoolDetails({ school }) {
         )}
       </dl>
       <p className="fine-print">
+        {school.asOf && `GPA and MCAT: ${school.statsType ? `${school.statsType}s, ` : ''}${lowerFirst(school.asOf).replace(/\.$/, '')}. `}
+        {!placeholder && statNotes.map((note) => `${note} `).join('')}
+        {school.sourceType === 'aggregator' && 'The school does not publish these, so they come from a third-party compilation. '}
         {details?.website && (
           <>
             <ExternalLink href={details.website}>Admissions page</ExternalLink>
-            {sources.length > 0 && '. '}
+            {'. '}
           </>
         )}
         {sources.length > 0 && (
@@ -152,11 +173,9 @@ function SchoolDetails({ school }) {
                 <ExternalLink href={source.url}>{source.label}</ExternalLink>
               </span>
             ))}
+            .
           </>
         )}
-        {school.asOf && ` GPA and MCAT: ${school.statsType ? `${school.statsType}s, ` : ''}${school.asOf.charAt(0).toLowerCase()}${school.asOf.slice(1)}.`}
-        {school.gpaNote && ` ${school.gpaNote}`}
-        {school.sourceType === 'aggregator' && ' The school does not publish these, so they come from a third-party compilation.'}
       </p>
     </div>
   );
@@ -166,7 +185,7 @@ function SchoolRow({ school, starred, inState, open, onToggleStar, onToggleOpen 
   const estimated = school.dataQuality !== 'curated';
   const acceptEstimated = school.acceptRateSource ? /^estimate/i.test(school.acceptRateSource) : estimated;
   const numClass = `num${estimated ? ' est' : ''}`;
-  const estTitle = estimated ? 'Estimated from how selective the school is' : undefined;
+  const estTitle = estimated ? 'Placeholder: the school has not published this' : undefined;
   const travelText = describeTravel(school.travel);
   const expandable = hasMoreToShow(school);
 
