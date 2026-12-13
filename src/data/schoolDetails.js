@@ -1673,6 +1673,7 @@ export const SCHOOL_DETAILS = {
     ],
   },
   // Drexel University College of Medicine (MD, Philadelphia, PA)
+  // Location: University City campus (60 N. 36th St.), home of first- and second-year MD students since August 2023.
   115: {
     lat: 39.95, lon: -75.2,
     driveHours: 3.4, driveMiles: 159,
@@ -2397,9 +2398,12 @@ export const SCHOOL_DETAILS = {
   164: {
     lat: 33.54, lon: -112.19,
     driveHours: 41, driveMiles: 2334,
+    tuitionResident: 84222, tuitionNonresident: 84222,
+    costYear: '2026-27',
     usNewsResearch: 'Unranked', usNewsPrimaryCare: 'Unranked', usNewsEdition: '2026',
     usNewsNote: 'Unranked: the school declined to fill out the U.S. News statistical survey.',
     sources: [
+      { label: 'Midwestern University 2026-27 cost of attendance budget, Doctor of Osteopathic Medicine in Glendale, AZ, 1st year (tuition + student services and disability insurance fees; no single total published)', url: 'https://www.midwestern.edu/admissions/paying-college/cost-attendance/glendale-campus-budgets/costs-doctor-osteopathic-medicine-glendale' },
       { label: 'U.S. News 2026 Best Medical Schools: Research', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/research-rankings' },
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
@@ -2510,8 +2514,11 @@ export const SCHOOL_DETAILS = {
   171: {
     lat: 26.08, lon: -80.24,
     driveHours: 19.3, driveMiles: 1042,
+    tuitionResident: 77308, tuitionNonresident: 77308,
+    costYear: '2026-27',
     usNewsResearch: 'Tier 4', usNewsPrimaryCare: 'Tier 3', usNewsEdition: '2026',
     sources: [
+      { label: 'NSU Dr. Kiran C. Patel College of Osteopathic Medicine 2026-27 costs, D.O. first year (tuition before scholarships + fees; no total published)', url: 'https://osteopathic.nova.edu/admissions/tuition-fees.html' },
       { label: 'U.S. News 2026 Best Medical Schools: Research', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/research-rankings' },
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
@@ -2557,9 +2564,13 @@ export const SCHOOL_DETAILS = {
   175: {
     lat: 43.59, lon: -116.38,
     driveHours: 41.6, driveMiles: 2377,
+    tuitionResident: 70090, tuitionNonresident: 70090,
+    coaResident: 110825, coaNonresident: 110825,
+    costYear: '2026-27',
     usNewsResearch: 'Unranked', usNewsPrimaryCare: 'Unranked', usNewsEdition: '2026',
     usNewsNote: 'Unranked: the school declined to fill out the U.S. News statistical survey.',
     sources: [
+      { label: 'Idaho College of Osteopathic Medicine 2026-27 estimated cost of attendance, OMS I (tuition; no separate fees listed)', url: 'https://www.icom.edu/admission-aid/cost/' },
       { label: 'U.S. News 2026 Best Medical Schools: Research', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/research-rankings' },
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
@@ -2578,9 +2589,12 @@ export const SCHOOL_DETAILS = {
   177: {
     lat: 41.79, lon: -87.99,
     driveHours: 13.4, driveMiles: 703,
+    tuitionResident: 86780, tuitionNonresident: 86780,
+    costYear: '2026-27',
     usNewsResearch: 'Unranked', usNewsPrimaryCare: 'Unranked', usNewsEdition: '2026',
     usNewsNote: 'Unranked: the school declined to fill out the U.S. News statistical survey.',
     sources: [
+      { label: 'Midwestern University 2026-27 cost of attendance budget, Doctor of Osteopathic Medicine in Downers Grove, IL, 1st year (tuition + student services and disability insurance fees; no single total published)', url: 'https://www.midwestern.edu/admissions/paying-college/cost-attendance/downers-grove-campus-budgets/costs-doctor-osteopathic-medicine-downers-grove' },
       { label: 'U.S. News 2026 Best Medical Schools: Research', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/research-rankings' },
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
@@ -2860,9 +2874,14 @@ export const SCHOOL_DETAILS = {
   197: {
     lat: 39.34, lon: -82.1,
     driveHours: 6.8, driveMiles: 345,
+    tuitionResident: 44196, tuitionNonresident: 68056,
+    coaResident: 88726, coaNonresident: 112586,
+    costYear: '2026-27',
     usNewsResearch: 'Unranked', usNewsPrimaryCare: 'Unranked', usNewsEdition: '2026',
     usNewsNote: 'Unranked: the school declined to fill out the U.S. News statistical survey.',
     sources: [
+      { label: 'Ohio University Heritage College 2026-27 educational budget, year 1 (tuition + general, resource technology and SIS/network fees, plus the out-of-state fee for nonresidents; resident = Ohio)', url: 'https://catmailohio.sharepoint.com/:b:/s/HCOM-Website/EUBGoedEdugRr0QtduUsxq8BP12_pXP80oEYX9BuxVX_Pg?e=IvScY8' },
+      { label: 'Heritage College cost of attendance page, which links the 2026-27 educational budget', url: 'https://www.ohio.edu/medicine/med-admissions/financing/attendance-cost' },
       { label: 'U.S. News 2026 Best Medical Schools: Research', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/research-rankings' },
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
@@ -2997,8 +3016,11 @@ export const SCHOOL_DETAILS = {
   205: {
     lat: 30.27, lon: -95.46,
     driveHours: 25.8, driveMiles: 1373,
+    tuitionResident: 26500, tuitionNonresident: 41600,
+    costYear: '2026-27',
     usNewsResearch: 'Tier 4', usNewsPrimaryCare: 'Unranked', usNewsEdition: '2026',
     sources: [
+      { label: 'Sam Houston State University 2026-27 charges for the College of Osteopathic Medicine, fall and spring (program fee + statutory tuition; insurance not included; resident = Texas)', url: 'https://www.shsu.edu/offices-departments/student-account-services/cashiering-services/tuition-fees' },
       { label: 'U.S. News 2026 Best Medical Schools: Research', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/research-rankings' },
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
@@ -3034,9 +3056,13 @@ export const SCHOOL_DETAILS = {
   208: {
     lat: 40.21, lon: -111.66,
     driveHours: 37.3, driveMiles: 2094,
+    tuitionResident: 73845, tuitionNonresident: 73845,
+    coaResident: 119607, coaNonresident: 119607,
+    costYear: '2026-27',
     usNewsResearch: 'Unranked', usNewsPrimaryCare: 'Unranked', usNewsEdition: '2026',
     usNewsNote: 'Unranked: the school declined to fill out the U.S. News statistical survey.',
     sources: [
+      { label: 'Noorda College of Osteopathic Medicine 2026-27 estimated cost of attendance, DO 2030 cohort, OMS I (tuition + student fees)', url: 'https://www.noorda.edu/tuition/' },
       { label: 'U.S. News 2026 Best Medical Schools: Research', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/research-rankings' },
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
