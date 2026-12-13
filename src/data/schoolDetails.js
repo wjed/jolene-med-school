@@ -1229,7 +1229,7 @@ export const SCHOOL_DETAILS = {
     usNewsResearch: 'Unranked', usNewsPrimaryCare: 'Unranked', usNewsEdition: '2026',
     usNewsNote: 'Unranked: the school declined to fill out the U.S. News statistical survey.',
     sources: [
-      { label: 'AAMC Tuition and Student Fees report, 2026-27 (first-year tuition + fees; health insurance not included)', url: 'https://www.aamc.org/data-reports/reporting-tools/report/tuition-and-student-fees-reports' },
+      { label: 'Albany Medical College financial aid guide 2026-27, MD program educational costs (tuition + student health fee; no total cost of attendance published)', url: 'https://www.amc.edu/wp-content/uploads/sites/3/2026/08/AMC-26-27-Student-FA-Guide_1.7.26.pdf' },
       { label: 'U.S. News 2026 Best Medical Schools: Research', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/research-rankings' },
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
@@ -1266,11 +1266,12 @@ export const SCHOOL_DETAILS = {
     lat: 40.66, lon: -73.95,
     driveHours: 5.3, driveMiles: 249,
     tuitionResident: 47472, tuitionNonresident: 74332,
+    coaResident: 86031, coaNonresident: 112891,
     costYear: '2026-27',
     usNewsResearch: 'Unranked', usNewsPrimaryCare: 'Unranked', usNewsEdition: '2026',
     usNewsNote: 'Unranked: the school declined to fill out the U.S. News statistical survey.',
     sources: [
-      { label: 'AAMC Tuition and Student Fees report, 2026-27 (first-year tuition + fees; health insurance not included)', url: 'https://www.aamc.org/data-reports/reporting-tools/report/tuition-and-student-fees-reports' },
+      { label: 'SUNY Downstate College of Medicine cost of attendance, M1 (tuition + average fees; the page states no year, but its tuition matches the 2026-27 AAMC figure; resident = New York)', url: 'https://www.downstate.edu/education-training/student-services/financial-aid/cost/medical.html' },
       { label: 'U.S. News 2026 Best Medical Schools: Research', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/research-rankings' },
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
@@ -1280,11 +1281,13 @@ export const SCHOOL_DETAILS = {
     lat: 40.84, lon: -73.94,
     driveHours: 5.3, driveMiles: 255,
     tuitionResident: 79180, tuitionNonresident: 79180,
+    coaResident: 117049, coaNonresident: 117049,
     costYear: '2026-27',
     usNewsResearch: 'Unranked', usNewsPrimaryCare: 'Unranked', usNewsEdition: '2026',
     usNewsNote: 'Unranked: the school declined to fill out the U.S. News statistical survey.',
     sources: [
-      { label: 'AAMC Tuition and Student Fees report, 2026-27 (first-year tuition + fees; health insurance not included)', url: 'https://www.aamc.org/data-reports/reporting-tools/report/tuition-and-student-fees-reports' },
+      { label: 'Columbia Vagelos College of Physicians and Surgeons 2026-27 estimated budget, 1st year (tuition + health-service, disability, network, IT, program, document and activity fees; insurance premiums not included)', url: 'https://www.vagelos.columbia.edu/file/41692/download?token=u2CMIO9O' },
+      { label: 'Columbia VP&S student budgets page', url: 'https://www.vagelos.columbia.edu/education/student-resources/student-financial-aid-and-planning/important-resources/student-budgets' },
       { label: 'U.S. News 2026 Best Medical Schools: Research', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/research-rankings' },
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
@@ -1294,11 +1297,12 @@ export const SCHOOL_DETAILS = {
     lat: 40.76, lon: -73.95,
     driveHours: 5.5, driveMiles: 255,
     tuitionResident: 78526, tuitionNonresident: 78526,
+    coaResident: 110316, coaNonresident: 110316,
     costYear: '2026-27',
     usNewsResearch: 'Unranked', usNewsPrimaryCare: 'Unranked', usNewsEdition: '2026',
     usNewsNote: 'Unranked: the school declined to fill out the U.S. News statistical survey.',
     sources: [
-      { label: 'AAMC Tuition and Student Fees report, 2026-27 (first-year tuition + fees; health insurance not included)', url: 'https://www.aamc.org/data-reports/reporting-tools/report/tuition-and-student-fees-reports' },
+      { label: 'Weill Cornell Medicine MD cost of attendance 2026-27, Class of 2030 (tuition + fees; health insurance not included)', url: 'https://teach.weill.cornell.edu/student-services/financial-services/cost-attendance/medical-doctor' },
       { label: 'U.S. News 2026 Best Medical Schools: Research', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/research-rankings' },
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
@@ -1332,29 +1336,33 @@ export const SCHOOL_DETAILS = {
     ],
   },
   // New York University Grossman School of Medicine (MD, New York City, NY)
+  // Tuition-free: tuition and COA here are what a student pays after the automatic full-tuition scholarship (COA before it is $104,116).
   95: {
     lat: 40.74, lon: -73.97,
     driveHours: 5.3, driveMiles: 251,
     tuitionResident: 4550, tuitionNonresident: 4550,
+    coaResident: 38616, coaNonresident: 38616,
     costYear: '2026-27',
     usNewsResearch: 'Unranked', usNewsPrimaryCare: 'Unranked', usNewsEdition: '2026',
     usNewsNote: 'Unranked: the school declined to fill out the U.S. News statistical survey.',
     sources: [
-      { label: 'AAMC Tuition and Student Fees report, 2026-27 (first-year tuition + fees; health insurance not included)', url: 'https://www.aamc.org/data-reports/reporting-tools/report/tuition-and-student-fees-reports' },
+      { label: 'NYU Grossman MD costs 2026-27, first year: every student gets a full-tuition scholarship ($65,500) and the school pays health insurance, so the figures are fees ($4,550) and the published cost after scholarship and subsidy', url: 'https://med.nyu.edu/education/md-degree/affordability-financial-aid/cost-attendance/' },
       { label: 'U.S. News 2026 Best Medical Schools: Research', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/research-rankings' },
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
   },
   // New York University Grossman Long Island School of Medicine (MD, Mineola, NY)
+  // Tuition-free: tuition and COA here are what a student pays after the automatic full-tuition scholarship (COA before it is $95,948).
   96: {
     lat: 40.74, lon: -73.64,
     driveHours: 5.8, driveMiles: 272,
     tuitionResident: 4550, tuitionNonresident: 4550,
+    coaResident: 32396, coaNonresident: 32396,
     costYear: '2026-27',
     usNewsResearch: 'Unranked', usNewsPrimaryCare: 'Unranked', usNewsEdition: '2026',
     usNewsNote: 'Unranked: the school declined to fill out the U.S. News statistical survey.',
     sources: [
-      { label: 'AAMC Tuition and Student Fees report, 2026-27 (first-year tuition + fees; health insurance not included)', url: 'https://www.aamc.org/data-reports/reporting-tools/report/tuition-and-student-fees-reports' },
+      { label: 'NYU Grossman Long Island MD costs 2026-27, first year: every student gets a full-tuition scholarship ($63,552) and the school pays health insurance, so the figures are fees ($4,550) and the published cost after scholarship and subsidy', url: 'https://medli.nyu.edu/education/md-degree/financial-aid/cost-attendance' },
       { label: 'U.S. News 2026 Best Medical Schools: Research', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/research-rankings' },
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
