@@ -83,6 +83,7 @@ function SchoolDetails({ school }) {
               </span>
             )}
             {costs.total != null && <span className="fact-line">{formatMoney(costs.total)} with housing, food, and other costs</span>}
+            {details.costNote && <span className="fact-line">{details.costNote}</span>}
             {costs.year && <span className="fact-note">{costs.year} figures</span>}
           </Fact>
         )}

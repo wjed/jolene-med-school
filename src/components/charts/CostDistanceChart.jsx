@@ -53,7 +53,8 @@ export default function CostDistanceChart({ schools }) {
 
   function describe(point) {
     const { school } = point;
-    return `${school.name}: ${formatMoney(point.y)} a year, ${formatHoursShort(point.x)} by car, ${CLASSIFICATION_LABELS[school.classification].toLowerCase()} odds (${formatOdds(school.probability)})`;
+    const note = school.details?.costNote ? ` ${school.details.costNote}` : '';
+    return `${school.name}: ${formatMoney(point.y)} a year, ${formatHoursShort(point.x)} by car, ${CLASSIFICATION_LABELS[school.classification].toLowerCase()} odds (${formatOdds(school.probability)}).${note}`;
   }
 
   return (

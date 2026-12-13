@@ -52,6 +52,7 @@ function CompareRow({ school, onRemove }) {
   if (school.costs?.total != null) costNote = 'Tuition plus living costs';
   else if (school.costs?.tuition != null) costNote = 'Tuition and fees only';
   if (school.costs?.rate) costNote += `, ${school.costs.rate}`;
+  if (school.details?.costNote) costNote = school.details.costNote;
 
   let distance = 'Not listed';
   let distanceNote = '';
