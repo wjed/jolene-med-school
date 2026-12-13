@@ -3,8 +3,8 @@ import {
   classifySchool,
   computeApplicationScore,
   computeSchoolProbability,
-  computeStatImpact,
 } from './scoring';
+import { MED_SCHOOLS } from '../data/medSchools';
 import { mergeProfile } from './profileDefaults';
 
 describe('application scoring', () => {
@@ -36,11 +36,9 @@ describe('application scoring', () => {
     expect(classifySchool(3.9)).toBe('longshot');
   });
 
-  it('reports stat impact and reachable school movement', () => {
-    const profile = mergeProfile({ mcat: null });
-    const impact = computeStatImpact(profile, 'mcat', 515);
-
-    expect(impact.scoreAfter).toBeGreaterThan(impact.scoreBefore);
-    expect(Number.isFinite(impact.newSchoolsUnlocked)).toBe(true);
+  it('loads a broad national school list', () => {
+    expect(MED_SCHOOLS.length).toBeGreaterThan(190);
+    expect(MED_SCHOOLS.some((school) => school.degree === 'MD')).toBe(true);
+    expect(MED_SCHOOLS.some((school) => school.degree === 'DO')).toBe(true);
   });
 });

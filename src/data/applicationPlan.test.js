@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { mergeProfile } from '../utils/profileDefaults';
-import { getApplicationTasks, getCompetencyCoverage, getPlanProgress } from './applicationPlan';
+import { getApplicationTasks, getNextTasks, getPlanProgress } from './applicationPlan';
 
 describe('application plan', () => {
   it('creates source-backed tasks for a premed applicant', () => {
@@ -26,10 +26,24 @@ describe('application plan', () => {
     expect(progress.completed).toBeGreaterThanOrEqual(5);
   });
 
-  it('maps activities into competency coverage', () => {
-    const coverage = getCompetencyCoverage(mergeProfile());
+  it('puts the MCAT first when there is no score yet', () => {
+    const next = getNextTasks(mergeProfile({ mcat: null }));
 
-    expect(coverage.some((competency) => competency.status === 'strong')).toBe(true);
-    expect(coverage.some((competency) => competency.id === 'scientific')).toBe(true);
+    expect(next[0].id).toBe('mcat-date');
+    expect(next).toHaveLength(3);
+  });
+
+  it('asks about a retake below 511 and treats it as a separate task', () => {
+    const profile = mergeProfile({ mcat: 506, taskStatus: { 'mcat-date': true } });
+    const first = getApplicationTasks(profile)[0];
+
+    expect(first.id).toBe('mcat-retake');
+    expect(getNextTasks(profile)[0].id).toBe('mcat-retake');
+  });
+
+  it('skips tasks that were checked off by hand', () => {
+    const profile = mergeProfile({ mcat: null, taskStatus: { 'mcat-date': true } });
+
+    expect(getNextTasks(profile).map((task) => task.id)).not.toContain('mcat-date');
   });
 });

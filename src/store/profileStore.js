@@ -1,13 +1,11 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import { createProfileSnapshot, mergeProfile } from '../utils/profileDefaults';
+import { mergeProfile } from '../utils/profileDefaults';
 
 export const useProfileStore = create(
   persist(
     (set) => ({
       profile: mergeProfile(),
-      // History: array of { date, score, gpa, mcat, clinical, research, teaching }
-      history: [],
 
       updateProfile: (updates) =>
         set((state) => ({ profile: { ...state.profile, ...updates } })),
@@ -53,18 +51,6 @@ export const useProfileStore = create(
           };
         }),
 
-      // Call this whenever a meaningful save happens (from ProfileEditor)
-      saveSnapshot: (score) =>
-        set((state) => {
-          const entry = createProfileSnapshot(state.profile, score);
-          // Dedupe: skip if score and key stats are identical to last entry
-          const last = state.history[state.history.length - 1];
-          if (last && last.score === entry.score && last.gpa === entry.gpa && last.mcat === entry.mcat) {
-            return {};
-          }
-          return { history: [...state.history.slice(-99), entry] };
-        }),
-
       // Load a full exported profile object
       importProfile: (data) =>
         set(() => ({
@@ -77,7 +63,6 @@ export const useProfileStore = create(
       name: 'jolene-predictor-v2',
       partialize: (state) => ({
         profile: state.profile,
-        history: state.history,
       }),
     }
   )

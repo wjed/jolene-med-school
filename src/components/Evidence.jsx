@@ -1,40 +1,28 @@
-import { ExternalLink, Info } from 'lucide-react';
 import { getSources } from '../data/sources';
 
-export function SourceLinks({ ids = [], prefix = 'Sources', compact = false }) {
+export function ExternalLink({ href, children, title }) {
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" title={title}>
+      {children}
+      <span className="visually-hidden"> (opens in a new tab)</span>
+    </a>
+  );
+}
+
+// One quiet line of source links: "Sources: MSAR profiles, Choose DO Explorer"
+export function Sources({ ids = [], label = 'Sources' }) {
   const sources = getSources(ids);
   if (!sources.length) return null;
 
   return (
-    <div className={`source-links ${compact ? 'compact' : ''}`}>
-      <span>{prefix}:</span>
-      {sources.map((source) => (
-        <a key={source.id} href={source.url} target="_blank" rel="noopener noreferrer" title={source.note}>
-          {source.label}
-          <ExternalLink size={10} />
-        </a>
+    <p className="sources">
+      {label}:{' '}
+      {sources.map((source, index) => (
+        <span key={source.id}>
+          {index > 0 && ', '}
+          <ExternalLink href={source.url} title={source.note}>{source.label}</ExternalLink>
+        </span>
       ))}
-    </div>
-  );
-}
-
-export function EvidenceNote({ children, sourceIds = [], tone = 'neutral' }) {
-  return (
-    <div className={`evidence-note evidence-${tone}`}>
-      <Info size={13} />
-      <div>
-        <p>{children}</p>
-        <SourceLinks ids={sourceIds} prefix="Check" compact />
-      </div>
-    </div>
-  );
-}
-
-export function DataQuality({ quality }) {
-  const curated = quality === 'curated';
-  return (
-    <span className={`data-quality ${curated ? 'curated' : 'estimated'}`}>
-      {curated ? 'Curated project stat' : 'Planning estimate'}
-    </span>
+    </p>
   );
 }

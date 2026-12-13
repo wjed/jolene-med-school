@@ -8,4 +8,6 @@ import tailwindcss from '@tailwindcss/vite'
 export default defineConfig(({ command, isPreview }) => ({
   base: command === 'build' || isPreview ? '/jolene-med-school/' : '/',
   plugins: [react(), tailwindcss()],
+  // Claude Code sessions keep their own copies of the repo under .claude/worktrees.
+  server: { watch: { ignored: ['**/.claude/**'] } },
 }))

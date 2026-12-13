@@ -6,31 +6,22 @@ const Dashboard = lazy(() => import('./components/Dashboard'));
 const ApplicationPlan = lazy(() => import('./components/ApplicationPlan'));
 const ProfileEditor = lazy(() => import('./components/ProfileEditor'));
 const SchoolMatcher = lazy(() => import('./components/SchoolMatcher'));
-const Simulator = lazy(() => import('./components/Simulator'));
-const StrengthReport = lazy(() => import('./components/StrengthReport'));
-const AIAdvisor = lazy(() => import('./components/AIAdvisor'));
-
-function TabFallback() {
-  return (
-    <div style={{ padding: '28px 32px', color: 'var(--text-muted)', fontSize: 13 }}>
-      Loading workspace...
-    </div>
-  );
-}
 
 export default function App() {
   const [activeTab, setActiveTab] = useState('dashboard');
 
+  function openTab(id) {
+    setActiveTab(id);
+    window.scrollTo({ top: 0 });
+  }
+
   return (
     <Layout activeTab={activeTab} setActiveTab={setActiveTab}>
-      <Suspense fallback={<TabFallback />}>
-        {activeTab === 'dashboard' && <Dashboard />}
+      <Suspense fallback={<p className="loading">Loading...</p>}>
+        {activeTab === 'dashboard' && <Dashboard onNavigate={openTab} />}
         {activeTab === 'plan' && <ApplicationPlan />}
         {activeTab === 'profile' && <ProfileEditor />}
         {activeTab === 'schools' && <SchoolMatcher />}
-        {activeTab === 'simulator' && <Simulator />}
-        {activeTab === 'report' && <StrengthReport />}
-        {activeTab === 'advisor' && <AIAdvisor />}
       </Suspense>
     </Layout>
   );

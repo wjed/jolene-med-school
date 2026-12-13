@@ -1,229 +1,377 @@
-import { useState, useMemo } from 'react';
-import { Building2, MapPin, Filter, Search, ChevronDown, Star } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { ChevronDown, Star } from 'lucide-react';
 import { useProfileStore } from '../store/profileStore';
-import { getRankedSchools } from '../utils/scoring';
-import { MED_SCHOOL_SOURCE_INFO, TIER_LABELS, TIER_COLORS } from '../data/medSchools';
-import { DataQuality, EvidenceNote, SourceLinks } from './Evidence';
+import { CLASSIFICATION_LABELS, getRankedSchools } from '../utils/scoring';
+import { formatNumber, formatOdds } from '../utils/summary';
+import { describePercentile, mcatPercentile, ordinal } from '../data/mcatPercentiles';
+import { MED_SCHOOL_SOURCE_INFO } from '../data/medSchools';
+import { describeTravel, formatDriveHours, formatMoney, getCosts, getSchoolDetails, getTravel, hasAnyDetails } from '../utils/schoolFacts';
+import { PageHeader, Meter } from './ui';
+import { ExternalLink, Sources } from './Evidence';
 
-const CLASS_CFG = {
-  safety:   { label: 'Safety',    color: 'var(--success)',  bg: 'rgba(15,138,104,0.07)', border: 'rgba(15,138,104,0.22)' },
-  target:   { label: 'Target',    color: 'var(--blue-500)', bg: 'rgba(26,120,202,0.07)', border: 'rgba(26,120,202,0.22)' },
-  reach:    { label: 'Reach',     color: 'var(--warning)',  bg: 'rgba(168,96,16,0.07)',  border: 'rgba(168,96,16,0.22)' },
-  longshot: { label: 'Long Shot', color: 'var(--text-muted)', bg: 'rgba(102,130,152,0.06)', border: 'rgba(102,130,152,0.2)' },
-};
+const ODDS_ORDER = ['safety', 'target', 'reach', 'longshot'];
+const MCAT_CHOICES = Array.from({ length: 29 }, (_, i) => 500 + i);
+const SORTS = [
+  { id: 'odds', label: 'Best odds' },
+  { id: 'distance', label: 'Closest to home' },
+  { id: 'cost', label: 'Lowest tuition' },
+];
+const LAST = Number.MAX_VALUE;
 
-function ProbBar({ prob }) {
-  const color = prob >= 35 ? 'var(--success)' : prob >= 12 ? 'var(--blue-500)' : prob >= 4 ? 'var(--warning)' : 'var(--text-disabled)';
+function formatRate(rate) {
+  return `${Number(rate.toFixed(1))}%`;
+}
+
+function capitalize(text) {
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
+function sortValue(school, sortBy) {
+  if (sortBy === 'distance') return school.travel?.hours ?? LAST;
+  if (sortBy === 'cost') return school.costs?.tuition ?? LAST;
+  return -school.probability;
+}
+
+function hasMoreToShow(school) {
+  return Boolean(school.details)
+    || school.inStatePercent != null
+    || school.mcatMin != null
+    || school.gpaMin != null
+    || Boolean(school.requirements);
+}
+
+function Fact({ label, children }) {
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-      <div style={{ flex: 1, height: 4, background: 'var(--bg-hover)', borderRadius: 2, overflow: 'hidden' }}>
-        <div style={{ height: '100%', width: `${Math.min(prob, 95)}%`, background: color, borderRadius: 2, transition: 'width 0.5s ease' }} />
-      </div>
-      <span style={{ fontSize: 12, fontWeight: 600, width: 44, textAlign: 'right', color }}>{prob >= 1 ? `~${prob.toFixed(0)}%` : '<1%'}</span>
+    <div className="fact">
+      <dt>{label}</dt>
+      <dd>{children}</dd>
     </div>
   );
 }
 
-export default function SchoolMatcher() {
-  const { profile, toggleSchoolShortlist, clearSchoolShortlist } = useProfileStore();
-  const [classFilter, setClassFilter] = useState('all');
-  const [tierFilter, setTierFilter] = useState('all');
-  const [degreeFilter, setDegreeFilter] = useState('all');
-  const [shortlistOnly, setShortlistOnly] = useState(false);
-  const [search, setSearch] = useState('');
-  const [showFilters, setShowFilters] = useState(false);
-
-  const ranked = useMemo(() => getRankedSchools(profile), [profile]);
-  const shortlisted = useMemo(() => new Set(profile.schoolShortlist ?? []), [profile.schoolShortlist]);
-  const shortlistSchools = useMemo(() => ranked.filter((school) => shortlisted.has(school.id)), [ranked, shortlisted]);
-  const filtered = ranked.filter(s => {
-    if (classFilter !== 'all' && s.classification !== classFilter) return false;
-    if (tierFilter !== 'all' && String(s.tier) !== tierFilter) return false;
-    if (degreeFilter !== 'all' && s.degree !== degreeFilter) return false;
-    if (shortlistOnly && !shortlisted.has(s.id)) return false;
-    if (search && !s.name.toLowerCase().includes(search.toLowerCase()) && !s.state.toLowerCase().includes(search.toLowerCase())) return false;
-    return true;
-  });
-
-  const counts = {
-    safety:   ranked.filter(s => s.classification === 'safety').length,
-    target:   ranked.filter(s => s.classification === 'target').length,
-    reach:    ranked.filter(s => s.classification === 'reach').length,
-    longshot: ranked.filter(s => s.classification === 'longshot').length,
-  };
-  const degreeCounts = {
-    MD: ranked.filter(s => s.degree === 'MD').length,
-    DO: ranked.filter(s => s.degree === 'DO').length,
-  };
-  const shortlistCounts = {
-    total: shortlistSchools.length,
-    MD: shortlistSchools.filter(s => s.degree === 'MD').length,
-    DO: shortlistSchools.filter(s => s.degree === 'DO').length,
-    pa: shortlistSchools.filter(s => s.state === 'PA').length,
-    reachable: shortlistSchools.filter(s => s.classification !== 'longshot').length,
-  };
+function SchoolDetails({ school }) {
+  const { details, travel, costs } = school;
+  const usNews = details && (details.usNewsResearch || details.usNewsPrimaryCare);
+  const minimums = [
+    school.mcatMin != null && `MCAT ${school.mcatMin}`,
+    school.gpaMin != null && `GPA ${Number(school.gpaMin).toFixed(2)}`,
+  ].filter(Boolean);
+  const sources = [
+    ...(details?.sources ?? []),
+    ...(school.dataQuality === 'curated' && school.sourceUrl ? [{ label: school.source, url: school.sourceUrl }] : []),
+  ];
 
   return (
-    <div style={{ padding: '28px 32px', width: '100%' }}>
-      {/* Header */}
-      <div style={{ marginBottom: 22 }}>
-        <h1 style={{ fontSize: 20, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 4, display: 'flex', alignItems: 'center', gap: 8 }}>
-          <Building2 size={18} color="var(--blue-500)" /> School Matcher
-        </h1>
-        <p style={{ fontSize: 12, color: 'var(--text-muted)' }}>
-          {ranked.length} U.S. MD/DO school entries loaded. Probabilities use your GPA, MCAT, activities, and state of residence.
-        </p>
-      </div>
-
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 14, flexWrap: 'wrap', background: '#fff', border: '1px solid var(--border-light)', borderRadius: 10, padding: '14px 16px', marginBottom: 16, boxShadow: '0 1px 3px rgba(15,30,50,0.05)' }}>
-        <div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 7, color: 'var(--text-primary)', fontSize: 13, fontWeight: 700 }}>
-            <Star size={14} color="var(--warning)" fill={shortlistCounts.total ? 'var(--warning)' : 'none'} />
-            School shortlist
-          </div>
-          <p style={{ color: 'var(--text-muted)', fontSize: 11, lineHeight: 1.5, marginTop: 2 }}>
-            Star schools to build a working application list. Shortlist saves with the rest of the profile.
-          </p>
-        </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-          <span className="badge badge-blue">{shortlistCounts.total} saved</span>
-          <span className="badge badge-success">{shortlistCounts.reachable} reachable</span>
-          <span className="badge badge-warning">{shortlistCounts.pa} PA</span>
-          <span className="badge">{shortlistCounts.MD} MD / {shortlistCounts.DO} DO</span>
-          {shortlistCounts.total > 0 && (
-            <button onClick={clearSchoolShortlist} className="btn-ghost" style={{ fontSize: 11, padding: '5px 9px' }}>
-              Clear
-            </button>
-          )}
-        </div>
-      </div>
-
-      {/* Filter pills */}
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 16 }}>
-        <button onClick={() => setClassFilter('all')}
-          style={{ padding: '6px 14px', borderRadius: 6, fontSize: 12, fontWeight: 500, cursor: 'pointer', fontFamily: "'DM Sans', sans-serif", background: classFilter === 'all' ? 'var(--border-default)' : '#fff', border: `1px solid ${classFilter === 'all' ? 'var(--border-strong)' : 'var(--border-light)'}`, color: classFilter === 'all' ? 'var(--text-primary)' : 'var(--text-muted)' }}>
-          All <span style={{ fontSize: 11, marginLeft: 4, opacity: 0.7 }}>{ranked.length}</span>
-        </button>
-        <button onClick={() => setShortlistOnly(value => !value)}
-          style={{ padding: '6px 14px', borderRadius: 6, fontSize: 12, fontWeight: 500, cursor: 'pointer', fontFamily: "'DM Sans', sans-serif", background: shortlistOnly ? 'rgba(168,96,16,0.08)' : '#fff', border: `1px solid ${shortlistOnly ? 'rgba(168,96,16,0.25)' : 'var(--border-light)'}`, color: shortlistOnly ? 'var(--warning)' : 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: 5 }}>
-          <Star size={11} fill={shortlistOnly ? 'var(--warning)' : 'none'} /> Shortlist <span style={{ fontSize: 11, opacity: 0.7 }}>{shortlistCounts.total}</span>
-        </button>
-        {Object.entries(CLASS_CFG).map(([key, cfg]) => (
-          <button key={key} onClick={() => setClassFilter(classFilter === key ? 'all' : key)}
-            style={{ padding: '6px 14px', borderRadius: 6, fontSize: 12, fontWeight: 500, cursor: 'pointer', fontFamily: "'DM Sans', sans-serif", background: classFilter === key ? cfg.bg : '#fff', border: `1px solid ${classFilter === key ? cfg.border : 'var(--border-light)'}`, color: classFilter === key ? cfg.color : 'var(--text-muted)' }}>
-            {cfg.label} <span style={{ fontSize: 11, marginLeft: 4, opacity: 0.7 }}>{counts[key]}</span>
-          </button>
-        ))}
-      </div>
-
-      {/* Search + filter row */}
-      <div style={{ display: 'flex', gap: 10, marginBottom: 16 }}>
-        <div style={{ flex: 1, position: 'relative' }}>
-          <Search size={13} style={{ position: 'absolute', left: 11, top: '50%', transform: 'translateY(-50%)', color: 'var(--text-disabled)' }} />
-          <input className="field-input" style={{ paddingLeft: 32 }} type="text" placeholder="Search schools or states..." value={search} onChange={e => setSearch(e.target.value)} />
-        </div>
-        <button onClick={() => setShowFilters(f => !f)} className="btn-ghost">
-          <Filter size={13} /> Tier <ChevronDown size={11} />
-        </button>
-      </div>
-
-      {showFilters && (
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 14, padding: '12px 14px', background: '#fff', border: '1px solid var(--border-light)', borderRadius: 8 }}>
-          <span style={{ fontSize: 11, color: 'var(--text-muted)', marginRight: 4, alignSelf: 'center' }}>Degree:</span>
-          {[['all', `All (${ranked.length})`], ['MD', `MD (${degreeCounts.MD})`], ['DO', `DO (${degreeCounts.DO})`]].map(([k, v]) => (
-            <button key={k} onClick={() => setDegreeFilter(k)}
-              style={{ padding: '4px 10px', borderRadius: 5, fontSize: 11, cursor: 'pointer', fontFamily: "'DM Sans', sans-serif", background: degreeFilter === k ? 'var(--border-default)' : '#fff', border: `1px solid ${degreeFilter === k ? 'var(--border-strong)' : 'var(--border-light)'}`, color: degreeFilter === k ? 'var(--text-primary)' : 'var(--text-muted)' }}>
-              {v}
-            </button>
-          ))}
-          <span style={{ fontSize: 11, color: 'var(--text-muted)', marginRight: 4, alignSelf: 'center' }}>Tier:</span>
-          {[['all', 'All Tiers'], ...Object.entries(TIER_LABELS)].map(([k, v]) => (
-            <button key={k} onClick={() => setTierFilter(k)}
-              style={{ padding: '4px 10px', borderRadius: 5, fontSize: 11, cursor: 'pointer', fontFamily: "'DM Sans', sans-serif", background: tierFilter === k ? 'var(--border-default)' : '#fff', border: `1px solid ${tierFilter === k ? 'var(--border-strong)' : 'var(--border-light)'}`, color: tierFilter === k ? 'var(--text-primary)' : 'var(--text-muted)' }}>
-              {v}
-            </button>
-          ))}
-        </div>
-      )}
-
-      <div style={{ marginBottom: 14 }}>
-        <EvidenceNote sourceIds={['msar', 'msarReports', 'chooseDo', 'lcme', 'coca']} tone="warning">
-          School medians and probabilities are planning inputs. Rows marked "planning estimate" need direct verification through
-          MSAR, Choose DO, accreditation directories, and the school website before finalizing the list.
-        </EvidenceNote>
-      </div>
-
-      {/* School list */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-        {filtered.length === 0 && (
-          <div style={{ textAlign: 'center', padding: '48px 0', color: 'var(--text-muted)', fontSize: 13 }}>
-            {shortlistOnly ? 'No shortlisted schools match your current filters.' : 'No schools match your filters.'}
-          </div>
+    <div id={`school-${school.id}-details`} className="school-details">
+      <dl className="facts">
+        {costs && (
+          <Fact label="Cost per year">
+            {costs.tuition != null && (
+              <span className="fact-line">
+                {formatMoney(costs.tuition)} tuition and fees{costs.rate ? `, at the ${costs.rate} rate` : ''}
+              </span>
+            )}
+            {costs.total != null && <span className="fact-line">{formatMoney(costs.total)} with housing, food, and other costs</span>}
+            {costs.year && <span className="fact-note">{costs.year} figures</span>}
+          </Fact>
         )}
-        {filtered.map(school => {
-          const cfg = CLASS_CFG[school.classification];
-          const inState = school.inStateBonus && profile.state === school.state;
-          const isShortlisted = shortlisted.has(school.id);
-          return (
-            <div key={school.id}
-              style={{ background: '#fff', border: '1px solid var(--border-light)', borderRadius: 9, padding: '14px 18px', boxShadow: '0 1px 2px rgba(15,30,50,0.05)', transition: 'border-color 0.15s, box-shadow 0.15s' }}
-              onMouseEnter={e => { e.currentTarget.style.borderColor = 'var(--border-default)'; e.currentTarget.style.boxShadow = '0 2px 8px rgba(15,30,50,0.09)'; }}
-              onMouseLeave={e => { e.currentTarget.style.borderColor = 'var(--border-light)'; e.currentTarget.style.boxShadow = '0 1px 2px rgba(15,30,50,0.05)'; }}>
-              <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 12, marginBottom: 10 }}>
-                <div style={{ flex: 1, minWidth: 0 }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 7, flexWrap: 'wrap', marginBottom: 4 }}>
-                    <button
-                      type="button"
-                      aria-pressed={isShortlisted}
-                      title={isShortlisted ? 'Remove from shortlist' : 'Add to shortlist'}
-                      onClick={() => toggleSchoolShortlist(school.id)}
-                      style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 24, height: 24, borderRadius: 6, border: `1px solid ${isShortlisted ? 'rgba(168,96,16,0.28)' : 'var(--border-light)'}`, background: isShortlisted ? 'rgba(168,96,16,0.08)' : 'var(--bg-raised)', color: isShortlisted ? 'var(--warning)' : 'var(--text-disabled)', cursor: 'pointer', flexShrink: 0 }}
-                    >
-                      <Star size={13} fill={isShortlisted ? 'currentColor' : 'none'} />
-                    </button>
-                    <span style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-primary)' }}>{school.name}</span>
-                    {inState && (
-                      <span style={{ fontSize: 10, fontWeight: 600, padding: '1px 6px', borderRadius: 4, background: 'rgba(15,138,104,0.1)', color: 'var(--success)', border: '1px solid rgba(15,138,104,0.25)' }}>In-State</span>
-                    )}
-                    {school.pediatricsFocus >= 4 && (
-                      <span style={{ fontSize: 10, fontWeight: 600, padding: '1px 6px', borderRadius: 4, background: 'rgba(26,120,202,0.08)', color: 'var(--blue-500)', border: '1px solid rgba(26,120,202,0.2)', display: 'flex', alignItems: 'center', gap: 3 }}>
-                        <Star size={9} /> Peds
-                      </span>
-                    )}
-                  </div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap' }}>
-                    <span style={{ fontSize: 11, color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: 3 }}><MapPin size={10} />{school.state}</span>
-                    <span style={{ fontSize: 11, color: 'var(--text-secondary)', fontWeight: 600 }}>{school.degree}</span>
-                    <span style={{ fontSize: 11, color: TIER_COLORS[school.tier] }}>{TIER_LABELS[school.tier]}</span>
-                    <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>Median GPA: <span style={{ color: 'var(--text-secondary)' }}>{school.gpa}</span></span>
-                    <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>Median MCAT: <span style={{ color: 'var(--text-secondary)' }}>{school.mcat}</span></span>
-                    <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>Acceptance: <span style={{ color: 'var(--text-secondary)' }}>{school.acceptRate}%</span></span>
-                    <DataQuality quality={school.dataQuality} />
-                  </div>
-                </div>
-                <span style={{ fontSize: 11, fontWeight: 600, padding: '3px 9px', borderRadius: 5, background: cfg.bg, color: cfg.color, border: `1px solid ${cfg.border}`, flexShrink: 0 }}>{cfg.label}</span>
-              </div>
-              <div>
-                <div style={{ fontSize: 11, color: 'var(--text-muted)', marginBottom: 4 }}>Estimated admission probability</div>
-                <ProbBar prob={school.probability} />
-                <SourceLinks ids={school.degree === 'MD' ? ['msar', 'aamcFacts2025'] : ['chooseDo', 'aacomMcat']} prefix="Score context" compact />
-              </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap', marginTop: 9, paddingTop: 9, borderTop: '1px solid var(--border-light)' }}>
-                <span style={{ fontSize: 11, color: 'var(--text-disabled)' }}>
-                  {school.city}, {school.stateName} {school.ownership ? `- ${school.ownership}` : ''}
+        {travel && (
+          <Fact label="From home">
+            {travel.flight ? (
+              <span className="fact-line">You'd need to fly.</span>
+            ) : (
+              <>
+                <span className="fact-line">
+                  {capitalize(formatDriveHours(travel.hours))} by car{travel.miles ? `, ${formatNumber(travel.miles)} miles` : ''}
                 </span>
-                <a href={school.sourceUrl} target="_blank" rel="noopener noreferrer" style={{ fontSize: 11, color: 'var(--blue-500)', textDecoration: 'none', fontWeight: 600 }}>
-                  Verify source
-                </a>
-              </div>
-            </div>
-          );
-        })}
-      </div>
-
-      <p style={{ fontSize: 11, color: 'var(--text-disabled)', textAlign: 'center', marginTop: 20 }}>
-        Probabilities are planning estimates. Source: {MED_SCHOOL_SOURCE_INFO.schoolListSource}. Verify official school pages, MSAR, and Choose DO before applying.
+                {travel.estimated && <span className="fact-note">Estimated from the straight-line distance</span>}
+              </>
+            )}
+          </Fact>
+        )}
+        {usNews && (
+          <Fact label={`U.S. News${details.usNewsEdition ? ` ${details.usNewsEdition}` : ''}`}>
+            {details.usNewsResearch && <span className="fact-line">{details.usNewsResearch} for research</span>}
+            {details.usNewsPrimaryCare && <span className="fact-line">{details.usNewsPrimaryCare} for primary care</span>}
+          </Fact>
+        )}
+        {details?.childrensHospital && <Fact label="Pediatric training">{details.childrensHospital}</Fact>}
+        {school.inStatePercent != null && <Fact label="From in state">{school.inStatePercent}% of the entering class</Fact>}
+        {minimums.length > 0 && <Fact label="Minimums">{minimums.join(', ')}</Fact>}
+        {school.requirements && <Fact label="Also required">{school.requirements}</Fact>}
+        {['Public', 'Private', 'State-related'].includes(school.ownership) && (
+          <Fact label="Type">
+            {school.ownership}{school.established ? `, opened in ${school.established}` : ''}
+          </Fact>
+        )}
+      </dl>
+      <p className="fine-print">
+        {details?.website && (
+          <>
+            <ExternalLink href={details.website}>Admissions page</ExternalLink>
+            {sources.length > 0 && '. '}
+          </>
+        )}
+        {sources.length > 0 && (
+          <>
+            Sources:{' '}
+            {sources.map((source, index) => (
+              <span key={source.url}>
+                {index > 0 && ', '}
+                <ExternalLink href={source.url}>{source.label}</ExternalLink>
+              </span>
+            ))}
+          </>
+        )}
+        {school.asOf && ` Admissions numbers are for the ${school.asOf.charAt(0).toLowerCase()}${school.asOf.slice(1)}.`}
       </p>
     </div>
+  );
+}
+
+function SchoolRow({ school, starred, inState, open, onToggleStar, onToggleOpen }) {
+  const estimated = school.dataQuality !== 'curated';
+  const numClass = `num${estimated ? ' est' : ''}`;
+  const estTitle = estimated ? 'Estimated from how selective the school is' : undefined;
+  const travelText = describeTravel(school.travel);
+  const expandable = hasMoreToShow(school);
+
+  return (
+    <li className={`school-row odds-${school.classification}${open ? ' is-open' : ''}`}>
+      <button
+        type="button"
+        className="star"
+        aria-pressed={starred}
+        aria-label={`Star ${school.name}`}
+        onClick={onToggleStar}
+      >
+        <Star size={20} fill={starred ? 'currentColor' : 'none'} aria-hidden="true" />
+      </button>
+      <div className="school-name">
+        {expandable ? (
+          <button
+            type="button"
+            className="name name-button"
+            aria-expanded={open}
+            aria-controls={`school-${school.id}-details`}
+            onClick={onToggleOpen}
+          >
+            {school.name}
+            <ChevronDown size={16} aria-hidden="true" className="chevron" />
+          </button>
+        ) : (
+          <span className="name">{school.name}</span>
+        )}
+        <span className="where">
+          {school.degree}, {school.city}, {school.state}{travelText ? `, ${travelText}` : ''}
+        </span>
+        {(inState || school.pediatricsFocus >= 4) && (
+          <span className="tags">
+            {inState && <span className="tag">In-state for you</span>}
+            {school.pediatricsFocus >= 4 && <span className="tag">Pediatrics focus</span>}
+          </span>
+        )}
+      </div>
+      <span className={`${numClass} cell-gpa`} title={estTitle}>
+        <span className="cell-label">GPA</span> {school.gpa.toFixed(2)}
+      </span>
+      <span className={`${numClass} cell-mcat`} title={estTitle}>
+        <span className="cell-label">MCAT</span> {school.mcat}
+      </span>
+      <span className={`${numClass} cell-accept`} title={estTitle}>
+        <span className="cell-label">Accepts</span> {formatRate(school.acceptRate)}
+      </span>
+      <div className="odds">
+        <span className="odds-text">
+          <span>{CLASSIFICATION_LABELS[school.classification]}</span>
+          <strong>{formatOdds(school.probability)}</strong>
+        </span>
+        <Meter value={Math.max(school.probability, 1)} className="meter-odds" />
+      </div>
+      {open && expandable && <SchoolDetails school={school} />}
+    </li>
+  );
+}
+
+export default function SchoolMatcher() {
+  const profile = useProfileStore((state) => state.profile);
+  const toggleSchoolShortlist = useProfileStore((state) => state.toggleSchoolShortlist);
+  const clearSchoolShortlist = useProfileStore((state) => state.clearSchoolShortlist);
+  const [mcatChoice, setMcatChoice] = useState('');
+  const [query, setQuery] = useState('');
+  const [odds, setOdds] = useState('all');
+  const [degree, setDegree] = useState('all');
+  const [sortBy, setSortBy] = useState('odds');
+  const [starredOnly, setStarredOnly] = useState(false);
+  const [openId, setOpenId] = useState(null);
+
+  const showSort = hasAnyDetails();
+  const oddsProfile = useMemo(
+    () => (mcatChoice ? { ...profile, mcat: Number(mcatChoice) } : profile),
+    [profile, mcatChoice]
+  );
+  const ranked = useMemo(() => getRankedSchools(oddsProfile).map((school) => {
+    const details = getSchoolDetails(school.id);
+    return { ...school, details, travel: getTravel(school, details), costs: getCosts(profile, school, details) };
+  }), [oddsProfile, profile]);
+  const starredIds = useMemo(() => new Set(profile.schoolShortlist ?? []), [profile.schoolShortlist]);
+  const starredSchools = ranked.filter((school) => starredIds.has(school.id));
+
+  const counts = Object.fromEntries(ODDS_ORDER.map((id) => [id, ranked.filter((s) => s.classification === id).length]));
+  const degreeCounts = { MD: ranked.filter((s) => s.degree === 'MD').length, DO: ranked.filter((s) => s.degree === 'DO').length };
+
+  const needle = query.trim().toLowerCase();
+  const filtered = ranked.filter((school) => {
+    if (odds !== 'all' && school.classification !== odds) return false;
+    if (degree !== 'all' && school.degree !== degree) return false;
+    if (starredOnly && !starredIds.has(school.id)) return false;
+    if (needle) {
+      const haystack = `${school.name} ${school.city} ${school.state} ${school.stateName}`.toLowerCase();
+      if (!haystack.includes(needle)) return false;
+    }
+    return true;
+  });
+  const activeSort = showSort ? sortBy : 'odds';
+  const shown = activeSort === 'odds'
+    ? filtered
+    : [...filtered].sort((a, b) => sortValue(a, activeSort) - sortValue(b, activeSort));
+
+  const starredMd = starredSchools.filter((s) => s.degree === 'MD').length;
+  const starredReachable = starredSchools.filter((s) => s.classification !== 'longshot').length;
+
+  let mcatNote;
+  if (mcatChoice) {
+    mcatNote = `Showing odds as if you scored ${mcatChoice}, ${describePercentile(Number(mcatChoice))}. Your profile stays the same.`;
+  } else if (profile.mcat) {
+    mcatNote = `Using your ${profile.mcat}. Pick another score to see how the list would change.`;
+  } else {
+    mcatNote = "With no score yet, the odds assume you'd score right at each school's median. Pick a score to see a more realistic list.";
+  }
+
+  function clearStars() {
+    if (window.confirm(`Remove the stars from all ${starredSchools.length} schools?`)) clearSchoolShortlist();
+  }
+
+  function resetFilters() {
+    setQuery('');
+    setOdds('all');
+    setDegree('all');
+    setStarredOnly(false);
+  }
+
+  return (
+    <>
+      <PageHeader title="Schools">
+        All {ranked.length} U.S. MD and DO schools, sorted by your estimated odds. Star the ones you might apply to. Aim for 15 to 25.
+      </PageHeader>
+
+      <div className="mcat-pick">
+        <div className="field">
+          <label htmlFor="odds-mcat">MCAT score for these odds</label>
+          <select id="odds-mcat" className="select" value={mcatChoice} onChange={(e) => setMcatChoice(e.target.value)}>
+            <option value="">{profile.mcat ? `Your score (${profile.mcat})` : 'Not taken yet'}</option>
+            {MCAT_CHOICES.map((score) => (
+              <option key={score} value={score}>{score} ({ordinal(mcatPercentile(score))} percentile)</option>
+            ))}
+          </select>
+        </div>
+        <p className="mcat-note" role="status">{mcatNote}</p>
+      </div>
+
+      <div className="filters" role="search" aria-label="Filter schools">
+        <div className="field field-grow">
+          <label htmlFor="school-search">Search</label>
+          <input id="school-search" className="input" type="search" placeholder="School, city, or state" value={query} onChange={(e) => setQuery(e.target.value)} />
+        </div>
+        <div className="field">
+          <label htmlFor="school-odds">Your odds</label>
+          <select id="school-odds" className="select" value={odds} onChange={(e) => setOdds(e.target.value)}>
+            <option value="all">Any</option>
+            {ODDS_ORDER.map((id) => <option key={id} value={id}>{CLASSIFICATION_LABELS[id]} ({counts[id]})</option>)}
+          </select>
+        </div>
+        <div className="field">
+          <label htmlFor="school-degree">Degree</label>
+          <select id="school-degree" className="select" value={degree} onChange={(e) => setDegree(e.target.value)}>
+            <option value="all">MD and DO</option>
+            <option value="MD">MD ({degreeCounts.MD})</option>
+            <option value="DO">DO ({degreeCounts.DO})</option>
+          </select>
+        </div>
+        {showSort && (
+          <div className="field">
+            <label htmlFor="school-sort">Sort by</label>
+            <select id="school-sort" className="select" value={sortBy} onChange={(e) => setSortBy(e.target.value)}>
+              {SORTS.map((sort) => <option key={sort.id} value={sort.id}>{sort.label}</option>)}
+            </select>
+          </div>
+        )}
+        <label className="check">
+          <input type="checkbox" checked={starredOnly} onChange={(e) => setStarredOnly(e.target.checked)} />
+          Starred only
+        </label>
+      </div>
+
+      <p className="starred-summary">
+        {starredSchools.length === 0
+          ? "You haven't starred any schools yet."
+          : `You've starred ${starredSchools.length}: ${starredMd} MD and ${starredSchools.length - starredMd} DO. ${starredReachable} of them aren't long shots.`}
+        {starredSchools.length > 0 && (
+          <>
+            {' '}
+            <button type="button" className="link-button" onClick={clearStars}>Clear all stars</button>
+          </>
+        )}
+      </p>
+      <p className="fine-print">
+        Showing {shown.length} of {ranked.length}. GPA and MCAT are typical scores for each school's entering class, and Accepts is its acceptance rate.
+        Numbers in italics are estimates, so look those schools up in MSAR or Choose DO before you count on them.
+        {showSort && ' Click a school name for cost, distance, and more.'}
+      </p>
+
+      <div className="school-table">
+        <div className="school-row school-head" aria-hidden="true">
+          <span />
+          <span>School</span>
+          <span className="num">GPA</span>
+          <span className="num">MCAT</span>
+          <span className="num">Accepts</span>
+          <span>Your odds</span>
+        </div>
+        {shown.length === 0 ? (
+          <div className="empty-state">
+            <p>
+              {starredOnly && starredSchools.length === 0
+                ? "You haven't starred any schools yet. Turn off Starred only to see the full list."
+                : 'No schools match these filters.'}
+            </p>
+            <p className="section-body">
+              <button type="button" className="button" onClick={resetFilters}>Clear filters</button>
+            </p>
+          </div>
+        ) : (
+          <ul className="school-list" aria-label="Schools">
+            {shown.map((school) => (
+              <SchoolRow
+                key={school.id}
+                school={school}
+                starred={starredIds.has(school.id)}
+                inState={school.inStateBonus && profile.state === school.state}
+                open={openId === school.id}
+                onToggleStar={() => toggleSchoolShortlist(school.id)}
+                onToggleOpen={() => setOpenId((current) => (current === school.id ? null : school.id))}
+              />
+            ))}
+          </ul>
+        )}
+      </div>
+
+      <p className="fine-print section-body">
+        School list from{' '}
+        <ExternalLink href={MED_SCHOOL_SOURCE_INFO.schoolListUrl}>Wikipedia's list of U.S. medical schools</ExternalLink>,
+        which cites the LCME and AOA directories. {MED_SCHOOL_SOURCE_INFO.note}
+      </p>
+      <Sources ids={['msar', 'chooseDo', 'lcme', 'coca', 'mcatPercentiles']} />
+    </>
   );
 }

@@ -8,7 +8,7 @@ export const MED_SCHOOL_SOURCE_INFO = {
   lcmeUrl: "https://lcme.org/directory/accredited-programs/",
   aoaUrl: "https://osteopathic.org/about/affiliated-organizations/osteopathic-medical-schools/",
   aamcFactsUrl: "https://www.aamc.org/data-reports/students-residents/data/facts-applicants-and-matriculants-data",
-  note: "Use MSAR and official school pages to verify school-specific medians, residency preference, prerequisites, and deadlines before applying.",
+  note: "Before you apply, check medians, in-state preference, prerequisites, and deadlines in MSAR and on each school's website.",
 };
 
 export const MED_SCHOOLS = [
@@ -4255,11 +4255,11 @@ export const MED_SCHOOLS = [
 ];
 
 export const TIER_LABELS = {
-  1: "Elite / ultra-selective",
-  2: "Top research-heavy",
-  3: "Strong MD target",
-  4: "MD / regional",
-  5: "DO / regional",
+  1: "Most selective",
+  2: "Top research schools",
+  3: "Strong MD schools",
+  4: "Regional MD schools",
+  5: "DO schools",
 };
 
 export const TIER_COLORS = {

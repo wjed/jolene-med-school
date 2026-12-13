@@ -31,15 +31,3 @@ export function mergeProfile(data = {}) {
     taskStatus: data.taskStatus && typeof data.taskStatus === 'object' ? data.taskStatus : {},
   };
 }
-
-export function createProfileSnapshot(profile, score) {
-  return {
-    date: new Date().toISOString(),
-    score,
-    gpa: profile.gpa,
-    mcat: profile.mcat,
-    clinical: profile.activities.clinical_hours ?? 0,
-    research: profile.activities.research_hours ?? 0,
-    teaching: profile.activities.teaching ?? 0,
-  };
-}

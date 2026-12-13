@@ -22,7 +22,7 @@ function clamp(val, min, max) {
 
 function scoreGpa(gpa) {
   if (!gpa) return 0;
-  // 3.0 → 40 pts, 3.5 → 70 pts, 3.7 → 80 pts, 3.9 → 95 pts, 4.0 → 100 pts
+  // 3.0 is 40 points, 3.5 is 70, 3.7 is 80, 3.9 is 95, 4.0 is 100
   if (gpa >= 4.0) return 100;
   if (gpa >= 3.9) return 95 + (gpa - 3.9) * 50;
   if (gpa >= 3.7) return 80 + (gpa - 3.7) * 75;
@@ -32,7 +32,7 @@ function scoreGpa(gpa) {
 }
 
 function scoreMcat(mcat) {
-  if (!mcat) return 55; // not taken yet — assume average
+  if (!mcat) return 55; // Not taken yet, so assume an average score.
   // 472=0, 500=40, 510=65, 515=80, 518=90, 520=95, 523+=100
   if (mcat >= 523) return 100;
   if (mcat >= 520) return 95 + (mcat - 520) * 1.67;
@@ -112,6 +112,14 @@ export function computeSchoolProbability(profile, school) {
   return clamp(prob, 0.1, 95);
 }
 
+// Display names for the four odds buckets, best odds first.
+export const CLASSIFICATION_LABELS = {
+  safety: 'Safety',
+  target: 'Target',
+  reach: 'Reach',
+  longshot: 'Long shot',
+};
+
 export function classifySchool(probability) {
   if (probability >= 35) return 'safety';
   if (probability >= 12) return 'target';
@@ -125,41 +133,4 @@ export function getRankedSchools(profile) {
     const classification = classifySchool(probability);
     return { ...school, probability, classification };
   }).sort((a, b) => b.probability - a.probability);
-}
-
-// ── What-if delta calculation ──────────────────────────────────────────────
-
-export function computeActivityImpact(profile, activityId, newValue) {
-  const before = computeApplicationScore(profile);
-  const hypotheticalProfile = {
-    ...profile,
-    activities: { ...profile.activities, [activityId]: newValue },
-  };
-  const after = computeApplicationScore(hypotheticalProfile);
-  return {
-    scoreBefore: before.total,
-    scoreAfter: after.total,
-    delta: after.total - before.total,
-    breakdownBefore: before.breakdown,
-    breakdownAfter: after.breakdown,
-  };
-}
-
-export function computeStatImpact(profile, statKey, newValue) {
-  const before = computeApplicationScore(profile);
-  const hypotheticalProfile = { ...profile, [statKey]: newValue };
-  const after = computeApplicationScore(hypotheticalProfile);
-
-  const rankedBefore = getRankedSchools(profile);
-  const rankedAfter = getRankedSchools(hypotheticalProfile);
-
-  const reachableCountBefore = rankedBefore.filter(s => s.classification !== 'longshot').length;
-  const reachableCountAfter = rankedAfter.filter(s => s.classification !== 'longshot').length;
-
-  return {
-    scoreBefore: before.total,
-    scoreAfter: after.total,
-    delta: after.total - before.total,
-    newSchoolsUnlocked: reachableCountAfter - reachableCountBefore,
-  };
 }

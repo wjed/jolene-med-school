@@ -1,84 +1,34 @@
 import { HardDrive } from 'lucide-react';
 
-export function Card({ children, className = '', style }) {
+export function PageHeader({ title, children, actions }) {
   return (
-    <section className={`app-card ${className}`.trim()} style={style}>
-      {children}
-    </section>
-  );
-}
-
-export function Button({ children, variant = 'primary', className = '', ...props }) {
-  return (
-    <button className={`btn-${variant} ${className}`.trim()} {...props}>
-      {children}
-    </button>
-  );
-}
-
-export function Badge({ children, tone = 'blue' }) {
-  return <span className={`badge badge-${tone}`}>{children}</span>;
-}
-
-export function PageHeader({ icon, title, eyebrow, children, actions }) {
-  return (
-    <div className="page-header">
+    <header className="page-head">
       <div>
-        {eyebrow && <div className="eyebrow">{eyebrow}</div>}
-        <h1>
-          {icon}
-          {title}
-        </h1>
-        {children && <p>{children}</p>}
+        <h1 className="page-title">{title}</h1>
+        {children && <p className="page-lede">{children}</p>}
       </div>
       {actions && <div className="page-actions">{actions}</div>}
-    </div>
+    </header>
   );
 }
 
-export function SectionTitle({ icon, children }) {
+export function Meter({ value, max = 100, className = '' }) {
+  const pct = max > 0 ? Math.min(Math.max(value / max, 0), 1) * 100 : 0;
   return (
-    <div className="section-title">
-      {icon}
-      {children}
-    </div>
-  );
-}
-
-export function MetricCard({ label, value, sub, tone = 'neutral' }) {
-  return (
-    <Card className={`metric-card metric-${tone}`}>
-      <div className="metric-label">{label}</div>
-      <div className="metric-value">{value}</div>
-      {sub && <div className="metric-sub">{sub}</div>}
-    </Card>
-  );
-}
-
-export function Tabs({ tabs, activeTab, onChange }) {
-  return (
-    <div className="tabs">
-      {tabs.map(({ id, label, Icon }) => {
-        const TabIcon = Icon;
-        return (
-          <button key={id} className={activeTab === id ? 'active' : ''} onClick={() => onChange(id)}>
-            {TabIcon && <TabIcon size={13} />}
-            {label}
-          </button>
-        );
-      })}
-    </div>
+    <span className={`meter ${className}`.trim()} aria-hidden="true">
+      <span style={{ width: `${pct}%` }} />
+    </span>
   );
 }
 
 export function SaveStatus() {
   return (
-    <div
+    <p
       className="save-status"
-      title="Everything is saved automatically in this browser. Use Export on the Profile tab to back it up or move it to another device."
+      title="Everything saves automatically in this browser. Use Export on the Profile tab to back it up or move it to another device."
     >
-      <HardDrive size={12} />
+      <HardDrive size={14} aria-hidden="true" />
       <span>Saved in this browser</span>
-    </div>
+    </p>
   );
 }
