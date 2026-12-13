@@ -1889,10 +1889,11 @@ export const SCHOOL_DETAILS = {
     lat: 32.78, lon: -79.95,
     driveHours: 10.3, driveMiles: 544,
     tuitionResident: 41209, tuitionNonresident: 70324,
+    coaResident: 82333, coaNonresident: 111448,
     costYear: '2026-27',
     usNewsResearch: 'Tier 2', usNewsPrimaryCare: 'Tier 3', usNewsEdition: '2026',
     sources: [
-      { label: 'AAMC Tuition and Student Fees report, 2026-27 (first-year tuition + fees; health insurance not included)', url: 'https://www.aamc.org/data-reports/reporting-tools/report/tuition-and-student-fees-reports' },
+      { label: 'MUSC cost of attendance 2026-27, College of Medicine, Doctor of Medicine year 1 (tuition + fees; health insurance not included; resident = South Carolina)', url: 'https://education.musc.edu/admissions-aid/cost-attendance' },
       { label: 'U.S. News 2026 Best Medical Schools: Research', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/research-rankings' },
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
@@ -2214,7 +2215,7 @@ export const SCHOOL_DETAILS = {
     costYear: '2026-27',
     usNewsResearch: 'Tier 2', usNewsPrimaryCare: 'Tier 2', usNewsEdition: '2026',
     sources: [
-      { label: 'AAMC Tuition and Student Fees report, 2026-27 (first-year tuition + fees; health insurance not included)', url: 'https://www.aamc.org/data-reports/reporting-tools/report/tuition-and-student-fees-reports' },
+      { label: 'UVM Larner College of Medicine 2026-27 tuition and fees, first year (tuition + comprehensive, disability and first-year instrument fees; health insurance not included; resident = Vermont)', url: 'https://www.uvm.edu/studentfinancialservices/uvm-larner-college-medicine-tuition-and-fees' },
       { label: 'U.S. News 2026 Best Medical Schools: Research', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/research-rankings' },
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
