@@ -182,18 +182,36 @@ export const MED_SCHOOLS = [
     "ownership": "Public",
     "established": 2025,
     "additionalCampuses": "",
-    "gpa": 3.76,
-    "mcat": 512,
+    "gpa": 3.79,
+    "mcat": 511,
     "acceptRate": 8.0,
     "tier": 4,
     "inStateBonus": false,
     "pediatricsFocus": 3,
-    "dataQuality": "estimated",
-    "source": "Estimate (tier placeholder; new school, no class stats yet). Listed in the LCME directory.",
-    "sourceUrl": "https://lcme.org/directory/accredited-programs/",
-    "sourceType": "estimate",
+    "dataQuality": "curated",
+    "source": "ASU John Shufeldt School of Medicine and Medical Engineering: Meet the Class of 2030 (class profile)",
+    "sourceUrl": "https://medicine.asu.edu/future-students/admissions/class-profile",
+    "sourceType": "school",
+    "asOf": "Inaugural class, entering 2026 (Class of 2030)",
+    "statsType": "mean",
+    "gpaNote": "Undergraduate total GPA; the class's science GPA was 3.77.",
     "acceptRateSource": "Estimate (school does not publish offers)",
-    "accreditation": "LCME Preliminary (initial accreditation 2025)"
+    "classStats": {
+      "asOf": "Inaugural class entering 2026 (Class of 2030)",
+      "applications": 832,
+      "interviews": 213,
+      "matriculants": 36
+    },
+    "mcatMin": 504,
+    "gpaMin": 3,
+    "requirements": "MCAT of 504 or higher, taken no more than three years before matriculation; the highest eligible total score is used. Overall and science GPAs of 3.0 or higher (2.8 can move forward with an MCAT of 506 or higher, or with a post-baccalaureate or graduate GPA of 3.0). U.S. citizens and permanent residents only.",
+    "accreditation": "LCME Preliminary (initial accreditation 2025)",
+    "otherSources": [
+      {
+        "label": "ASU Shufeldt School of Medicine admissions requirements",
+        "url": "https://medicine.asu.edu/future-students/admissions/requirements"
+      }
+    ]
   },
   {
     "id": 5,
@@ -212,15 +230,25 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 2,
     "dataQuality": "estimated",
-    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
-    "sourceUrl": "https://lcme.org/directory/accredited-programs/",
+    "source": "Estimate (tier placeholder). Alice L. Walton welcomed its second class (Class of 2030, 48 students) in July 2026 and has not published class GPA or MCAT figures.",
+    "sourceUrl": "https://www.alwmedschool.org/resources/news/awsom-hosts-white-coat-ceremony-for-class-of-2030",
     "sourceType": "estimate",
+    "gpaNote": "Alice L. Walton welcomed its second class of 48 students in July 2026. The school has not published class GPA figures.",
+    "mcatNote": "Alice L. Walton welcomed its second class of 48 students in July 2026. The school has not published class MCAT figures.",
     "acceptRateSource": "Estimate (school does not publish offers)",
     "applications": 2021,
     "matriculants": 48,
     "inStatePercent": 31.3,
     "inStateApplicantPercent": 8.7,
-    "accreditation": "LCME Preliminary (initial accreditation 2024)"
+    "mcatMin": 500,
+    "requirements": "A minimum MCAT of 500, taken within four years of matriculation, is required. U.S. citizens and permanent residents only. AAMC PREview is highly recommended.",
+    "accreditation": "LCME Preliminary (initial accreditation 2024)",
+    "otherSources": [
+      {
+        "label": "Alice L. Walton School of Medicine admissions requirements",
+        "url": "https://www.alwmedschool.org/admissions/requirements"
+      }
+    ]
   },
   {
     "id": 6,
@@ -1709,11 +1737,21 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Estimate (tier placeholder; new school, no class stats yet). Listed in the LCME directory.",
-    "sourceUrl": "https://lcme.org/directory/accredited-programs/",
+    "source": "Estimate (tier placeholder). Xavier Ochsner received preliminary LCME accreditation in October 2026 and is recruiting its first class for summer 2027.",
+    "sourceUrl": "https://news.ochsner.org/news-releases/historic-milestone-americas-next-historically-black-medical-school-earns-preliminary-accreditation/",
     "sourceType": "estimate",
+    "gpaNote": "Xavier Ochsner is recruiting its first class for summer 2027, so there is no class GPA yet.",
+    "mcatNote": "Xavier Ochsner is recruiting its first class for summer 2027, so there is no class MCAT yet.",
     "acceptRateSource": "Estimate (school does not publish offers)",
-    "accreditation": "LCME Preliminary (initial accreditation 2026)"
+    "mcatMin": 500,
+    "requirements": "Required minimums: an undergraduate science GPA of 3.0 and a composite MCAT of 500. Meeting them does not guarantee an interview.",
+    "accreditation": "LCME Preliminary (initial accreditation 2026)",
+    "otherSources": [
+      {
+        "label": "Xavier Ochsner College of Medicine admissions",
+        "url": "https://www.xula.edu/xocom/student-affairs/admissions.html"
+      }
+    ]
   },
   {
     "id": 56,
@@ -4721,9 +4759,11 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Estimate (tier placeholder; new school, no class stats yet). Listed in the LCME directory.",
-    "sourceUrl": "https://lcme.org/directory/accredited-programs/",
+    "source": "Estimate (tier placeholder). BYU School of Medicine received preliminary LCME accreditation on October 14, 2026 and welcomes its first students in July 2027.",
+    "sourceUrl": "https://news.byu.edu/announcements/byu-school-of-medicine-granted-preliminary-accreditation-announces-future-building-plans",
     "sourceType": "estimate",
+    "gpaNote": "BYU welcomes its first medical students in July 2027, so there is no class GPA yet.",
+    "mcatNote": "BYU welcomes its first medical students in July 2027, so there is no class MCAT yet.",
     "acceptRateSource": "Estimate (school does not publish offers)",
     "accreditation": "LCME Preliminary (initial accreditation 2026)"
   },
