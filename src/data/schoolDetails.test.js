@@ -79,10 +79,15 @@ describe('school details', () => {
     }
   });
 
-  it('cites at least one source for every entry', () => {
+  it('cites a source for every entry with cost, ranking or hospital facts', () => {
+    // Location and drive time are sourced in the file header; everything else needs a source on the entry.
+    const sourcedKeys = ['tuitionResident', 'tuitionNonresident', 'coaResident', 'coaNonresident', 'costNote',
+      'usNewsResearch', 'usNewsPrimaryCare', 'childrensHospital'];
     for (const [id, d] of entries) {
-      expect(Array.isArray(d.sources) && d.sources.length > 0, `sources ${id}`).toBe(true);
-      for (const source of d.sources) {
+      if (sourcedKeys.some((key) => d[key] != null)) {
+        expect(Array.isArray(d.sources) && d.sources.length > 0, `sources ${id}`).toBe(true);
+      }
+      for (const source of d.sources ?? []) {
         expect(source.label, `label ${id}`).toBeTruthy();
         expect(source.url, `url ${id}`).toMatch(/^https:\/\//);
       }

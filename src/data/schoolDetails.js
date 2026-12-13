@@ -31,7 +31,7 @@ export const SCHOOL_DETAILS_META = {
 
 // Keyed by the numeric `id` in medSchools.js.
 export const SCHOOL_DETAILS = {
-  // University of Alabama at Birmingham School of Medicine (MD, Birmingham, AL)
+  // University of Alabama at Birmingham Marnix E. Heersink School of Medicine (MD, Birmingham, AL)
   1: {
     lat: 33.52, lon: -86.81,
     driveHours: 13.5, driveMiles: 731,
@@ -83,6 +83,20 @@ export const SCHOOL_DETAILS = {
       { label: 'AAMC Tuition and Student Fees report, 2026-27 (first-year tuition + fees; health insurance not included)', url: 'https://www.aamc.org/data-reports/reporting-tools/report/tuition-and-student-fees-reports' },
       { label: 'U.S. News 2026 Best Medical Schools: Research', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/research-rankings' },
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
+    ],
+  },
+  // Arizona State University John Shufeldt School of Medicine and Medical Engineering (MD, Phoenix, AZ)
+  213: {
+    lat: 33.45, lon: -112.07,
+    driveHours: 40.9, driveMiles: 2291,
+    tuitionResident: 49312, tuitionNonresident: 82127,
+    coaResident: 95227, coaNonresident: 128042,
+    costYear: '2026-27',
+    childrensHospital: 'Phoenix Children\'s',
+    website: 'https://medicine.asu.edu/future-students/admissions',
+    sources: [
+      { label: 'ASU John Shufeldt School of Medicine 2026-27 estimated cost of attendance, first year (tuition and program fee + student-initiated and graduate student support fees + $41 required disability insurance; health insurance not included; resident = Arizona)', url: 'https://medicine.asu.edu/future-students/tuition-fees' },
+      { label: 'ASU John Shufeldt School of Medicine clinical affiliates: pediatric training is anchored by Phoenix Children\'s', url: 'https://medicine.asu.edu/about/clinical-affiliates' },
     ],
   },
   // Alice L. Walton School of Medicine (MD, Bentonville, AR)
@@ -158,12 +172,14 @@ export const SCHOOL_DETAILS = {
   10: {
     lat: 34.14, lon: -118.14,
     driveHours: 46.5, driveMiles: 2652,
-    tuitionResident: 0, tuitionNonresident: 0,
-    costYear: '2026-27',
+    tuitionResident: 69212, tuitionNonresident: 69212,
+    coaResident: 113232, coaNonresident: 113232,
+    costYear: '2027-28',
+    costNote: 'Tuition is waived for all four years for students who enroll through 2026, and the figure shown is the 2027-28 rate for later classes. Tuition includes books and supplies, and the school provides health and disability insurance at no cost.',
     usNewsResearch: 'Unranked', usNewsPrimaryCare: 'Unranked', usNewsEdition: '2026',
     usNewsNote: 'Unranked: the school declined to fill out the U.S. News statistical survey.',
     sources: [
-      { label: 'AAMC Tuition and Student Fees report, 2026-27 (first-year tuition + fees; health insurance not included)', url: 'https://www.aamc.org/data-reports/reporting-tools/report/tuition-and-student-fees-reports' },
+      { label: 'Kaiser Permanente Bernard J. Tyson School of Medicine estimated cost of attendance, Phase 1, 2027-28 (tuition, which includes books and supplies; no separate fees)', url: 'https://medschool.kp.org/admissions/tuition-and-financial-aid' },
       { label: 'U.S. News 2026 Best Medical Schools: Research', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/research-rankings' },
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
@@ -305,11 +321,11 @@ export const SCHOOL_DETAILS = {
   21: {
     lat: 41.73, lon: -72.79,
     driveHours: 7.6, driveMiles: 361,
-    tuitionResident: 51147, tuitionNonresident: 80053,
+    tuitionResident: 51242, tuitionNonresident: 80178,
     costYear: '2026-27',
     usNewsResearch: 'Tier 2', usNewsPrimaryCare: 'Tier 2', usNewsEdition: '2026',
     sources: [
-      { label: 'AAMC Tuition and Student Fees report, 2026-27 (first-year tuition + fees; health insurance not included)', url: 'https://www.aamc.org/data-reports/reporting-tools/report/tuition-and-student-fees-reports' },
+      { label: 'UConn School of Medicine 2026-27 cost of attendance, direct costs (tuition + professional and student activity fees; health insurance and the estimated first-year laptop charge not included; no total published; resident = Connecticut)', url: 'https://health.uconn.edu/financial-aid/school-of-medicine-26-27/' },
       { label: 'U.S. News 2026 Best Medical Schools: Research', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/research-rankings' },
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
@@ -319,10 +335,11 @@ export const SCHOOL_DETAILS = {
     lat: 41.42, lon: -72.89,
     driveHours: 7.1, driveMiles: 333,
     tuitionResident: 66680, tuitionNonresident: 66680,
+    coaResident: 99732, coaNonresident: 99732,
     costYear: '2026-27',
     usNewsResearch: 'Tier 4', usNewsPrimaryCare: 'Tier 3', usNewsEdition: '2026',
     sources: [
-      { label: 'AAMC Tuition and Student Fees report, 2026-27 (first-year tuition + fees; health insurance not included)', url: 'https://www.aamc.org/data-reports/reporting-tools/report/tuition-and-student-fees-reports' },
+      { label: 'Quinnipiac Netter School of Medicine cost of attendance budget 2026-27, year 1 (tuition + fees; cost of attendance is the off-campus budget)', url: 'https://medicine.qu.edu/tuition-and-financial-aid/costs-and-budgets/' },
       { label: 'U.S. News 2026 Best Medical Schools: Research', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/research-rankings' },
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
@@ -332,10 +349,11 @@ export const SCHOOL_DETAILS = {
     lat: 41.3, lon: -72.94,
     driveHours: 6.9, driveMiles: 323,
     tuitionResident: 79350, tuitionNonresident: 79350,
+    coaResident: 120448, coaNonresident: 120448,
     costYear: '2026-27',
     usNewsResearch: 'Tier 1', usNewsPrimaryCare: 'Tier 3', usNewsEdition: '2026',
     sources: [
-      { label: 'AAMC Tuition and Student Fees report, 2026-27 (first-year tuition + fees; health insurance not included)', url: 'https://www.aamc.org/data-reports/reporting-tools/report/tuition-and-student-fees-reports' },
+      { label: 'Yale School of Medicine MD 2026-27 budget, M1 (tuition + activity, technology and health fees; hospitalization coverage not included)', url: 'https://medicine.yale.edu/md-program/financialaid/budget/2026-2027-cost-of-attendance/' },
       { label: 'U.S. News 2026 Best Medical Schools: Research', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/research-rankings' },
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
@@ -546,6 +564,18 @@ export const SCHOOL_DETAILS = {
       { label: 'AAMC Tuition and Student Fees report, 2026-27 (first-year tuition + fees; health insurance not included)', url: 'https://www.aamc.org/data-reports/reporting-tools/report/tuition-and-student-fees-reports' },
       { label: 'U.S. News 2026 Best Medical Schools: Research', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/research-rankings' },
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
+    ],
+  },
+  // University of Georgia School of Medicine (MD, Athens, GA)
+  214: {
+    lat: 33.95, lon: -83.38,
+    driveHours: 11.6, driveMiles: 567,
+    tuitionResident: 32090, tuitionNonresident: 65954,
+    coaResident: 61604, coaNonresident: 96098,
+    costYear: '2026-27',
+    website: 'https://medicine.uga.edu/future-students/admissions/',
+    sources: [
+      { label: 'UGA School of Medicine cost of attendance, first year (tuition + student fees, disability and needlestick insurance; the page states no year, but its tuition and fees match the 2026-27 AAMC figures; resident = Georgia)', url: 'https://medicine.uga.edu/students/financial-aid/costs/' },
     ],
   },
   // University of Hawaiʻi at Mānoa John A. Burns School of Medicine (MD, Honolulu, HI)
@@ -779,6 +809,16 @@ export const SCHOOL_DETAILS = {
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
   },
+  // Xavier Ochsner College of Medicine (MD, New Orleans, LA)
+  215: {
+    lat: 29.98, lon: -90.08,
+    driveHours: 19.6, driveMiles: 1072,
+    costNote: 'Xavier Ochsner lists tuition of $56,034 and fees of $4,854 as an estimate as of December 2026, without naming the school year.',
+    website: 'https://www.xula.edu/xocom/student-affairs/admissions.html',
+    sources: [
+      { label: 'Xavier Ochsner College of Medicine Office of Admissions: tuition and fees', url: 'https://www.xula.edu/xocom/student-affairs/admissions.html' },
+    ],
+  },
   // Johns Hopkins School of Medicine (MD, Baltimore, MD)
   56: {
     lat: 39.3, lon: -76.59,
@@ -786,12 +826,14 @@ export const SCHOOL_DETAILS = {
     tuitionResident: 71508, tuitionNonresident: 71508,
     coaResident: 111386, coaNonresident: 111386,
     costYear: '2026-27',
+    costNote: 'Hopkins covers tuition for students from families earning under $300,000, and the full cost of attendance for families under $175,000.',
     usNewsResearch: 'Unranked', usNewsPrimaryCare: 'Unranked', usNewsEdition: '2026',
     usNewsNote: 'Unranked: the school declined to fill out the U.S. News statistical survey.',
     childrensHospital: 'Johns Hopkins Children\'s Center',
     website: 'https://www.hopkinsmedicine.org/som/education-programs/md-program/application-process',
     sources: [
       { label: 'Johns Hopkins School of Medicine medical student cost of attendance 2026-27, M1 (tuition + health-services, dental-insurance, matriculation, imaging and activity fees; health insurance not included)', url: 'https://www.hopkinsmedicine.org/som/offices/finaid/cost' },
+      { label: 'Johns Hopkins School of Medicine need-based aid for medical students: full tuition and full cost of attendance awards', url: 'https://www.hopkinsmedicine.org/som/offices/finaid/applying-for-aid/med-students' },
       { label: 'U.S. News 2026 Best Medical Schools: Research', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/research-rankings' },
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
       { label: 'Johns Hopkins Children\'s Center medical student education (School of Medicine pediatrics clerkship and subinternships)', url: 'https://www.hopkinsmedicine.org/johns-hopkins-childrens-center/healthcare-professionals/education/medical-student-training' },
@@ -839,11 +881,12 @@ export const SCHOOL_DETAILS = {
     lat: 42.34, lon: -71.07,
     driveHours: 9.6, driveMiles: 458,
     tuitionResident: 75468, tuitionNonresident: 75468,
+    coaResident: 103677, coaNonresident: 103677,
     costYear: '2026-27',
     usNewsResearch: 'Unranked', usNewsPrimaryCare: 'Unranked', usNewsEdition: '2026',
     usNewsNote: 'Unranked: the school declined to fill out the U.S. News statistical survey.',
     sources: [
-      { label: 'AAMC Tuition and Student Fees report, 2026-27 (first-year tuition + fees; health insurance not included)', url: 'https://www.aamc.org/data-reports/reporting-tools/report/tuition-and-student-fees-reports' },
+      { label: 'BU Chobanian & Avedisian School of Medicine 2026-27 cost of attendance, MED I (tuition + graduate program and health and wellness fees; health insurance not included)', url: 'https://www.bumc.bu.edu/osfs/cost-of-attendance-bot/camed-coa/' },
       { label: 'U.S. News 2026 Best Medical Schools: Research', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/research-rankings' },
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
@@ -862,15 +905,17 @@ export const SCHOOL_DETAILS = {
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
   },
-  // University of Massachusetts Chan Medical School (MD, Worcester, MA)
+  // University of Massachusetts T.H. Chan School of Medicine (MD, Worcester, MA)
   61: {
     lat: 42.28, lon: -71.76,
     driveHours: 8.9, driveMiles: 423,
     tuitionResident: 48556, tuitionNonresident: 80428,
+    coaResident: 86984, coaNonresident: 118856,
     costYear: '2026-27',
     usNewsResearch: 'Tier 2', usNewsPrimaryCare: 'Tier 2', usNewsEdition: '2026',
     sources: [
-      { label: 'AAMC Tuition and Student Fees report, 2026-27 (first-year tuition + fees; health insurance not included)', url: 'https://www.aamc.org/data-reports/reporting-tools/report/tuition-and-student-fees-reports' },
+      { label: 'UMass Chan T.H. Chan School of Medicine tuition and fees AY2026-2027, first year (tuition + equipment, health, services, simulation, assessment, certification, instrument, UWorld, accident and disability fees; health insurance not included; resident = Massachusetts)', url: 'https://www.umassmed.edu/awp/finances/som/tuition-and-fees-medicine-ay2026-2027/' },
+      { label: 'UMass Chan estimated cost of attendance 2026-27, Class of 2030', url: 'https://www.umassmed.edu/awp/finances/som/total-cost-of-education/' },
       { label: 'U.S. News 2026 Best Medical Schools: Research', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/research-rankings' },
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
@@ -880,15 +925,17 @@ export const SCHOOL_DETAILS = {
     lat: 42.35, lon: -71.06,
     driveHours: 9.6, driveMiles: 459,
     tuitionResident: 76419, tuitionNonresident: 76419,
+    coaResident: 108701, coaNonresident: 108701,
     costYear: '2026-27',
     usNewsResearch: 'Tier 2', usNewsPrimaryCare: 'Tier 3', usNewsEdition: '2026',
     sources: [
-      { label: 'AAMC Tuition and Student Fees report, 2026-27 (first-year tuition + fees; health insurance not included)', url: 'https://www.aamc.org/data-reports/reporting-tools/report/tuition-and-student-fees-reports' },
+      { label: 'Tufts University School of Medicine 2026-27 MD cost of attendance, M30 first year (tuition + fees; cost of attendance is the off-campus budget; health insurance not included)', url: 'https://tufts.box.com/v/26-27-MD-MD-PhD-COA' },
+      { label: 'Tufts School of Medicine tuition and fees page, which links the 2026-27 MD cost of attendance', url: 'https://medicine.tufts.edu/admissions-financial-aid/tuition-fees/tuition-fees' },
       { label: 'U.S. News 2026 Best Medical Schools: Research', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/research-rankings' },
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
   },
-  // Central Michigan University College of Medicine (MD, Mount Pleasant, MI)
+  // Covenant HealthCare College of Medicine at Central Michigan University (MD, Mount Pleasant, MI)
   63: {
     lat: 43.59, lon: -84.78,
     driveHours: 12, driveMiles: 642,
@@ -905,12 +952,13 @@ export const SCHOOL_DETAILS = {
   64: {
     lat: 42.28, lon: -83.73,
     driveHours: 9.8, driveMiles: 512,
-    tuitionResident: 60492, tuitionNonresident: 81957,
+    tuitionResident: 60495, tuitionNonresident: 81960,
+    coaResident: 102431, coaNonresident: 123896,
     costYear: '2026-27',
     usNewsResearch: 'Unranked', usNewsPrimaryCare: 'Unranked', usNewsEdition: '2026',
     usNewsNote: 'Unranked: the school declined to fill out the U.S. News statistical survey.',
     sources: [
-      { label: 'AAMC Tuition and Student Fees report, 2026-27 (first-year tuition + fees; health insurance not included)', url: 'https://www.aamc.org/data-reports/reporting-tools/report/tuition-and-student-fees-reports' },
+      { label: 'University of Michigan Medical School 2026-27 cost of attendance, Scientific Trunk (first year; tuition and fees as listed; resident = Michigan)', url: 'https://medschool.umich.edu/programs-admissions/md-program/tuition-financial-aid/md-program-tuition-fees' },
       { label: 'U.S. News 2026 Best Medical Schools: Research', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/research-rankings' },
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
@@ -958,12 +1006,13 @@ export const SCHOOL_DETAILS = {
   68: {
     lat: 42.29, lon: -85.58,
     driveHours: 11.4, driveMiles: 603,
-    tuitionResident: 71200, tuitionNonresident: 71200,
+    tuitionResident: 72313, tuitionNonresident: 72313,
+    coaResident: 104289, coaNonresident: 104289,
     costYear: '2026-27',
     usNewsResearch: 'Unranked', usNewsPrimaryCare: 'Unranked', usNewsEdition: '2026',
     usNewsNote: 'Unranked: the school declined to fill out the U.S. News statistical survey.',
     sources: [
-      { label: 'AAMC Tuition and Student Fees report, 2026-27 (first-year tuition + fees; health insurance not included)', url: 'https://www.aamc.org/data-reports/reporting-tools/report/tuition-and-student-fees-reports' },
+      { label: 'WMed MD 2026-27 cost of attendance estimates, Class of 2030 M1 (tuition, which includes student fees, + textbooks billed by the school)', url: 'https://wmed.edu/node/228' },
       { label: 'U.S. News 2026 Best Medical Schools: Research', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/research-rankings' },
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
@@ -1133,11 +1182,12 @@ export const SCHOOL_DETAILS = {
   81: {
     lat: 43.71, lon: -72.28,
     driveHours: 10.6, driveMiles: 512,
-    tuitionResident: 77729, tuitionNonresident: 77729,
+    tuitionResident: 77784, tuitionNonresident: 77784,
+    coaResident: 105580, coaNonresident: 105580,
     costYear: '2026-27',
     usNewsResearch: 'Tier 2', usNewsPrimaryCare: 'Tier 1', usNewsEdition: '2026',
     sources: [
-      { label: 'AAMC Tuition and Student Fees report, 2026-27 (first-year tuition + fees; health insurance not included)', url: 'https://www.aamc.org/data-reports/reporting-tools/report/tuition-and-student-fees-reports' },
+      { label: 'Geisel School of Medicine cost of attendance, MD program 2026-27, Phase 1 year 1 (tuition + activity, health access, document, student services, clinical access and disability insurance fees; health insurance not included)', url: 'https://geiselmed.dartmouth.edu/financial-aid/info/cost-of-attendance/' },
       { label: 'U.S. News 2026 Best Medical Schools: Research', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/research-rankings' },
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
@@ -1241,11 +1291,12 @@ export const SCHOOL_DETAILS = {
   88: {
     lat: 42.9, lon: -78.87,
     driveHours: 8.1, driveMiles: 374,
-    tuitionResident: 49121, tuitionNonresident: 73840,
+    tuitionResident: 50022, tuitionNonresident: 74742,
+    coaResident: 83331, coaNonresident: 108051,
     costYear: '2026-27',
     usNewsResearch: 'Tier 3', usNewsPrimaryCare: 'Tier 3', usNewsEdition: '2026',
     sources: [
-      { label: 'AAMC Tuition and Student Fees report, 2026-27 (first-year tuition + fees; health insurance not included)', url: 'https://www.aamc.org/data-reports/reporting-tools/report/tuition-and-student-fees-reports' },
+      { label: 'Jacobs School of Medicine 2026-27 MD estimated cost of attendance, Class of 2030 (tuition + university fees + medical school direct charges; resident = New York)', url: 'https://medicine.buffalo.edu/education/md/about-the-program/tuition-and-fees.html' },
       { label: 'U.S. News 2026 Best Medical Schools: Research', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/research-rankings' },
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
@@ -1316,10 +1367,12 @@ export const SCHOOL_DETAILS = {
     driveHours: 5.5, driveMiles: 260,
     tuitionResident: 0, tuitionNonresident: 0,
     costYear: '2026-27',
+    costNote: 'Tuition and fees are fully covered for every MD student by the David S. and Ruth L. Gottesman Scholarship Fund.',
     usNewsResearch: 'Unranked', usNewsPrimaryCare: 'Unranked', usNewsEdition: '2026',
     usNewsNote: 'Unranked: the school declined to fill out the U.S. News statistical survey.',
     sources: [
       { label: 'AAMC Tuition and Student Fees report, 2026-27 (first-year tuition + fees; health insurance not included)', url: 'https://www.aamc.org/data-reports/reporting-tools/report/tuition-and-student-fees-reports' },
+      { label: 'Albert Einstein College of Medicine cost of attendance for M.D. students', url: 'https://einsteinmed.edu/education/student-finance/cost-attendance-md-students' },
       { label: 'U.S. News 2026 Best Medical Schools: Research', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/research-rankings' },
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
@@ -1329,11 +1382,12 @@ export const SCHOOL_DETAILS = {
     lat: 40.79, lon: -73.95,
     driveHours: 5.4, driveMiles: 254,
     tuitionResident: 80483, tuitionNonresident: 80483,
+    coaResident: 105203, coaNonresident: 105203,
     costYear: '2026-27',
     usNewsResearch: 'Unranked', usNewsPrimaryCare: 'Unranked', usNewsEdition: '2026',
     usNewsNote: 'Unranked: the school declined to fill out the U.S. News statistical survey.',
     sources: [
-      { label: 'AAMC Tuition and Student Fees report, 2026-27 (first-year tuition + fees; health insurance not included)', url: 'https://www.aamc.org/data-reports/reporting-tools/report/tuition-and-student-fees-reports' },
+      { label: 'Icahn School of Medicine at Mount Sinai 2026-27 cost of attendance, MD 1st year (tuition + general, activity and technology fees; optional health insurance not included)', url: 'https://icahn.mssm.edu/files/ISMMS/Assets/Education/Student%20Life%20and%20Resources/MD%20(By%20Class)%20COA.pdf' },
       { label: 'U.S. News 2026 Best Medical Schools: Research', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/research-rankings' },
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
@@ -1346,6 +1400,7 @@ export const SCHOOL_DETAILS = {
     tuitionResident: 4550, tuitionNonresident: 4550,
     coaResident: 38616, coaNonresident: 38616,
     costYear: '2026-27',
+    costNote: 'Every MD student receives a full-tuition scholarship and free health insurance, so the amounts shown are the school\'s figures after both.',
     usNewsResearch: 'Unranked', usNewsPrimaryCare: 'Unranked', usNewsEdition: '2026',
     usNewsNote: 'Unranked: the school declined to fill out the U.S. News statistical survey.',
     sources: [
@@ -1362,6 +1417,7 @@ export const SCHOOL_DETAILS = {
     tuitionResident: 4550, tuitionNonresident: 4550,
     coaResident: 32396, coaNonresident: 32396,
     costYear: '2026-27',
+    costNote: 'Every MD student receives a full-tuition scholarship and free health insurance, so the amounts shown are the school\'s figures after both.',
     usNewsResearch: 'Unranked', usNewsPrimaryCare: 'Unranked', usNewsEdition: '2026',
     usNewsNote: 'Unranked: the school declined to fill out the U.S. News statistical survey.',
     sources: [
@@ -1378,7 +1434,7 @@ export const SCHOOL_DETAILS = {
     costYear: '2026-27',
     usNewsResearch: 'Tier 3', usNewsPrimaryCare: 'Tier 2', usNewsEdition: '2026',
     sources: [
-      { label: 'AAMC Tuition and Student Fees report, 2026-27 (first-year tuition + fees; health insurance not included)', url: 'https://www.aamc.org/data-reports/reporting-tools/report/tuition-and-student-fees-reports' },
+      { label: 'New York Medical College School of Medicine tuition and fees 2026-27 (tuition + first-year fees, which include a mandatory meal plan)', url: 'https://www.nymc.edu/som/admissions--aid/tuition/' },
       { label: 'U.S. News 2026 Best Medical Schools: Research', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/research-rankings' },
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
@@ -1387,11 +1443,12 @@ export const SCHOOL_DETAILS = {
   98: {
     lat: 40.91, lon: -73.12,
     driveHours: 6.6, driveMiles: 306,
-    tuitionResident: 50958, tuitionNonresident: 75678,
+    tuitionResident: 50682, tuitionNonresident: 75402,
     costYear: '2026-27',
     usNewsResearch: 'Tier 2', usNewsPrimaryCare: 'Tier 3', usNewsEdition: '2026',
     sources: [
-      { label: 'AAMC Tuition and Student Fees report, 2026-27 (first-year tuition + fees; health insurance not included)', url: 'https://www.aamc.org/data-reports/reporting-tools/report/tuition-and-student-fees-reports' },
+      { label: 'Renaissance School of Medicine cost of attendance, entering 2026 students, Class of 2030 (tuition + fees; the page\'s fee line includes health insurance, which is left out here; no single total published; resident = New York)', url: 'https://renaissance.stonybrookmedicine.edu/admissions/financial_info' },
+      { label: 'Stony Brook University medical student billing rates, fall 2026 (activity, comprehensive and clinical skills fees per semester)', url: 'https://www.stonybrook.edu/sfs/tuition-fees/professional-program-medicine.html' },
       { label: 'U.S. News 2026 Best Medical Schools: Research', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/research-rankings' },
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
@@ -1401,15 +1458,16 @@ export const SCHOOL_DETAILS = {
     lat: 43.12, lon: -77.63,
     driveHours: 8, driveMiles: 368,
     tuitionResident: 78596, tuitionNonresident: 78596,
+    coaResident: 100874, coaNonresident: 100874,
     costYear: '2026-27',
     usNewsResearch: 'Tier 1', usNewsPrimaryCare: 'Tier 2', usNewsEdition: '2026',
     sources: [
-      { label: 'AAMC Tuition and Student Fees report, 2026-27 (first-year tuition + fees; health insurance not included)', url: 'https://www.aamc.org/data-reports/reporting-tools/report/tuition-and-student-fees-reports' },
+      { label: 'University of Rochester School of Medicine and Dentistry 2026-27 cost of attendance, first year (tuition + activity, health, infection control, disability, technology, student services and instrument fees)', url: 'https://www.urmc.rochester.edu/education/financial-aid-office/medical-students/cost-of-attendance' },
       { label: 'U.S. News 2026 Best Medical Schools: Research', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/research-rankings' },
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
   },
-  // State University of New York Upstate Medical University Norton College of Medicine (MD, Syracuse, NY)
+  // State University of New York Upstate Medical University Alan and Marlene Norton College of Medicine (MD, Syracuse, NY)
   100: {
     lat: 43.04, lon: -76.14,
     driveHours: 7.7, driveMiles: 362,
@@ -1428,10 +1486,11 @@ export const SCHOOL_DETAILS = {
     lat: 40.72, lon: -73.6,
     driveHours: 5.8, driveMiles: 273,
     tuitionResident: 63875, tuitionNonresident: 63875,
+    coaResident: 101206, coaNonresident: 101206,
     costYear: '2026-27',
     usNewsResearch: 'Tier 2', usNewsPrimaryCare: 'Tier 3', usNewsEdition: '2026',
     sources: [
-      { label: 'AAMC Tuition and Student Fees report, 2026-27 (first-year tuition + fees; health insurance not included)', url: 'https://www.aamc.org/data-reports/reporting-tools/report/tuition-and-student-fees-reports' },
+      { label: 'Zucker School of Medicine cost of attendance 2026-27, first year (tuition + fees; cost of attendance is the off-campus budget)', url: 'https://medicine.hofstra.edu/students/financialaid/cost-of-attendance/' },
       { label: 'U.S. News 2026 Best Medical Schools: Research', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/research-rankings' },
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
@@ -1505,6 +1564,18 @@ export const SCHOOL_DETAILS = {
       { label: 'Wake Forest University School of Medicine Department of Pediatrics', url: 'https://school.wakehealth.edu/departments/pediatrics' },
     ],
   },
+  // Methodist University Cape Fear Valley Health School of Medicine (MD, Fayetteville, NC)
+  216: {
+    lat: 35.05, lon: -78.88,
+    driveHours: 6.3, driveMiles: 329,
+    tuitionResident: 70554, tuitionNonresident: 70554,
+    coaResident: 105248, coaNonresident: 105248,
+    costYear: '2026-27',
+    website: 'https://www.methodist.edu/academics/medicine/admissions/',
+    sources: [
+      { label: 'Methodist University Cape Fear Valley Health School of Medicine estimated cost of attendance 2026-27 (tuition + fees + disability insurance)', url: 'https://www.methodist.edu/academics/medicine/student-experience/aid/cost/' },
+    ],
+  },
   // University of North Dakota School of Medicine and Health Sciences (MD, Grand Forks, ND)
   106: {
     lat: 47.92, lon: -97.07,
@@ -1524,10 +1595,11 @@ export const SCHOOL_DETAILS = {
     lat: 41.5, lon: -81.6,
     driveHours: 7, driveMiles: 355,
     tuitionResident: 74542, tuitionNonresident: 74542,
+    coaResident: 115226, coaNonresident: 115226,
     costYear: '2026-27',
     usNewsResearch: 'Tier 1', usNewsPrimaryCare: 'Tier 3', usNewsEdition: '2026',
     sources: [
-      { label: 'AAMC Tuition and Student Fees report, 2026-27 (first-year tuition + fees; health insurance not included)', url: 'https://www.aamc.org/data-reports/reporting-tools/report/tuition-and-student-fees-reports' },
+      { label: 'Case Western Reserve School of Medicine 2026-27 cost of attendance, MD University Program, Class of 2030 (tuition + council, transportation, activity, disability, technology and educational materials fees; student medical plan not included)', url: 'https://case.edu/medicine/students/financial-aid/cost-attendance' },
       { label: 'U.S. News 2026 Best Medical Schools: Research', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/research-rankings' },
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
@@ -1536,11 +1608,12 @@ export const SCHOOL_DETAILS = {
   108: {
     lat: 39.14, lon: -84.5,
     driveHours: 9.8, driveMiles: 510,
-    tuitionResident: 37644, tuitionNonresident: 58010,
+    tuitionResident: 38069, tuitionNonresident: 58435,
+    coaResident: 64217, coaNonresident: 84583,
     costYear: '2026-27',
     usNewsResearch: 'Tier 2', usNewsPrimaryCare: 'Tier 3', usNewsEdition: '2026',
     sources: [
-      { label: 'AAMC Tuition and Student Fees report, 2026-27 (first-year tuition + fees; health insurance not included)', url: 'https://www.aamc.org/data-reports/reporting-tools/report/tuition-and-student-fees-reports' },
+      { label: 'University of Cincinnati College of Medicine 2026-27 cost of attendance, first year (tuition and fees + health, disability, education resources, ultrasound and student association fees; health insurance not included; resident = Ohio)', url: 'https://med.uc.edu/education/medical-student-education/student-affairs/financial-services/cost-of-attendance/first-year' },
       { label: 'U.S. News 2026 Best Medical Schools: Research', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/research-rankings' },
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
@@ -1553,7 +1626,7 @@ export const SCHOOL_DETAILS = {
     costYear: '2026-27',
     usNewsResearch: 'Tier 3', usNewsPrimaryCare: 'Tier 3', usNewsEdition: '2026',
     sources: [
-      { label: 'AAMC Tuition and Student Fees report, 2026-27 (first-year tuition + fees; health insurance not included)', url: 'https://www.aamc.org/data-reports/reporting-tools/report/tuition-and-student-fees-reports' },
+      { label: 'NEOMED tuition and fees, M1 Class of 2030, updated June 2026 (instructional fee + general, health, activity, matriculation, software, credentialing, testing and curriculum fees; the non-Ohio surcharge added for nonresidents; resident = Ohio)', url: 'https://www.neomed.edu/bursar/tuition/' },
       { label: 'U.S. News 2026 Best Medical Schools: Research', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/research-rankings' },
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
@@ -1576,10 +1649,12 @@ export const SCHOOL_DETAILS = {
     lat: 41.62, lon: -83.62,
     driveHours: 8.8, driveMiles: 463,
     tuitionResident: 41998, tuitionNonresident: 78544,
-    costYear: '2026-27',
+    coaResident: 68353, coaNonresident: 104182,
+    costYear: '2026-27', coaYear: '2025-26',
     usNewsResearch: 'Tier 3', usNewsPrimaryCare: 'Tier 3', usNewsEdition: '2026',
     sources: [
       { label: 'AAMC Tuition and Student Fees report, 2026-27 (first-year tuition + fees; health insurance not included)', url: 'https://www.aamc.org/data-reports/reporting-tools/report/tuition-and-student-fees-reports' },
+      { label: 'University of Toledo 2025-26 cost of attendance, year one medical student (latest published; health insurance not included; resident = Ohio)', url: 'https://www.utoledo.edu/med/md/pdfs/med-1-coa.pdf' },
       { label: 'U.S. News 2026 Best Medical Schools: Research', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/research-rankings' },
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
@@ -1625,6 +1700,7 @@ export const SCHOOL_DETAILS = {
     ],
   },
   // Drexel University College of Medicine (MD, Philadelphia, PA)
+  // Location: University City campus (60 N. 36th St.), home of first- and second-year MD students since August 2023.
   115: {
     lat: 39.95, lon: -75.2,
     driveHours: 3.4, driveMiles: 159,
@@ -1658,7 +1734,7 @@ export const SCHOOL_DETAILS = {
       { label: 'Geisinger Commonwealth pediatric sub-internship', url: 'https://www.geisinger.edu/gchs/education/departments/visiting-students/pediatric-sub-internship' },
     ],
   },
-  // Thomas Jefferson University Sidney Kimmel Medical College (MD, Philadelphia, PA)
+  // Sidney Kimmel Medical College at Thomas Jefferson University (MD, Philadelphia, PA)
   117: {
     lat: 39.95, lon: -75.16,
     driveHours: 3.5, driveMiles: 161,
@@ -1694,7 +1770,7 @@ export const SCHOOL_DETAILS = {
       { label: 'Penn State College of Medicine Department of Pediatrics', url: 'https://med.psu.edu/departments-faculty/pediatrics' },
     ],
   },
-  // University of Pennsylvania Perelman School of Medicine (MD, Philadelphia, PA)
+  // Raymond and Ruth Perelman School of Medicine at the University of Pennsylvania (MD, Philadelphia, PA)
   119: {
     lat: 39.95, lon: -75.19,
     driveHours: 3.4, driveMiles: 158,
@@ -1729,7 +1805,7 @@ export const SCHOOL_DETAILS = {
       { label: 'Pitt Department of Pediatrics', url: 'https://www.pediatrics.pitt.edu/' },
     ],
   },
-  // Temple University Lewis Katz School of Medicine (MD, Philadelphia, PA)
+  // Lewis Katz School of Medicine at Temple University (MD, Philadelphia, PA)
   121: {
     lat: 40.01, lon: -75.15,
     driveHours: 3.6, driveMiles: 165,
@@ -1800,12 +1876,14 @@ export const SCHOOL_DETAILS = {
   126: {
     lat: 41.82, lon: -71.41,
     driveHours: 9, driveMiles: 428,
-    tuitionResident: 76762, tuitionNonresident: 76652,
+    tuitionResident: 76762, tuitionNonresident: 76762,
+    coaResident: 108047, coaNonresident: 108047,
     costYear: '2026-27',
     usNewsResearch: 'Unranked', usNewsPrimaryCare: 'Unranked', usNewsEdition: '2026',
     usNewsNote: 'Unranked: the school declined to fill out the U.S. News statistical survey.',
     sources: [
-      { label: 'AAMC Tuition and Student Fees report, 2026-27 (first-year tuition + fees; health insurance not included)', url: 'https://www.aamc.org/data-reports/reporting-tools/report/tuition-and-student-fees-reports' },
+      { label: 'Alpert Medical School 2026-27 cost of attendance, 1st year MD30 (tuition + health services, activity and first-year recreation/record fees; health insurance not included)', url: 'https://finaid.med.brown.edu/sites/default/files/2026-01/MD%201%20-%202627%20Budgeting%2C%20Billing%20and%20Borrowing%20.FINAL_.pdf' },
+      { label: 'Brown Student Financial Services, 2026-27 medical student tuition and fees', url: 'https://sfs.brown.edu/tuition-and-fees/medical-school' },
       { label: 'U.S. News 2026 Best Medical Schools: Research', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/research-rankings' },
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
@@ -1815,15 +1893,16 @@ export const SCHOOL_DETAILS = {
     lat: 32.78, lon: -79.95,
     driveHours: 10.3, driveMiles: 544,
     tuitionResident: 41209, tuitionNonresident: 70324,
+    coaResident: 82333, coaNonresident: 111448,
     costYear: '2026-27',
     usNewsResearch: 'Tier 2', usNewsPrimaryCare: 'Tier 3', usNewsEdition: '2026',
     sources: [
-      { label: 'AAMC Tuition and Student Fees report, 2026-27 (first-year tuition + fees; health insurance not included)', url: 'https://www.aamc.org/data-reports/reporting-tools/report/tuition-and-student-fees-reports' },
+      { label: 'MUSC cost of attendance 2026-27, College of Medicine, Doctor of Medicine year 1 (tuition + fees; health insurance not included; resident = South Carolina)', url: 'https://education.musc.edu/admissions-aid/cost-attendance' },
       { label: 'U.S. News 2026 Best Medical Schools: Research', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/research-rankings' },
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
   },
-  // University of South Carolina School of Medicine Columbia (MD, Columbia, SC)
+  // USC Kay and C. Edward Floyd, M.D. School of Medicine (MD, Columbia, SC)
   128: {
     lat: 34, lon: -81.03,
     driveHours: 9.3, driveMiles: 491,
@@ -1868,11 +1947,12 @@ export const SCHOOL_DETAILS = {
   131: {
     lat: 36.3, lon: -82.37,
     driveHours: 7.5, driveMiles: 393,
-    tuitionResident: 38852, tuitionNonresident: 49796,
+    tuitionResident: 38900, tuitionNonresident: 49844,
+    coaResident: 75947, coaNonresident: 86891,
     costYear: '2026-27',
     usNewsResearch: 'Tier 3', usNewsPrimaryCare: 'Tier 2', usNewsEdition: '2026',
     sources: [
-      { label: 'AAMC Tuition and Student Fees report, 2026-27 (first-year tuition + fees; health insurance not included)', url: 'https://www.aamc.org/data-reports/reporting-tools/report/tuition-and-student-fees-reports' },
+      { label: 'ETSU Quillen College of Medicine 2026-27 estimated student budget, TRAILS 2030 (tuition + program service fees + disability insurance; health insurance not included; resident = Tennessee)', url: 'https://www.etsu.edu/com/sa/comfinaid/links/studentbudget.php' },
       { label: 'U.S. News 2026 Best Medical Schools: Research', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/research-rankings' },
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
@@ -1882,11 +1962,13 @@ export const SCHOOL_DETAILS = {
     lat: 36.17, lon: -86.81,
     driveHours: 12.1, driveMiles: 656,
     tuitionResident: 62892, tuitionNonresident: 62892,
+    coaResident: 118722, coaNonresident: 118722,
     costYear: '2026-27',
     usNewsResearch: 'Unranked', usNewsPrimaryCare: 'Unranked', usNewsEdition: '2026',
     usNewsNote: 'Unranked: the school declined to fill out the U.S. News statistical survey.',
     sources: [
       { label: 'AAMC Tuition and Student Fees report, 2026-27 (first-year tuition + fees; health insurance not included)', url: 'https://www.aamc.org/data-reports/reporting-tools/report/tuition-and-student-fees-reports' },
+      { label: 'Meharry Medical College estimated budgets for financial aid, School of Medicine 2026-27, first year', url: 'https://meharry.edu/wp-content/uploads/2026/06/2026-27-School-of-Medicine-COA.pdf' },
       { label: 'U.S. News 2026 Best Medical Schools: Research', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/research-rankings' },
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
@@ -1958,7 +2040,7 @@ export const SCHOOL_DETAILS = {
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
   },
-  // McGovern Medical School at The University of Texas Health Science Center at Houston (MD, Houston, TX)
+  // McGovern Medical School at UTHealth Houston (MD, Houston, TX)
   138: {
     lat: 29.71, lon: -95.4,
     driveHours: 25.7, driveMiles: 1401,
@@ -1984,7 +2066,7 @@ export const SCHOOL_DETAILS = {
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
   },
-  // Texas A&M Health Science Center College of Medicine (MD, Bryan, TX)
+  // Texas A&M University Naresh K. Vashisht College of Medicine (MD, Bryan, TX)
   140: {
     lat: 30.67, lon: -96.37,
     driveHours: 26, driveMiles: 1420,
@@ -2051,7 +2133,7 @@ export const SCHOOL_DETAILS = {
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
   },
-  // University of Texas Medical Branch (MD, Galveston, TX)
+  // University of Texas Medical Branch John Sealy School of Medicine (MD, Galveston, TX)
   145: {
     lat: 29.31, lon: -94.78,
     driveHours: 26.1, driveMiles: 1419,
@@ -2078,7 +2160,7 @@ export const SCHOOL_DETAILS = {
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
   },
-  // University of Texas Health Sciences Center at San Antonio Long School of Medicine (MD, San Antonio, TX)
+  // The University of Texas at San Antonio Joe R. and Teresa Lozano Long School of Medicine (MD, San Antonio, TX)
   147: {
     lat: 29.51, lon: -98.58,
     driveHours: 28.6, driveMiles: 1593,
@@ -2104,7 +2186,7 @@ export const SCHOOL_DETAILS = {
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
   },
-  // University of Utah School of Medicine (MD, Salt Lake City, UT)
+  // Spencer Fox Eccles School of Medicine at the University of Utah (MD, Salt Lake City, UT)
   149: {
     lat: 40.77, lon: -111.84,
     driveHours: 36.8, driveMiles: 2071,
@@ -2117,7 +2199,21 @@ export const SCHOOL_DETAILS = {
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
   },
-  // University of Vermont Larner College of Medicine (MD, Burlington, VT)
+  // Brigham Young University School of Medicine (MD, Provo, UT)
+  217: {
+    lat: 40.23, lon: -111.66,
+    driveHours: 37.2, driveMiles: 2092,
+    tuitionResident: 50000, tuitionNonresident: 50000,
+    coaResident: 85637, coaNonresident: 85637,
+    costYear: '2027-28',
+    costNote: 'Tuition is $25,000 for Latter-day Saint students and $50,000 for other students, starting with the first class in July 2027.',
+    website: 'https://medicine.byu.edu/admissions',
+    sources: [
+      { label: 'BYU School of Medicine 1st year cost of attendance 2027-28 (tuition for students who are not Latter-day Saints, no separate fees listed; cost of attendance is the off-campus budget)', url: 'https://medicine.byu.edu/admissions/tuition-and-financial-aid' },
+      { label: 'BYU School of Medicine tuition and financial aid', url: 'https://medicine.byu.edu/admissions/tuition-and-financial-aid' },
+    ],
+  },
+  // Robert Larner, M.D. College of Medicine at the University of Vermont (MD, Burlington, VT)
   150: {
     lat: 44.48, lon: -73.2,
     driveHours: 11.5, driveMiles: 546,
@@ -2125,12 +2221,12 @@ export const SCHOOL_DETAILS = {
     costYear: '2026-27',
     usNewsResearch: 'Tier 2', usNewsPrimaryCare: 'Tier 2', usNewsEdition: '2026',
     sources: [
-      { label: 'AAMC Tuition and Student Fees report, 2026-27 (first-year tuition + fees; health insurance not included)', url: 'https://www.aamc.org/data-reports/reporting-tools/report/tuition-and-student-fees-reports' },
+      { label: 'UVM Larner College of Medicine 2026-27 tuition and fees, first year (tuition + comprehensive, disability and first-year instrument fees; health insurance not included; resident = Vermont)', url: 'https://www.uvm.edu/studentfinancialservices/uvm-larner-college-medicine-tuition-and-fees' },
       { label: 'U.S. News 2026 Best Medical Schools: Research', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/research-rankings' },
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
   },
-  // Eastern Virginia Medical School at Old Dominion University (MD, Norfolk, VA)
+  // Macon & Joan Brock Virginia Health Sciences Eastern Virginia Medical School at Old Dominion University (MD, Norfolk, VA)
   151: {
     lat: 36.86, lon: -76.3,
     driveHours: 4.2, driveMiles: 201,
@@ -2162,6 +2258,7 @@ export const SCHOOL_DETAILS = {
       { label: 'UVA School of Medicine 2026-27 cost of attendance, Charlottesville (Med 1)', url: 'https://med.virginia.edu/education/md-program/financial-aid/financing-costs' },
       { label: 'U.S. News 2026 Best Medical Schools: Research', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/research-rankings' },
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
+      { label: 'U.S. News 2026 profile, University of Virginia: no tier listed, and the school declined to fill out the U.S. News statistical survey', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/university-of-virginia-main-campus-04120' },
       { label: 'UVA Department of Pediatrics', url: 'https://med.virginia.edu/clinical/pediatrics' },
     ],
   },
@@ -2335,11 +2432,26 @@ export const SCHOOL_DETAILS = {
   164: {
     lat: 33.54, lon: -112.19,
     driveHours: 41, driveMiles: 2334,
+    tuitionResident: 84222, tuitionNonresident: 84222,
+    costYear: '2026-27',
     usNewsResearch: 'Unranked', usNewsPrimaryCare: 'Unranked', usNewsEdition: '2026',
     usNewsNote: 'Unranked: the school declined to fill out the U.S. News statistical survey.',
     sources: [
+      { label: 'Midwestern University 2026-27 cost of attendance budget, Doctor of Osteopathic Medicine in Glendale, AZ, 1st year (tuition + student services and disability insurance fees; no single total published)', url: 'https://www.midwestern.edu/admissions/paying-college/cost-attendance/glendale-campus-budgets/costs-doctor-osteopathic-medicine-glendale' },
       { label: 'U.S. News 2026 Best Medical Schools: Research', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/research-rankings' },
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
+    ],
+  },
+  // The Valley College of Osteopathic Medicine (DO, Phoenix, AZ)
+  218: {
+    lat: 33.45, lon: -112.07,
+    driveHours: 40.9, driveMiles: 2291,
+    tuitionResident: 58430, tuitionNonresident: 58430,
+    coaResident: 100231, coaNonresident: 100231,
+    costYear: '2026-27',
+    website: 'https://thevalleycom.org/admissions',
+    sources: [
+      { label: 'The Valley College of Osteopathic Medicine cost of attendance 2026-27, first year (tuition + fees, including the registration fee; health insurance not included)', url: 'https://thevalleycom.org/admissions/financial-aid' },
     ],
   },
   // Arkansas College of Osteopathic Medicine (DO, Fort Smith, AR)
@@ -2408,6 +2520,19 @@ export const SCHOOL_DETAILS = {
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
   },
+  // University of Northern Colorado College of Osteopathic Medicine (DO, Greeley, CO)
+  219: {
+    lat: 40.42, lon: -104.7,
+    driveHours: 30.2, driveMiles: 1671,
+    tuitionResident: 57000, tuitionNonresident: 57000,
+    coaResident: 91641, coaNonresident: 91641,
+    costYear: '2026-27',
+    website: 'https://www.unco.edu/osteopathic-medicine/admission/',
+    sources: [
+      { label: 'University of Northern Colorado College of Osteopathic Medicine tuition and aid (annual tuition + year 1 and 2 annual fee; cost of attendance is the off-campus year 1 budget; the page states no year)', url: 'https://www.unco.edu/osteopathic-medicine/tuition-fees/' },
+      { label: 'AACOM Choose DO Explorer: the same tuition and fee for 2026-27', url: 'https://aacom.org/detail-pages/com/university-of-northern-colorado-college-of-osteopathic-medicine' },
+    ],
+  },
   // Lake Erie College of Osteopathic Medicine Bradenton (DO, Bradenton, FL)
   170: {
     lat: 27.45, lon: -82.43,
@@ -2423,8 +2548,11 @@ export const SCHOOL_DETAILS = {
   171: {
     lat: 26.08, lon: -80.24,
     driveHours: 19.3, driveMiles: 1042,
+    tuitionResident: 77308, tuitionNonresident: 77308,
+    costYear: '2026-27',
     usNewsResearch: 'Tier 4', usNewsPrimaryCare: 'Tier 3', usNewsEdition: '2026',
     sources: [
+      { label: 'NSU Dr. Kiran C. Patel College of Osteopathic Medicine 2026-27 costs, D.O. first year (tuition before scholarships + fees; no total published)', url: 'https://osteopathic.nova.edu/admissions/tuition-fees.html' },
       { label: 'U.S. News 2026 Best Medical Schools: Research', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/research-rankings' },
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
@@ -2470,14 +2598,18 @@ export const SCHOOL_DETAILS = {
   175: {
     lat: 43.59, lon: -116.38,
     driveHours: 41.6, driveMiles: 2377,
+    tuitionResident: 70090, tuitionNonresident: 70090,
+    coaResident: 110825, coaNonresident: 110825,
+    costYear: '2026-27',
     usNewsResearch: 'Unranked', usNewsPrimaryCare: 'Unranked', usNewsEdition: '2026',
     usNewsNote: 'Unranked: the school declined to fill out the U.S. News statistical survey.',
     sources: [
+      { label: 'Idaho College of Osteopathic Medicine 2026-27 estimated cost of attendance, OMS I (tuition; no separate fees listed)', url: 'https://www.icom.edu/admission-aid/cost/' },
       { label: 'U.S. News 2026 Best Medical Schools: Research', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/research-rankings' },
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
   },
-  // The Chicago School Illinois College of Osteopathic Medicine , (DO, Chicago, IL)
+  // Illinois College of Osteopathic Medicine (DO, Chicago, IL)
   176: {
     lat: 41.88, lon: -87.63,
     driveHours: 13, driveMiles: 689,
@@ -2491,14 +2623,22 @@ export const SCHOOL_DETAILS = {
   177: {
     lat: 41.79, lon: -87.99,
     driveHours: 13.4, driveMiles: 703,
+    tuitionResident: 86780, tuitionNonresident: 86780,
+    costYear: '2026-27',
     usNewsResearch: 'Unranked', usNewsPrimaryCare: 'Unranked', usNewsEdition: '2026',
     usNewsNote: 'Unranked: the school declined to fill out the U.S. News statistical survey.',
     sources: [
+      { label: 'Midwestern University 2026-27 cost of attendance budget, Doctor of Osteopathic Medicine in Downers Grove, IL, 1st year (tuition + student services and disability insurance fees; no single total published)', url: 'https://www.midwestern.edu/admissions/paying-college/cost-attendance/downers-grove-campus-budgets/costs-doctor-osteopathic-medicine-downers-grove' },
       { label: 'U.S. News 2026 Best Medical Schools: Research', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/research-rankings' },
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
   },
-  // Marian University College of Osteopathic Medicine (DO, Indianapolis, IN)
+  // Niazee College of Osteopathic Medicine (DO, Schaumburg, IL)
+  221: {
+    lat: 42.03, lon: -88.08,
+    driveHours: 13.7, driveMiles: 720,
+  },
+  // Marian University Tom and Julie Wood College of Osteopathic Medicine (DO, Indianapolis, IN)
   178: {
     lat: 39.81, lon: -86.2,
     driveHours: 11.2, driveMiles: 584,
@@ -2526,7 +2666,7 @@ export const SCHOOL_DETAILS = {
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
   },
-  // Kansas Health Science Center-Kansas College of Osteopathic Medicine (DO, Wichita, KS)
+  // Kansas Health Science University Kansas College of Osteopathic Medicine (DO, Wichita, KS)
   180: {
     lat: 37.69, lon: -97.34,
     driveHours: 23.5, driveMiles: 1259,
@@ -2650,7 +2790,7 @@ export const SCHOOL_DETAILS = {
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
   },
-  // Touro University Montana College of Osteopathic Medicine (DO, Great Falls, MT)
+  // Touro College of Osteopathic Medicine Montana (DO, Great Falls, MT)
   189: {
     lat: 47.49, lon: -111.29,
     driveHours: 37.5, driveMiles: 2070,
@@ -2658,6 +2798,18 @@ export const SCHOOL_DETAILS = {
     costYear: '2026-27',
     sources: [
       { label: 'AACOM Choose DO Explorer, 2026-27 tuition + annual fees; health insurance not included', url: 'https://aacom.org/detail-pages/com/tourocom-montana' },
+    ],
+  },
+  // Rocky Vista University Montana College of Osteopathic Medicine (DO, Billings, MT)
+  223: {
+    lat: 45.78, lon: -108.51,
+    driveHours: 34.8, driveMiles: 1940,
+    tuitionResident: 72526, tuitionNonresident: 72526,
+    coaResident: 121907, coaNonresident: 121907,
+    costYear: '2026-27',
+    website: 'https://www.rvu.edu/doctor-of-osteopathic-medicine/mcom/',
+    sources: [
+      { label: 'Rocky Vista University Montana College of Osteopathic Medicine cost of attendance 2026-27, OMS I (tuition; no separate year 1 fees listed)', url: 'https://www.rvu.edu/wp-content/uploads/COA-2026-27-DO-Final-MT.pdf' },
     ],
   },
   // Touro University Nevada College of Osteopathic Medicine (DO, Henderson, NV)
@@ -2685,7 +2837,7 @@ export const SCHOOL_DETAILS = {
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
   },
-  // Burrell College of Osteopathic Medicine at New Mexico State University (DO, Las Cruces, NM)
+  // Burrell College of Health Sciences School of Osteopathic Medicine (DO, Las Cruces, NM)
   192: {
     lat: 32.28, lon: -106.75,
     driveHours: 35.2, driveMiles: 2005,
@@ -2699,7 +2851,7 @@ export const SCHOOL_DETAILS = {
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
   },
-  // D'Youville University College of Osteopathic Medicine [ 7 ] (DO, Buffalo, NY)
+  // D'Youville University College of Osteopathic Medicine (DO, Buffalo, NY)
   193: {
     lat: 42.9, lon: -78.89,
     driveHours: 8.1, driveMiles: 374,
@@ -2736,7 +2888,7 @@ export const SCHOOL_DETAILS = {
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
   },
-  // Campbell University School of Osteopathic Medicine (DO, Lillington, NC)
+  // Campbell University Jerry M. Wallace School of Osteopathic Medicine (DO, Lillington, NC)
   196: {
     lat: 35.41, lon: -78.76,
     driveHours: 6.1, driveMiles: 311,
@@ -2756,11 +2908,30 @@ export const SCHOOL_DETAILS = {
   197: {
     lat: 39.34, lon: -82.1,
     driveHours: 6.8, driveMiles: 345,
+    tuitionResident: 44196, tuitionNonresident: 68056,
+    coaResident: 88726, coaNonresident: 112586,
+    costYear: '2026-27',
     usNewsResearch: 'Unranked', usNewsPrimaryCare: 'Unranked', usNewsEdition: '2026',
     usNewsNote: 'Unranked: the school declined to fill out the U.S. News statistical survey.',
     sources: [
+      { label: 'Ohio University Heritage College 2026-27 educational budget, year 1 (tuition + general, resource technology and SIS/network fees, plus the out-of-state fee for nonresidents; resident = Ohio)', url: 'https://catmailohio.sharepoint.com/:b:/s/HCOM-Website/EUBGoedEdugRr0QtduUsxq8BP12_pXP80oEYX9BuxVX_Pg?e=IvScY8' },
+      { label: 'Heritage College cost of attendance page, which links the 2026-27 educational budget', url: 'https://www.ohio.edu/medicine/med-admissions/financing/attendance-cost' },
       { label: 'U.S. News 2026 Best Medical Schools: Research', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/research-rankings' },
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
+    ],
+  },
+  // Xavier University College of Osteopathic Medicine (DO, Cincinnati, OH)
+  222: {
+    lat: 39.1, lon: -84.51,
+    driveHours: 9.8, driveMiles: 512,
+    tuitionResident: 62545, tuitionNonresident: 62545,
+    coaResident: 99011, coaNonresident: 99011,
+    costYear: '2027-28',
+    costNote: 'These are 2027-28 rates for the first class, which starts in 2027.',
+    website: 'https://www.xavier.edu/doctor-of-osteopathic-medicine/',
+    sources: [
+      { label: 'Xavier University College of Osteopathic Medicine cost of attendance, OMS year 1, 2027-28 (tuition + student ID and graduate student association fees; health insurance not included)', url: 'https://www.xavier.edu/college-of-medicine/tuition/do-cost-of-attendance' },
+      { label: 'Xavier University College of Osteopathic Medicine cost of attendance, effective 2027 to 2031', url: 'https://www.xavier.edu/college-of-medicine/tuition/do-cost-of-attendance' },
     ],
   },
   // Oklahoma State University Center for Health Sciences College of Osteopathic Medicine (DO, Tulsa, OK)
@@ -2808,7 +2979,7 @@ export const SCHOOL_DETAILS = {
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
   },
-  // Duquesne University College of Osteopathic Medicine [ 8 ] (DO, Pittsburgh, PA)
+  // Duquesne University Nasuti College of Osteopathic Medicine (DO, Pittsburgh, PA)
   201: {
     lat: 40.44, lon: -79.99,
     driveHours: 4.8, driveMiles: 234,
@@ -2820,6 +2991,19 @@ export const SCHOOL_DETAILS = {
       { label: 'Duquesne tuition and fees 2026-27, College of Osteopathic Medicine (two semesters of tuition + network, technology and administrative fee)', url: 'https://www.duq.edu/admission-and-aid/tuition-and-fees/college-of-osteopathic-medicine.php' },
       { label: 'U.S. News 2026 Best Medical Schools: Research', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/research-rankings' },
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
+    ],
+  },
+  // Indiana University of Pennsylvania College of Osteopathic Medicine (DO, Indiana, PA)
+  220: {
+    lat: 40.62, lon: -79.15,
+    driveHours: 4.4, driveMiles: 206,
+    tuitionResident: 44770, tuitionNonresident: 66720,
+    costYear: '2027-28',
+    costNote: 'These are 2027-28 rates for the first class, which starts in fall 2027.',
+    website: 'https://www.iup.edu/com/',
+    sources: [
+      { label: 'IUP College of Osteopathic Medicine tuition and fees 2027-28, first year (tuition + institutional fees; IUP lists health and malpractice insurance as costs outside the bill; resident = Pennsylvania)', url: 'https://www.iup.edu/student-billing/tuitionfees/com-do-tuition.html' },
+      { label: 'IUP College of Osteopathic Medicine tuition and aid: the inaugural class starts in fall 2027', url: 'https://www.iup.edu/com/tuition-and-aid.html' },
     ],
   },
   // Edward Via College of Osteopathic Medicine Carolinas (DO, Spartanburg, SC)
@@ -2866,8 +3050,11 @@ export const SCHOOL_DETAILS = {
   205: {
     lat: 30.27, lon: -95.46,
     driveHours: 25.8, driveMiles: 1373,
+    tuitionResident: 26500, tuitionNonresident: 41600,
+    costYear: '2026-27',
     usNewsResearch: 'Tier 4', usNewsPrimaryCare: 'Unranked', usNewsEdition: '2026',
     sources: [
+      { label: 'Sam Houston State University 2026-27 charges for the College of Osteopathic Medicine, fall and spring (program fee + statutory tuition; insurance not included; resident = Texas)', url: 'https://www.shsu.edu/offices-departments/student-account-services/cashiering-services/tuition-fees' },
       { label: 'U.S. News 2026 Best Medical Schools: Research', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/research-rankings' },
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
@@ -2903,9 +3090,13 @@ export const SCHOOL_DETAILS = {
   208: {
     lat: 40.21, lon: -111.66,
     driveHours: 37.3, driveMiles: 2094,
+    tuitionResident: 73845, tuitionNonresident: 73845,
+    coaResident: 119607, coaNonresident: 119607,
+    costYear: '2026-27',
     usNewsResearch: 'Unranked', usNewsPrimaryCare: 'Unranked', usNewsEdition: '2026',
     usNewsNote: 'Unranked: the school declined to fill out the U.S. News statistical survey.',
     sources: [
+      { label: 'Noorda College of Osteopathic Medicine 2026-27 estimated cost of attendance, DO 2030 cohort, OMS I (tuition + student fees)', url: 'https://www.noorda.edu/tuition/' },
       { label: 'U.S. News 2026 Best Medical Schools: Research', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/research-rankings' },
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
