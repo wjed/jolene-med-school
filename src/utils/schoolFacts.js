@@ -125,3 +125,20 @@ export function describeUsNews(details) {
     note: 'Tier 1 is the top group.',
   };
 }
+
+// When 90% or more of a school's entering class comes from its own state and the applicant lives
+// somewhere else, that share, rounded. Otherwise null.
+export function inStateShare(school, homeState) {
+  if (school.inStatePercent == null || school.state === homeState) return null;
+  const share = Math.round(school.inStatePercent);
+  return share >= 90 ? share : null;
+}
+
+// "97% California residents", with a longer version for a tooltip.
+export function describeInStateShare(school, share) {
+  const place = school.stateName ?? school.state;
+  return {
+    short: `${share}% ${place} residents`,
+    long: `${share}% of the entering class are ${place} residents.`,
+  };
+}

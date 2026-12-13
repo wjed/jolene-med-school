@@ -9,6 +9,7 @@ import { describeWait, getNextMilestone, planYears } from '../utils/timeline';
 import OddsSplit from './OddsSplit';
 import { bucketSchools } from '../utils/odds';
 import McatChart from './charts/McatChart';
+import SchoolsByMcatChart from './charts/SchoolsByMcatChart';
 import pennStateLogo from '../images/penn-state-logo.png';
 
 function MoreLink({ children, onClick }) {
@@ -80,6 +81,11 @@ export default function Dashboard({ onNavigate }) {
       <section className="section" aria-labelledby="overview-mcat">
         <h2 id="overview-mcat">Acceptance Rate by MCAT Score</h2>
         <McatChart gpa={profile.gpa} mcat={profile.mcat} />
+      </section>
+
+      <section className="section" aria-labelledby="overview-medians">
+        <h2 id="overview-medians">Schools by Typical MCAT</h2>
+        <SchoolsByMcatChart mcat={profile.mcat} />
       </section>
 
       <section className="section" aria-labelledby="overview-schools">

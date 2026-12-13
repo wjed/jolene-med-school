@@ -1,5 +1,25 @@
 import { describe, expect, it } from 'vitest';
-import { describeTravel, formatDriveHours, formatMoney, getCosts, getTravel, straightLineMiles } from './schoolFacts';
+import {
+  describeInStateShare, describeTravel, formatDriveHours, formatMoney, getCosts, getTravel, inStateShare, straightLineMiles,
+} from './schoolFacts';
+
+describe('in-state share', () => {
+  const school = { state: 'CA', stateName: 'California', inStatePercent: 96.6 };
+
+  it('flags schools that fill 90% or more of the class from their own state', () => {
+    expect(inStateShare(school, 'VA')).toBe(97);
+    expect(inStateShare({ ...school, inStatePercent: 89.4 }, 'VA')).toBeNull();
+    expect(inStateShare({ ...school, inStatePercent: undefined }, 'VA')).toBeNull();
+  });
+
+  it('does not flag schools in the applicant\'s own state', () => {
+    expect(inStateShare(school, 'CA')).toBeNull();
+  });
+
+  it('names the state', () => {
+    expect(describeInStateShare(school, 97).short).toBe('97% California residents');
+  });
+});
 
 const origin = { lat: 39.0, lon: -77.4 };
 

@@ -21,6 +21,8 @@
   --odds-target: #1e407c;
   --odds-reach: #4a78b8;
   --odds-longshot: #8db3de;
+  --series-md: #2b5ba8;
+  --series-do: #5b8fd4;
 
   --good: #1b6b3a;
   --bad: #a3261e;
@@ -851,6 +853,241 @@ strong { font-weight: 700; }
 .chart-table th:first-child { text-align: left; }
 .chart-table thead th { font-weight: 600; color: var(--ink-2); }
 
+/* Line chart: schools by typical MCAT */
+
+.series-md { --series: var(--series-md); }
+.series-do { --series: var(--series-do); }
+
+.line-chart {
+  display: grid;
+  grid-template-columns: 3.25rem minmax(0, 1fr) 2.75rem;
+  grid-template-rows: 15rem auto;
+  margin-top: 0.85rem;
+}
+
+.line-chart.has-ref { margin-top: 1.6rem; }
+
+.line-plot {
+  position: relative;
+  grid-row: 1;
+  grid-column: 2;
+  border-left: 1px solid var(--ink-2);
+  border-bottom: 1px solid var(--ink-2);
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+
+.line-plot:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.line-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.line-svg path {
+  fill: none;
+  stroke: var(--series);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.line-key {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 0.9rem;
+  height: 0;
+  border-top: 2px solid var(--series);
+}
+
+.line-end {
+  position: absolute;
+  left: 100%;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-left: 0.45rem;
+  transform: translateY(50%);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ink-2);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.ref-line,
+.crosshair {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  pointer-events: none;
+}
+
+.ref-line { border-left: 2px solid var(--ink); }
+.crosshair { border-left: 1px dashed var(--ink-2); }
+
+.ref-label {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  margin-bottom: 0.3rem;
+  transform: translateX(-50%);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.line-point {
+  position: absolute;
+  z-index: 2;
+  width: 0.625rem;
+  height: 0.625rem;
+  margin: 0 0 -0.3125rem -0.3125rem;
+  border-radius: 50%;
+  background: var(--series);
+  box-shadow: 0 0 0 2px var(--paper);
+  pointer-events: none;
+}
+
+.tip-line { display: inline-flex; align-items: center; gap: 0.4rem; }
+
+/* Dot plot: her numbers against each school on her list */
+
+.dotplot { margin-top: 0.85rem; }
+
+.dotplot-head,
+.dotplot-row {
+  display: grid;
+  grid-template-columns: minmax(9rem, 15rem) minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 2.5rem;
+  align-items: center;
+}
+
+.dotplot-head {
+  align-items: end;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid var(--ink-2);
+}
+
+.dotplot-head-name,
+.dotplot-axis-title {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.dotplot-axis-yours { font-weight: 400; color: var(--muted); }
+
+.dotplot-ticks {
+  position: relative;
+  height: 1rem;
+  margin-top: 0.2rem;
+}
+
+.dotplot-ticks span {
+  position: absolute;
+  transform: translateX(-50%);
+  font-size: 0.75rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.dotplot-rows { margin: 0; padding: 0; list-style: none; }
+
+.dotplot-row { border-bottom: 1px solid var(--line); }
+
+.dotplot-name {
+  padding: 0.35rem 0;
+  font-size: 0.875rem;
+  line-height: 1.3;
+}
+
+.dotplot-row.is-active .dotplot-name { font-weight: 600; }
+
+.dotplot-track {
+  position: relative;
+  align-self: stretch;
+  min-height: 2.25rem;
+}
+
+.dotplot-you {
+  position: absolute;
+  top: 0;
+  bottom: -1px;
+  width: 0;
+  border-left: 2px solid var(--ink);
+  pointer-events: none;
+}
+
+.dotplot-dot {
+  position: absolute;
+  top: 50%;
+  z-index: 1;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin: -0.875rem 0 0 -0.875rem;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.dotplot-dot::before {
+  content: "";
+  position: absolute;
+  inset: 0.5rem;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 2px var(--paper);
+  transition: transform 0.15s;
+}
+
+.dotplot-dot:hover::before,
+.dotplot-dot.is-active::before { transform: scale(1.3); }
+
+.dotplot-value {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  padding: 0 0.2rem;
+  border-radius: 3px;
+  background: var(--paper);
+  transform: translate(0.8rem, -50%);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.dotplot-value.is-left { transform: translate(calc(-100% - 0.8rem), -50%); }
+
+.dotplot-missing {
+  grid-column: 2 / -1;
+  font-size: 0.875rem;
+  font-style: italic;
+  color: var(--muted);
+}
+
+.dotplot-key-dot {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.dotplot-key-line {
+  width: 0;
+  height: 0.9rem;
+  border-left: 2px solid var(--ink);
+}
+
 /* ---------- Meters ---------- */
 
 .meter {
@@ -1384,6 +1621,13 @@ strong { font-weight: 700; }
   .scatter { grid-template-columns: 2.75rem minmax(0, 1fr); grid-template-rows: 13rem auto; padding-right: 0.5rem; }
   .axis-title.is-x { padding-left: 2.75rem; }
   .scatter .chart-tip { display: none; }
+  .line-chart { grid-template-columns: 2.75rem minmax(0, 1fr) 2.25rem; grid-template-rows: 13rem auto; }
+  .line-chart .chart-tip { display: none; }
+  .dotplot-head,
+  .dotplot-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 2rem; }
+  .dotplot-head-name { display: none; }
+  .dotplot-name { grid-column: 1 / -1; padding-bottom: 0; }
+  .dotplot-missing { grid-column: 1 / -1; padding-bottom: 0.45rem; }
 
   .segmented { grid-template-columns: minmax(0, 1fr); }
   .segment { grid-template-columns: auto 1fr; align-items: baseline; gap: 0.75rem; }

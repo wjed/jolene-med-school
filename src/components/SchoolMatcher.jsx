@@ -5,7 +5,9 @@ import { CLASSIFICATION_LABELS, getRankedSchools } from '../utils/scoring';
 import { formatNumber, formatOdds } from '../utils/summary';
 import { describePercentile, mcatPercentile, ordinal } from '../data/mcatPercentiles';
 import { MED_SCHOOL_SOURCE_INFO } from '../data/medSchools';
-import { describeTravel, describeUsNews, formatDriveHours, formatMoney, hasAnyDetails, withSchoolFacts } from '../utils/schoolFacts';
+import {
+  describeInStateShare, describeTravel, describeUsNews, formatDriveHours, formatMoney, hasAnyDetails, inStateShare, withSchoolFacts,
+} from '../utils/schoolFacts';
 import { PageHeader, Meter } from './ui';
 import { ODDS_ORDER } from '../utils/odds';
 import { ExternalLink, Sources } from './Evidence';
@@ -181,7 +183,9 @@ function SchoolDetails({ school }) {
   );
 }
 
-function SchoolRow({ school, starred, inState, open, onToggleStar, onToggleOpen }) {
+function SchoolRow({ school, starred, inState, homeState, open, onToggleStar, onToggleOpen }) {
+  const residentShare = inStateShare(school, homeState);
+  const residentText = residentShare ? describeInStateShare(school, residentShare) : null;
   const estimated = school.dataQuality !== 'curated';
   const acceptEstimated = school.acceptRateSource ? /^estimate/i.test(school.acceptRateSource) : estimated;
   const numClass = `num${estimated ? ' est' : ''}`;
@@ -218,9 +222,10 @@ function SchoolRow({ school, starred, inState, open, onToggleStar, onToggleOpen 
         <span className="where">
           {school.degree}, {school.city}, {school.state}{travelText ? `, ${travelText}` : ''}
         </span>
-        {(inState || school.pediatricsFocus >= 4) && (
+        {(inState || residentText || school.pediatricsFocus >= 4) && (
           <span className="tags">
             {inState && <span className="tag">In-state for you</span>}
+            {residentText && <span className="tag" title={residentText.long}>{residentText.short}</span>}
             {school.pediatricsFocus >= 4 && <span className="tag">Pediatrics focus</span>}
           </span>
         )}
@@ -392,6 +397,7 @@ export default function SchoolMatcher({ onNavigate }) {
                 school={school}
                 starred={starredIds.has(school.id)}
                 inState={school.inStateBonus && profile.state === school.state}
+                homeState={profile.state}
                 open={openId === school.id}
                 onToggleStar={() => toggleSchoolShortlist(school.id)}
                 onToggleOpen={() => setOpenId((current) => (current === school.id ? null : school.id))}

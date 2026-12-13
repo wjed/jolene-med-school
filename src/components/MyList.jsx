@@ -3,12 +3,15 @@ import { Star } from 'lucide-react';
 import { useProfileStore } from '../store/profileStore';
 import { CLASSIFICATION_LABELS, getRankedSchools } from '../utils/scoring';
 import { formatNumber, formatOdds } from '../utils/summary';
-import { describeUsNews, formatHoursShort, formatMoney, withSchoolFacts } from '../utils/schoolFacts';
+import {
+  describeInStateShare, describeUsNews, formatHoursShort, formatMoney, inStateShare, withSchoolFacts,
+} from '../utils/schoolFacts';
 import { AACOMAS_FEES, AMCAS_FEES, FEE_ASSISTANCE_SCHOOLS, applicationFees } from '../data/cycle';
 import { PageHeader, Meter } from './ui';
 import OddsSplit from './OddsSplit';
 import { bucketSchools } from '../utils/odds';
 import CostDistanceChart from './charts/CostDistanceChart';
+import ListNumbersChart from './charts/ListNumbersChart';
 import { Sources } from './Evidence';
 
 const SORTS = [
@@ -35,8 +38,10 @@ function balanceLine(buckets, total) {
   return `Safety or target: ${count.safety + count.target} of ${total}. Reach or long shot: ${count.reach + count.longshot} of ${total}.`;
 }
 
-function CompareRow({ school, onRemove }) {
+function CompareRow({ school, homeState, onRemove }) {
   const cost = yearlyTuition(school);
+  const residentShare = inStateShare(school, homeState);
+  const residentText = residentShare ? describeInStateShare(school, residentShare) : null;
   const { travel } = school;
   const usNews = describeUsNews(school.details);
   const ranking = usNews && usNews.lines.some((line) => line.startsWith('Tier'))
@@ -66,6 +71,9 @@ function CompareRow({ school, onRemove }) {
         <span className="name">{school.name}</span>
         <span className="where">{school.degree}, {school.city}, {school.state}</span>
         {ranking && <span className="ranking">{ranking}</span>}
+        {residentText && (
+          <span className="tags"><span className="tag" title={residentText.long}>{residentText.short}</span></span>
+        )}
       </div>
       <div className="compare-cell compare-odds">
         <span className="compare-label">Your Odds</span>
@@ -148,13 +156,18 @@ export default function MyList({ onNavigate }) {
         </div>
         <ol className="compare-list">
           {sorted.map((school) => (
-            <CompareRow key={school.id} school={school} onRemove={() => toggleSchoolShortlist(school.id)} />
+            <CompareRow key={school.id} school={school} homeState={profile.state} onRemove={() => toggleSchoolShortlist(school.id)} />
           ))}
         </ol>
         <p className="fine-print section-body">
           Open a school on the Schools tab for its sources and more detail.{' '}
           <button type="button" className="link-button" onClick={clearAll}>Remove All</button>
         </p>
+      </section>
+
+      <section className="section" aria-labelledby="list-numbers">
+        <h2 id="list-numbers">Your GPA and MCAT Against Each School</h2>
+        <ListNumbersChart schools={schools} gpa={profile.gpa} mcat={profile.mcat} />
       </section>
 
       <section className="section" aria-labelledby="list-map">
