@@ -13,13 +13,15 @@
 //
 // Optional fields (absent means not found; never guessed):
 //   asOf / statsType             which entering class gpa / mcat describe; 'median' or 'mean'
-//   gpaNote                      e.g. when the published GPA is science-only (BCPM)
+//   gpaNote / mcatNote           e.g. a science-only (BCPM) GPA, or a number taken from a different source
 //   acceptRateSource             where acceptRate comes from
 //   classStats                   school-published counts: asOf, applications, interviews, offers, matriculants
 //   applications, matriculants,  MD: AAMC FACTS Table A-1, 2025-26 (applications; matriculants; percent of
 //   inStatePercent,              matriculants and of applications from in-state residents). DO: AACOM
 //   inStateApplicantPercent      profile (first-year matriculants and their in-state share).
 //   residencyNote                residency preference or restriction the school publishes
+//   applyRestriction             'in-state-only' or 'bs-md-only' when most applicants cannot apply;
+//   eligibilityNote              who may apply, in plain text
 //   mcatMin / gpaMin             published minimums
 //   requirements                 short plain-text rules: MCAT age, Casper/PREview, citizenship, deadlines
 //   accreditation                set only when not full accreditation (preliminary, provisional,
@@ -32,7 +34,7 @@
 // 4x out-of-state applicants' odds: (m / a) / ((100 - m) / (100 - a)) >= 4, with m = inStatePercent
 // and a = inStateApplicantPercent. Private schools are false unless they publish a preference.
 //
-// tier: for MD schools with sourced numbers it follows the MCAT: 521+ -> 1, 517-520 -> 2, 512-516 -> 3,
+// tier: for MD schools with sourced numbers it follows the MCAT: 519+ -> 1, 517-518 -> 2, 512-516 -> 3,
 // below 512 -> 4. DO schools are 5. Schools without sourced numbers keep their earlier tier.
 
 export const MED_SCHOOL_SOURCE_INFO = {
@@ -399,7 +401,7 @@ export const MED_SCHOOLS = [
     "gpa": 3.77,
     "mcat": 520,
     "acceptRate": 2.5,
-    "tier": 2,
+    "tier": 1,
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
@@ -682,16 +684,18 @@ export const MED_SCHOOLS = [
     "ownership": "Private",
     "established": 1825,
     "additionalCampuses": "",
-    "gpa": 3.78,
-    "mcat": 513,
+    "gpa": 3.88,
+    "mcat": 515,
     "acceptRate": 6.5,
-    "tier": 4,
+    "tier": 3,
     "inStateBonus": false,
     "pediatricsFocus": 3,
-    "dataQuality": "estimated",
-    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
-    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
-    "sourceType": "estimate",
+    "dataQuality": "curated",
+    "source": "Third-party: Shemmassian Consulting, 'Average GPA and MCAT Score for Every Medical School' (school-reported averages). GW's own admissions pages (smhs.gwu.edu) could not be opened (certificate error) to confirm.",
+    "sourceUrl": "https://www.shemmassianconsulting.com/blog/average-gpa-and-mcat-score-for-every-medical-school",
+    "sourceType": "aggregator",
+    "asOf": "Year not stated (third-party compilation, read Dec 2026)",
+    "statsType": "mean",
     "acceptRateSource": "Estimate (school does not publish offers)",
     "applications": 17194,
     "matriculants": 130,
@@ -708,21 +712,30 @@ export const MED_SCHOOLS = [
     "ownership": "Private",
     "established": 1851,
     "additionalCampuses": "",
-    "gpa": 3.77,
-    "mcat": 515,
+    "gpa": 3.74,
+    "mcat": 514,
     "acceptRate": 4.3,
     "tier": 3,
     "inStateBonus": false,
     "pediatricsFocus": 3,
-    "dataQuality": "estimated",
-    "source": "Unverified numbers carried over from the earlier list (which cited only Wikipedia); no school or AAMC source found. School listed in the LCME directory.",
-    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
-    "sourceType": "estimate",
+    "dataQuality": "curated",
+    "source": "Georgetown University School of Medicine: MD program page, profile of the entering class",
+    "sourceUrl": "https://meded.georgetown.edu/admissions/degrees-and-admissions/md/",
+    "sourceType": "school",
+    "asOf": "Current entering-class profile (year not stated; read Dec 2026)",
+    "statsType": "mean",
     "acceptRateSource": "Estimate (school does not publish offers)",
+    "classStats": {
+      "asOf": "Entering class profile (year not stated)",
+      "applications": 14953,
+      "interviews": 1112,
+      "matriculants": 203
+    },
     "applications": 14542,
     "matriculants": 203,
     "inStatePercent": 3.4,
-    "inStateApplicantPercent": 0.6
+    "inStateApplicantPercent": 0.6,
+    "requirements": "U.S. citizens, permanent residents and other non-citizens eligible for federal financial aid; international applicants are considered under criteria on the admissions page. Secondary application by invitation only."
   },
   {
     "id": 26,
@@ -734,22 +747,37 @@ export const MED_SCHOOLS = [
     "ownership": "Private",
     "established": 1868,
     "additionalCampuses": "",
-    "gpa": 3.78,
-    "mcat": 513,
+    "gpa": 3.61,
+    "mcat": 505,
     "acceptRate": 6.5,
     "tier": 4,
     "inStateBonus": false,
     "pediatricsFocus": 3,
-    "dataQuality": "estimated",
-    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
-    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
-    "sourceType": "estimate",
+    "dataQuality": "curated",
+    "source": "Howard University College of Medicine: Admission & Aid (matriculating class mean MCAT 505)",
+    "sourceUrl": "https://medicine.howard.edu/admission-aid",
+    "sourceType": "school",
+    "asOf": "MCAT: matriculating-class mean on the school's admissions page (year not stated). GPA: third-party compilation (year not stated).",
+    "statsType": "mean",
+    "gpaNote": "Howard publishes no class GPA. This GPA is from a third-party compilation (Shemmassian Consulting); the MCAT is the school's own figure.",
     "acceptRateSource": "Estimate (school does not publish offers)",
     "applications": 8908,
     "matriculants": 128,
     "inStatePercent": 1.6,
     "inStateApplicantPercent": 0.6,
-    "accreditation": "LCME Full, on probation"
+    "mcatMin": 497,
+    "requirements": "Science (BCPM) GPA of 3.0 or above. MCAT of 497 or above to be considered for an interview (from the 2026-27 cycle). Only MCATs from the three years before matriculation count, taken no later than January of the entry year. PREview recommended, not required. AMCAS deadline December 15.",
+    "accreditation": "LCME Full, on probation",
+    "otherSources": [
+      {
+        "label": "Howard College of Medicine: requirements and procedures",
+        "url": "https://medicine.howard.edu/admission-aid/requirements-procedures"
+      },
+      {
+        "label": "Third-party GPA: Shemmassian Consulting average GPA and MCAT table",
+        "url": "https://www.shemmassianconsulting.com/blog/average-gpa-and-mcat-score-for-every-medical-school"
+      }
+    ]
   },
   {
     "id": 27,
@@ -1561,21 +1589,35 @@ export const MED_SCHOOLS = [
     "ownership": "Private",
     "established": 1893,
     "additionalCampuses": "",
-    "gpa": 3.91,
-    "mcat": 523,
-    "acceptRate": 4.0,
+    "gpa": 3.94,
+    "mcat": 520,
+    "acceptRate": 5.6,
     "tier": 1,
     "inStateBonus": false,
     "pediatricsFocus": 5,
-    "dataQuality": "estimated",
-    "source": "Unverified numbers carried over from the earlier list (which cited only Wikipedia); no school or AAMC source found. School listed in the LCME directory.",
-    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
-    "sourceType": "estimate",
-    "acceptRateSource": "Estimate (school does not publish offers)",
+    "dataQuality": "curated",
+    "source": "Johns Hopkins School of Medicine: MD class statistics (Class of 2028)",
+    "sourceUrl": "https://www.hopkinsmedicine.org/som/education-programs/md-program/class-statistics",
+    "sourceType": "school",
+    "asOf": "Class entering 2024 (Class of 2028); the latest the school publishes",
+    "statsType": "mean",
+    "acceptRateSource": "School: admit rate 5.62% (class entering 2024)",
+    "classStats": {
+      "asOf": "Class entering 2024 (the school's own applicant count)",
+      "applications": 4409,
+      "matriculants": 129
+    },
     "applications": 8057,
     "matriculants": 118,
     "inStatePercent": 7.6,
-    "inStateApplicantPercent": 6.4
+    "inStateApplicantPercent": 6.4,
+    "requirements": "MCAT taken no later than September of the application year; the oldest accepted is four years before matriculation (August 1, 2023 or later for fall 2027). Study at a foreign university must be supplemented by a year or more at a U.S. school (not required for Canadian bachelor's degrees).",
+    "otherSources": [
+      {
+        "label": "Johns Hopkins MD prerequisites, requirements and policies",
+        "url": "https://www.hopkinsmedicine.org/som/education-programs/md-program/application-process/prerequisites-requirements-and-policies"
+      }
+    ]
   },
   {
     "id": 57,
@@ -1587,21 +1629,25 @@ export const MED_SCHOOLS = [
     "ownership": "Public",
     "established": 1807,
     "additionalCampuses": "",
-    "gpa": 3.74,
-    "mcat": 513,
+    "gpa": 3.84,
+    "mcat": 514,
     "acceptRate": 9.3,
     "tier": 3,
     "inStateBonus": true,
     "pediatricsFocus": 3,
-    "dataQuality": "estimated",
-    "source": "Unverified numbers carried over from the earlier list (which cited only Wikipedia); no school or AAMC source found. School listed in the LCME directory.",
-    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
-    "sourceType": "estimate",
+    "dataQuality": "curated",
+    "source": "University of Maryland School of Medicine admissions: frequently asked questions",
+    "sourceUrl": "https://www.medschool.umaryland.edu/admissions/your-path-to-medical-school/frequently-asked-questions/",
+    "sourceType": "school",
+    "asOf": "Class entering 2026 (accepted students)",
+    "statsType": "mean",
     "acceptRateSource": "Estimate (school does not publish offers)",
     "applications": 7186,
     "matriculants": 171,
     "inStatePercent": 69,
-    "inStateApplicantPercent": 15.2
+    "inStateApplicantPercent": 15.2,
+    "residencyNote": "Gives preference to Maryland residents; entering classes average about 75% Maryland residents.",
+    "requirements": "U.S. citizens or permanent residents, Maryland DACA students eligible for Maryland state aid, or Canadian citizens. MCAT within four years of applying, taken no later than the fall before entry; a retake is encouraged below 502, and interviews are prioritized for 506 and above. AMCAS deadline November 1 (no extensions)."
   },
   {
     "id": 58,
@@ -1613,21 +1659,38 @@ export const MED_SCHOOLS = [
     "ownership": "Federal",
     "established": 1972,
     "additionalCampuses": "",
-    "gpa": 3.78,
-    "mcat": 513,
-    "acceptRate": 6.5,
+    "gpa": 3.7,
+    "mcat": 510,
+    "acceptRate": 12.5,
     "tier": 4,
     "inStateBonus": false,
     "pediatricsFocus": 3,
-    "dataQuality": "estimated",
-    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
-    "sourceUrl": "https://lcme.org/directory/accredited-u-s-programs/",
-    "sourceType": "estimate",
-    "acceptRateSource": "Estimate (school does not publish offers)",
+    "dataQuality": "curated",
+    "source": "Uniformed Services University news: 'USU Welcomes 177 Future Military Physicians in the Class of 2030' (Aug 2026)",
+    "sourceUrl": "https://news.usuhs.edu/2026/08/usu-welcomes-177-future-military.html",
+    "sourceType": "school",
+    "asOf": "Class entering 2026 (Class of 2030; accepted students)",
+    "statsType": "mean",
+    "acceptRateSource": "School: 292 offers / 2,338 applicants (class entering 2026)",
+    "classStats": {
+      "asOf": "Class entering 2026",
+      "applications": 2338,
+      "offers": 292,
+      "matriculants": 177
+    },
     "applications": 2238,
     "matriculants": 177,
     "inStatePercent": 10.7,
-    "inStateApplicantPercent": 8.5
+    "inStateApplicantPercent": 8.5,
+    "mcatMin": 496,
+    "gpaMin": 3,
+    "requirements": "U.S. citizens only (by October 15 of the year before entry). Students are commissioned officers: age 18 to 36 at entry (waivers case by case), plus physical and security standards. MCAT within three years of entry (January 2024 to September 2026 for the 2027 cycle); minimum 496, rising to 500 from the 2028 cycle. PREview optional. AMCAS deadline October 15.",
+    "otherSources": [
+      {
+        "label": "USU School of Medicine application requirements",
+        "url": "https://medschool.usuhs.edu/admissions/application-requirements"
+      }
+    ]
   },
   {
     "id": 59,
@@ -4201,7 +4264,7 @@ export const MED_SCHOOLS = [
     "gpa": 3.91,
     "mcat": 520,
     "acceptRate": 8.0,
-    "tier": 2,
+    "tier": 1,
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "curated",
@@ -5048,16 +5111,21 @@ export const MED_SCHOOLS = [
     "established": 2022,
     "additionalCampuses": null,
     "gpa": 3.55,
-    "mcat": 505,
+    "mcat": 500.5,
     "acceptRate": 12.0,
     "tier": 5,
     "inStateBonus": false,
     "pediatricsFocus": 2,
-    "dataQuality": "estimated",
-    "source": "Estimate (tier placeholder; no published class stats found). School listed in the COCA directory.",
-    "sourceUrl": "https://osteopathic.org/wp-content/uploads/2018/03/colleges-of-osteopathic-medicine.pdf",
-    "sourceType": "estimate",
+    "dataQuality": "curated",
+    "source": "AACOM college profile: Meritus School of Osteopathic Medicine",
+    "sourceUrl": "https://www.aacom.org/detail-pages/com/meritus-school-of-osteopathic-medicine",
+    "sourceType": "aacom",
+    "asOf": "AACOM profile, read Dec 2026 (first class, entering 2025)",
+    "statsType": "mean",
     "acceptRateSource": "Estimate (school does not publish offers)",
+    "matriculants": 94,
+    "inStatePercent": 26.6,
+    "requirements": "MCATs from January 1, 2023 accepted. Supplemental application (00) sent to all applicants. AACOMAS deadline April 8, 2027. No international or DACA applicants.",
     "accreditation": "COCA pre-accreditation"
   },
   {
@@ -5396,7 +5464,7 @@ export const MED_SCHOOLS = [
     "sourceUrl": "https://www.aacom.org/detail-pages/com/xavier-university-college-of-osteopathic-medicine",
     "sourceType": "estimate",
     "acceptRateSource": "Estimate (school does not publish offers)",
-    "requirements": "No minimum GPA or MCAT; holistic review. Oldest MCAT accepted: January 12, 2024. Supplemental application required. AACOMAS deadline April 15, 2027.",
+    "requirements": "Oldest MCAT accepted: January 12, 2024. Supplemental application required. AACOMAS deadline April 15, 2027.",
     "accreditation": "COCA pre-accreditation (granted June 2026)"
   },
   {
@@ -5446,7 +5514,7 @@ export const MED_SCHOOLS = [
     "acceptRateSource": "Estimate (school does not publish offers)",
     "matriculants": 328,
     "inStatePercent": 18,
-    "requirements": "MCATs from July 1, 2022 through January 31, 2027 accepted (MCAT can be waived in certain circumstances, e.g. LECOM early-acceptance pathways). Supplemental application required. AACOMAS deadline April 1, 2027. At least 75% of bachelor's credits from a regionally accredited U.S. or Canadian school."
+    "requirements": "MCATs from July 1, 2022 through January 31, 2027 accepted. Supplemental application (sent to screened applicants) due May 10, 2027. AACOMAS deadline April 1, 2027. Accepts international applicants."
   },
   {
     "id": 200,
@@ -5473,7 +5541,7 @@ export const MED_SCHOOLS = [
     "acceptRateSource": "Estimate (school does not publish offers)",
     "matriculants": 365,
     "inStatePercent": 35.6,
-    "requirements": "MCATs from January 30, 2024 onward accepted. No supplemental application. AACOMAS deadline February 1, 2027. No international or DACA applicants."
+    "requirements": "MCATs from January 30, 2024 through January 30, 2027 accepted. No supplemental application. AACOMAS deadline February 1, 2027. No international or DACA applicants."
   },
   {
     "id": 201,
@@ -5499,7 +5567,7 @@ export const MED_SCHOOLS = [
     "statsType": "mean",
     "acceptRateSource": "Estimate (school does not publish offers)",
     "matriculants": 129,
-    "requirements": "MCATs from July 30, 2024 onward accepted. Supplemental application required. AACOMAS deadline April 1, 2027. No international or DACA applicants.",
+    "requirements": "MCATs from July 30, 2024 through March 30, 2027 accepted. Supplemental application (sent to screened applicants) due April 30, 2027. AACOMAS deadline April 1, 2027. No international or DACA applicants.",
     "accreditation": "COCA pre-accreditation",
     "formerName": "Duquesne University College of Osteopathic Medicine"
   },
@@ -5707,7 +5775,7 @@ export const MED_SCHOOLS = [
     "acceptRateSource": "Estimate (school does not publish offers)",
     "matriculants": 180,
     "inStatePercent": 56.7,
-    "requirements": "MCATs from April 1, 2023 through January 31, 2027 accepted. Supplemental application required. In-person interviews only. No international or DACA applicants. AACOMAS deadline April 15, 2027. Early Decision offered."
+    "requirements": "MCATs from April 1, 2023 through January 31, 2027 accepted. Supplemental application required (sent to screened applicants). No international or DACA applicants. AACOMAS deadline April 15, 2027."
   },
   {
     "id": 210,
