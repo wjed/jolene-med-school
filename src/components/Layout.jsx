@@ -1,54 +1,48 @@
-import { useEffect, useRef } from 'react';
+import { createElement } from 'react';
 import { useProfileStore } from '../store/profileStore';
 import { DATA_SOURCES } from '../data/sources';
 import { SaveStatus } from './ui';
 import { ExternalLink } from './Evidence';
 import joleneHeadshot from '../images/jolene-headshot.jpg';
+import { NAV_ITEMS } from '../navigation';
 
-const NAV_ITEMS = [
-  { id: 'dashboard', label: 'Overview' },
-  { id: 'schools', label: 'Schools' },
-  { id: 'plan', label: 'Checklist' },
-  { id: 'profile', label: 'Profile' },
-];
-
-export default function Layout({ activeTab, setActiveTab, children }) {
+export default function Layout({ activeTab, onNavigate, children }) {
   const profile = useProfileStore((state) => state.profile);
-  const navRef = useRef(null);
+  const starred = (profile.schoolShortlist ?? []).length;
   const firstName = profile.name?.trim().split(/\s+/)[0] || 'Jolene';
-
-  useEffect(() => {
-    // On narrow screens the tab row scrolls sideways; keep the current tab in view.
-    navRef.current?.querySelector('[aria-current="page"]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-  }, [activeTab]);
-
-  function openTab(id) {
-    setActiveTab(id);
-    window.scrollTo({ top: 0 });
-  }
+  const school = profile.school?.replace(/ University$/, '');
 
   return (
     <>
       <a className="skip-link" href="#main">Skip to content</a>
       <header className="site-header">
         <div className="site-header-inner">
-          <div className="brand">
+          <button type="button" className="brand" onClick={() => onNavigate('overview')}>
             <img src={joleneHeadshot} alt="" width="44" height="44" />
-            <span className="brand-name">{firstName}'s med school plan</span>
-          </div>
+            <span className="brand-text">
+              <span className="brand-name">{firstName}'s med school plan</span>
+              <span className="brand-sub">{[school, profile.gradYear && `Class of ${profile.gradYear}`].filter(Boolean).join(', ')}</span>
+            </span>
+          </button>
           <SaveStatus />
         </div>
-        <nav className="tabs" aria-label="Sections" ref={navRef}>
+        <nav className="tabs" aria-label="Sections">
           <div className="tabs-inner">
-            {NAV_ITEMS.map((item) => (
+            {NAV_ITEMS.map(({ id, label, icon }) => (
               <button
-                key={item.id}
+                key={id}
                 type="button"
                 className="tab"
-                aria-current={activeTab === item.id ? 'page' : undefined}
-                onClick={() => openTab(item.id)}
+                aria-current={activeTab === id ? 'page' : undefined}
+                onClick={() => onNavigate(id)}
               >
-                {item.label}
+                {createElement(icon, { className: 'tab-icon', size: 20, 'aria-hidden': true })}
+                <span className="tab-label">{label}</span>
+                {id === 'my-list' && starred > 0 && (
+                  <span className="tab-count">
+                    {starred}<span className="visually-hidden"> starred</span>
+                  </span>
+                )}
               </button>
             ))}
           </div>
@@ -61,8 +55,8 @@ export default function Layout({ activeTab, setActiveTab, children }) {
 
       <footer className="site-footer">
         <p>
-          The odds and scores here come from a simple model and are only estimates. Check every school in MSAR or Choose DO,
-          and on its own website, before you apply.
+          The odds here come from a simple model and are only estimates. Check every school in MSAR or Choose DO, and on its
+          own website, before you apply.
         </p>
         <p>
           National numbers from <ExternalLink href={DATA_SOURCES.aamcFacts2025.url}>AAMC FACTS</ExternalLink>. What you enter

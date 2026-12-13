@@ -1,15 +1,15 @@
 import { useMemo, useState } from 'react';
-import { ChevronDown, Star } from 'lucide-react';
+import { ArrowRight, ChevronDown, Star } from 'lucide-react';
 import { useProfileStore } from '../store/profileStore';
 import { CLASSIFICATION_LABELS, getRankedSchools } from '../utils/scoring';
 import { formatNumber, formatOdds } from '../utils/summary';
 import { describePercentile, mcatPercentile, ordinal } from '../data/mcatPercentiles';
 import { MED_SCHOOL_SOURCE_INFO } from '../data/medSchools';
-import { describeTravel, formatDriveHours, formatMoney, getCosts, getSchoolDetails, getTravel, hasAnyDetails } from '../utils/schoolFacts';
+import { describeTravel, formatDriveHours, formatMoney, hasAnyDetails, withSchoolFacts } from '../utils/schoolFacts';
 import { PageHeader, Meter } from './ui';
+import { ODDS_ORDER } from '../utils/odds';
 import { ExternalLink, Sources } from './Evidence';
 
-const ODDS_ORDER = ['safety', 'target', 'reach', 'longshot'];
 const MCAT_CHOICES = Array.from({ length: 29 }, (_, i) => 500 + i);
 const SORTS = [
   { id: 'odds', label: 'Best odds' },
@@ -193,16 +193,14 @@ function SchoolRow({ school, starred, inState, open, onToggleStar, onToggleOpen 
   );
 }
 
-export default function SchoolMatcher() {
+export default function SchoolMatcher({ onNavigate }) {
   const profile = useProfileStore((state) => state.profile);
   const toggleSchoolShortlist = useProfileStore((state) => state.toggleSchoolShortlist);
-  const clearSchoolShortlist = useProfileStore((state) => state.clearSchoolShortlist);
   const [mcatChoice, setMcatChoice] = useState('');
   const [query, setQuery] = useState('');
   const [odds, setOdds] = useState('all');
   const [degree, setDegree] = useState('all');
   const [sortBy, setSortBy] = useState('odds');
-  const [starredOnly, setStarredOnly] = useState(false);
   const [openId, setOpenId] = useState(null);
 
   const showSort = hasAnyDetails();
@@ -210,12 +208,9 @@ export default function SchoolMatcher() {
     () => (mcatChoice ? { ...profile, mcat: Number(mcatChoice) } : profile),
     [profile, mcatChoice]
   );
-  const ranked = useMemo(() => getRankedSchools(oddsProfile).map((school) => {
-    const details = getSchoolDetails(school.id);
-    return { ...school, details, travel: getTravel(school, details), costs: getCosts(profile, school, details) };
-  }), [oddsProfile, profile]);
+  const ranked = useMemo(() => withSchoolFacts(getRankedSchools(oddsProfile), profile), [oddsProfile, profile]);
   const starredIds = useMemo(() => new Set(profile.schoolShortlist ?? []), [profile.schoolShortlist]);
-  const starredSchools = ranked.filter((school) => starredIds.has(school.id));
+  const starredCount = starredIds.size;
 
   const counts = Object.fromEntries(ODDS_ORDER.map((id) => [id, ranked.filter((s) => s.classification === id).length]));
   const degreeCounts = { MD: ranked.filter((s) => s.degree === 'MD').length, DO: ranked.filter((s) => s.degree === 'DO').length };
@@ -224,7 +219,6 @@ export default function SchoolMatcher() {
   const filtered = ranked.filter((school) => {
     if (odds !== 'all' && school.classification !== odds) return false;
     if (degree !== 'all' && school.degree !== degree) return false;
-    if (starredOnly && !starredIds.has(school.id)) return false;
     if (needle) {
       const haystack = `${school.name} ${school.city} ${school.state} ${school.stateName}`.toLowerCase();
       if (!haystack.includes(needle)) return false;
@@ -236,9 +230,6 @@ export default function SchoolMatcher() {
     ? filtered
     : [...filtered].sort((a, b) => sortValue(a, activeSort) - sortValue(b, activeSort));
 
-  const starredMd = starredSchools.filter((s) => s.degree === 'MD').length;
-  const starredReachable = starredSchools.filter((s) => s.classification !== 'longshot').length;
-
   let mcatNote;
   if (mcatChoice) {
     mcatNote = `Showing odds as if you scored ${mcatChoice}, ${describePercentile(Number(mcatChoice))}. Your profile stays the same.`;
@@ -248,15 +239,10 @@ export default function SchoolMatcher() {
     mcatNote = "With no score yet, the odds assume you'd score right at each school's median. Pick a score to see a more realistic list.";
   }
 
-  function clearStars() {
-    if (window.confirm(`Remove the stars from all ${starredSchools.length} schools?`)) clearSchoolShortlist();
-  }
-
   function resetFilters() {
     setQuery('');
     setOdds('all');
     setDegree('all');
-    setStarredOnly(false);
   }
 
   return (
@@ -306,27 +292,24 @@ export default function SchoolMatcher() {
             </select>
           </div>
         )}
-        <label className="check">
-          <input type="checkbox" checked={starredOnly} onChange={(e) => setStarredOnly(e.target.checked)} />
-          Starred only
-        </label>
       </div>
 
-      <p className="starred-summary">
-        {starredSchools.length === 0
-          ? "You haven't starred any schools yet."
-          : `You've starred ${starredSchools.length}: ${starredMd} MD and ${starredSchools.length - starredMd} DO. ${starredReachable} of them aren't long shots.`}
-        {starredSchools.length > 0 && (
-          <>
-            {' '}
-            <button type="button" className="link-button" onClick={clearStars}>Clear all stars</button>
-          </>
+      <div className="list-bar">
+        <p>
+          <strong>Showing {shown.length} of {ranked.length}.</strong>{' '}
+          {starredCount === 0 ? 'Tap the star to add a school to your list.' : `${starredCount} on your list.`}
+        </p>
+        {starredCount > 0 && (
+          <button type="button" className="more-link" onClick={() => onNavigate('my-list')}>
+            Compare your list
+            <ArrowRight size={16} aria-hidden="true" />
+          </button>
         )}
-      </p>
+      </div>
       <p className="fine-print">
-        Showing {shown.length} of {ranked.length}. GPA and MCAT are typical scores for each school's entering class, and Accepts is its acceptance rate.
+        GPA and MCAT are typical scores for each school's entering class, and Accepts is its acceptance rate.
         Numbers in italics are estimates, so look those schools up in MSAR or Choose DO before you count on them.
-        {showSort && ' Click a school name for cost, distance, and more.'}
+        {showSort && ' Tap a school name for cost, distance, and more.'}
       </p>
 
       <div className="school-table">
@@ -340,11 +323,7 @@ export default function SchoolMatcher() {
         </div>
         {shown.length === 0 ? (
           <div className="empty-state">
-            <p>
-              {starredOnly && starredSchools.length === 0
-                ? "You haven't starred any schools yet. Turn off Starred only to see the full list."
-                : 'No schools match these filters.'}
-            </p>
+            <p>No schools match these filters.</p>
             <p className="section-body">
               <button type="button" className="button" onClick={resetFilters}>Clear filters</button>
             </p>

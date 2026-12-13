@@ -1,3 +1,5 @@
+import { planYears } from '../utils/timeline';
+
 function hours(profile, id) {
   return Number(profile.activities?.[id]) || 0;
 }
@@ -8,13 +10,14 @@ function task(id, phase, title, detail, target, sourceIds) {
 
 function mcatTask(profile) {
   if (!profile.mcat) {
+    const { applyYear } = planYears(profile);
     return task(
       'mcat-date',
       'Now',
       'Pick an MCAT test date',
-      'Your score will move your school list more than anything else. Choose a month, then plan content review, practice passages, and full-length practice tests around it. Aim for 511 or higher; 515 or higher is the stretch goal.',
+      `Your score will move your school list more than anything else. To submit in late May ${applyYear}, test by early spring: scores come out 30 to 35 days after the test. Plan content review, practice passages, and full-length practice tests around that date. Aim for 511 or higher; 515 or higher is the stretch goal.`,
       'A test date and a goal score',
-      ['mcatPercentiles', 'aamcFacts2025']
+      ['mcatScores', 'mcatPercentiles', 'aamcGrid']
     );
   }
   if (profile.mcat < 511) {

@@ -1,11 +1,12 @@
 # Jolene's med school plan
 
-A planner for Jolene's medical school applications, with four tabs:
+A planner for Jolene's medical school applications, with five tabs. On a phone they sit in a bar at the bottom of the screen.
 
-- **Overview**: where she stands, how her odds look across all schools, and the next three things to do.
+- **Overview**: where she stands, a chart of how often applicants with her GPA got into MD school at each MCAT score (AAMC data), how her odds look across all schools, and what's coming up next.
 - **Schools**: every U.S. MD and DO school with her estimated odds. She can try different MCAT scores, star schools, and open a school to see its cost, drive time from home, and reputation.
-- **Checklist**: what to get done before applying, in order.
-- **Profile**: her grades, MCAT, and experience. The odds and the checklist update from these.
+- **My list**: the starred schools side by side, with the balance of reaches and safer schools, a cost-and-distance chart, and what the applications will cost in fees.
+- **Timeline**: every task and official date from now until the first day of medical school, for whichever start year she picks.
+- **Profile**: her grades, MCAT, and experience. The odds and the timeline update from these.
 
 It's a plain static site with no backend, no login, and no API keys.
 
@@ -18,7 +19,7 @@ What Jolene enters is saved in her browser (localStorage) and never sent anywher
 - To back up or move to another device, use **Export** on the Profile tab to download a JSON file, then **Import** it on the other device.
 - Clearing browser data or switching browsers starts over from the default profile, so export now and then.
 
-School data is in `src/data/medSchools.js` (admissions numbers) and `src/data/schoolDetails.js` (cost, drive time, and reputation), and each school names its source. The odds come from a simple model in `src/utils/scoring.js`. They're estimates, so check each school in MSAR or Choose DO before applying.
+School data is in `src/data/medSchools.js` (admissions numbers) and `src/data/schoolDetails.js` (cost, drive time, and reputation), and each school names its source. The national MCAT and GPA grid is in `src/data/aamcGrid.js`, and application dates and fees are in `src/data/cycle.js`. The odds come from a simple model in `src/utils/scoring.js`. They're estimates, so check each school in MSAR or Choose DO before applying.
 
 ## Run it locally
 

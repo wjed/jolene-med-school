@@ -87,3 +87,22 @@ export function getCosts(profile, school, details) {
     year: details.costYear ?? null,
   };
 }
+
+// Adds cost, travel, and the curated facts to each ranked school.
+export function withSchoolFacts(schools, profile) {
+  return schools.map((school) => {
+    const details = getSchoolDetails(school.id);
+    return { ...school, details, travel: getTravel(school, details), costs: getCosts(profile, school, details) };
+  });
+}
+
+// "$98k" for chart axes.
+export function formatMoneyShort(amount) {
+  return amount >= 1000 ? `$${Math.round(amount / 1000)}k` : formatMoney(amount);
+}
+
+// "3.5 hr" for tight spaces.
+export function formatHoursShort(hours) {
+  if (hours < 0.75) return 'Under 1 hr';
+  return `${Math.round(hours * 2) / 2} hr`;
+}

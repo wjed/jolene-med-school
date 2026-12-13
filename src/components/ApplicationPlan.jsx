@@ -1,19 +1,14 @@
 import { useMemo } from 'react';
 import { useProfileStore } from '../store/profileStore';
 import { getApplicationTasks, getPlanProgress, isTaskDone } from '../data/applicationPlan';
+import { describeWait, getMilestones, monthName, planYears } from '../utils/timeline';
 import { PageHeader, Meter } from './ui';
 import { Sources } from './Evidence';
-
-const PHASES = [
-  { id: 'Now', note: 'Worth starting this semester.' },
-  { id: 'Next', note: 'Before application season opens.' },
-  { id: 'Later', note: 'While you apply.' },
-];
 
 function TaskItem({ task, done, onToggle }) {
   const inputId = `task-${task.id}`;
   return (
-    <li className={`task${task.autoComplete ? ' is-auto' : ''}`}>
+    <li className={`task${task.autoComplete ? ' is-auto' : ''}${done ? ' is-done' : ''}`}>
       <input
         id={inputId}
         type="checkbox"
@@ -34,45 +29,112 @@ function TaskItem({ task, done, onToggle }) {
   );
 }
 
-export default function ApplicationPlan() {
+function gapNote(year, gradYear) {
+  const gap = year - (Number(gradYear) || year);
+  if (gap <= 0) return 'Right after you graduate';
+  return `After ${gap} gap ${gap === 1 ? 'year' : 'years'}`;
+}
+
+export default function Timeline() {
   const profile = useProfileStore((state) => state.profile);
+  const updateProfile = useProfileStore((state) => state.updateProfile);
   const toggleTaskStatus = useProfileStore((state) => state.toggleTaskStatus);
   const tasks = useMemo(() => getApplicationTasks(profile), [profile]);
   const progress = useMemo(() => getPlanProgress(profile, profile.taskStatus), [profile]);
-  const sourceIds = useMemo(() => [...new Set(tasks.flatMap((task) => task.sourceIds))], [tasks]);
+  const { startYear, applyYear, options } = planYears(profile);
+  const milestones = getMilestones(startYear);
   const taskStatus = profile.taskStatus ?? {};
+  const today = new Date();
+
+  const phase = (id, title, when, note) => ({ kind: 'phase', id, title, when, note });
+  const [opens, submit, sent, ...rest] = milestones;
+  const entries = [
+    phase('Now', 'Now', `${monthName(today.getMonth())} ${today.getFullYear()}`, 'Worth starting this semester.'),
+    phase('Next', 'Before applications open', `Through April ${applyYear}`, 'Get these done before AMCAS opens, so you can submit early.'),
+    opens,
+    submit,
+    sent,
+    phase('Later', 'While you apply', `Summer ${applyYear}`, 'Secondary applications arrive once schools have your application.'),
+    ...rest,
+  ];
+  const sourceIds = [...new Set([...tasks.flatMap((task) => task.sourceIds), ...milestones.flatMap((m) => m.sourceIds)])];
 
   return (
     <>
-      <PageHeader title="Checklist">
-        What to get done before you apply, roughly in order. Items tied to your profile check themselves off once the numbers get there.
+      <PageHeader title="Timeline">
+        Everything between now and your first day of medical school, with the official dates.
       </PageHeader>
 
+      <fieldset className="start-picker">
+        <legend>When do you want to start medical school?</legend>
+        <div className="segmented">
+          {options.map((year) => (
+            <label key={year} className="segment">
+              <input
+                type="radio"
+                name="start-year"
+                value={year}
+                checked={year === startYear}
+                onChange={() => updateProfile({ startYear: year })}
+              />
+              <span className="segment-year">Fall {year}</span>
+              <span className="segment-note">{gapNote(year, profile.gradYear)}</span>
+            </label>
+          ))}
+        </div>
+        <p className="start-note">
+          You'd apply in the summer of {applyYear}. {describeWait(opens.date)} until AMCAS opens.
+        </p>
+      </fieldset>
+
       <div className="progress">
-        <p className="progress-text"><strong>{progress.completed} of {progress.total}</strong> done</p>
+        <p className="progress-text"><strong>{progress.completed} of {progress.total}</strong> tasks done</p>
         <Meter value={progress.completed} max={progress.total} />
       </div>
 
-      {PHASES.map((phase) => (
-        <section key={phase.id} className="section" aria-labelledby={`phase-${phase.id}`}>
-          <h2 id={`phase-${phase.id}`}>{phase.id}</h2>
-          <p className="phase-note">{phase.note}</p>
-          <ul className="task-list">
-            {tasks.filter((task) => task.phase === phase.id).map((task) => (
-              <TaskItem
-                key={task.id}
-                task={task}
-                done={isTaskDone(task, taskStatus)}
-                onToggle={() => toggleTaskStatus(task.id)}
-              />
-            ))}
-          </ul>
-        </section>
-      ))}
+      <ol className="timeline">
+        {entries.map((entry) => {
+          if (entry.kind === 'phase') {
+            const phaseTasks = tasks.filter((task) => task.phase === entry.id);
+            return (
+              <li key={entry.id} className={`tl-item tl-phase${entry.id === 'Now' ? ' is-now' : ''}`}>
+                <span className="tl-marker" aria-hidden="true" />
+                <div className="tl-body">
+                  <p className="tl-when">{entry.id === 'Now' ? `You are here: ${entry.when}` : entry.when}</p>
+                  <h2 className="tl-title">{entry.title}</h2>
+                  <p className="tl-note">{entry.note}</p>
+                  <ul className="task-list">
+                    {phaseTasks.map((task) => (
+                      <TaskItem
+                        key={task.id}
+                        task={task}
+                        done={isTaskDone(task, taskStatus)}
+                        onToggle={() => toggleTaskStatus(task.id)}
+                      />
+                    ))}
+                  </ul>
+                </div>
+              </li>
+            );
+          }
+          const past = entry.date < today;
+          return (
+            <li key={entry.id} className={`tl-item tl-milestone${past ? ' is-past' : ''}${entry.id === 'start' ? ' is-goal' : ''}`}>
+              <span className="tl-marker" aria-hidden="true" />
+              <div className="tl-body">
+                <p className="tl-when">
+                  {entry.when}
+                  <span className="tl-wait">{describeWait(entry.date)}</span>
+                </p>
+                <h3 className="tl-title">{entry.title}</h3>
+                {entry.detail && <p className="tl-note">{entry.detail}</p>}
+              </div>
+            </li>
+          );
+        })}
+      </ol>
 
-      <div className="section">
-        <Sources ids={sourceIds} />
-      </div>
+      <Sources ids={sourceIds} />
     </>
   );
 }
