@@ -1,15 +1,17 @@
 import { JOLENE_DEFAULT_ACTIVITIES } from '../data/activities';
 
+// Starting profile, updated from Jolene's resume (Dec 2026). Whatever she
+// enters in the app is saved in her browser and takes priority over this.
 export const DEFAULT_PROFILE = {
   name: 'Jolene VanderHeyden',
   school: 'Penn State University',
-  major: 'Integrative Sciences (B.S.)',
+  major: 'Integrative Science (B.S.)',
   minor: 'Psychology',
-  year: 'Sophomore',
+  year: 'Junior',
   gradYear: 2028,
-  state: 'PA',
-  gpa: 3.8,
-  scienceGpa: 3.75,
+  state: 'VA',        // Legal residence (home is in Virginia), used for in-state odds
+  gpa: 3.76,          // Dean's List every semester
+  scienceGpa: 3.75,   // Not on the resume; carried over from the earlier profile
   mcat: null,
   targetSpecialty: 'Pediatrics',
   activities: { ...JOLENE_DEFAULT_ACTIVITIES },

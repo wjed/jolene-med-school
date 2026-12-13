@@ -100,14 +100,17 @@ export const ACTIVITY_CATEGORIES = [
   },
 ];
 
-// Jolene's pre-populated activities based on LinkedIn
+// Jolene's starting activity numbers, from her resume (Dec 2026) plus her earlier LinkedIn.
+// Hours marked "est." aren't on the resume; correct them in the Profile tab.
 export const JOLENE_DEFAULT_ACTIVITIES = {
-  clinical_hours: 600,   // EMT at Centre LifeLink (8 mo) + The St. James (9 mo) — estimated ~600 hrs
-  research_hours: 300,   // Depression & Anxiety Lab (9 mo) — estimated ~300 hrs
-  volunteering_hours: 50,
-  shadowing_hours: 40,
-  leadership: 2,         // Sub chair Alpha Epsilon Delta + Biology LA leadership
-  teaching: 200,         // Biology LA + Psych TA + tutoring ~200 hrs
+  clinical_hours: 1300,  // Centre LifeLink volunteer EMT ~540 (12 hrs/wk over ~45 school weeks, Aug 2025-now)
+                         // + St. James sports-medicine EMT ~360 est. (May 2025-Feb 2026)
+                         // + Star Family Medicine medical assistant ~400 est. (May-Aug 2026)
+  research_hours: 300,   // Depression Lab research assistant (est., unchanged)
+  volunteering_hours: 50, // Non-clinical service (est., unchanged)
+  shadowing_hours: 40,   // Pediatrics shadowing with Dr. Hutchinson, 5+ years (est., unchanged)
+  leadership: 2,         // Founded Psych TA review sessions + Alpha Epsilon Delta sub-chair (LinkedIn)
+  teaching: 200,         // Biology Learning Assistant (80 students) + Psych TA (300 students) (est., unchanged)
   publications: 0,
-  awards: 1,             // Diversity in Healthcare Certified
+  awards: 2,             // Dean's List every semester + Diversity in Healthcare certificate (LinkedIn)
 };
