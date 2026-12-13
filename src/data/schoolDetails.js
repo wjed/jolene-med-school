@@ -2233,6 +2233,7 @@ export const SCHOOL_DETAILS = {
       { label: 'UVA School of Medicine 2026-27 cost of attendance, Charlottesville (Med 1)', url: 'https://med.virginia.edu/education/md-program/financial-aid/financing-costs' },
       { label: 'U.S. News 2026 Best Medical Schools: Research', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/research-rankings' },
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
+      { label: 'U.S. News 2026 profile, University of Virginia: no tier listed, and the school declined to fill out the U.S. News statistical survey', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/university-of-virginia-main-campus-04120' },
       { label: 'UVA Department of Pediatrics', url: 'https://med.virginia.edu/clinical/pediatrics' },
     ],
   },
