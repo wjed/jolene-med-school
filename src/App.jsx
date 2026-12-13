@@ -9,6 +9,8 @@ const MyList = lazy(() => import('./components/MyList'));
 const Timeline = lazy(() => import('./components/ApplicationPlan'));
 const ProfileEditor = lazy(() => import('./components/ProfileEditor'));
 
+const SITE_TITLE = "Jolene's med school plan";
+
 // The open tab lives in the address (#/schools), so a refresh or the back button keeps your place.
 function tabFromHash() {
   const id = window.location.hash.replace(/^#\/?/, '');
@@ -26,6 +28,11 @@ export default function App() {
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
+
+  useEffect(() => {
+    const label = NAV_ITEMS.find((item) => item.id === activeTab)?.label;
+    document.title = activeTab === 'overview' || !label ? SITE_TITLE : `${label} | ${SITE_TITLE}`;
+  }, [activeTab]);
 
   function openTab(id) {
     if (id === activeTab) {
