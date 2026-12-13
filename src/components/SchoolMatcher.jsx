@@ -5,7 +5,7 @@ import { CLASSIFICATION_LABELS, getRankedSchools } from '../utils/scoring';
 import { formatNumber, formatOdds } from '../utils/summary';
 import { describePercentile, mcatPercentile, ordinal } from '../data/mcatPercentiles';
 import { MED_SCHOOL_SOURCE_INFO } from '../data/medSchools';
-import { describeTravel, formatDriveHours, formatMoney, hasAnyDetails, withSchoolFacts } from '../utils/schoolFacts';
+import { describeTravel, describeUsNews, formatDriveHours, formatMoney, hasAnyDetails, withSchoolFacts } from '../utils/schoolFacts';
 import { PageHeader, Meter } from './ui';
 import { ODDS_ORDER } from '../utils/odds';
 import { ExternalLink, Sources } from './Evidence';
@@ -49,9 +49,20 @@ function Fact({ label, children }) {
   );
 }
 
+function classStatsLine(stats) {
+  const parts = [
+    stats.applications && `${formatNumber(stats.applications)} applied`,
+    stats.interviews && `${formatNumber(stats.interviews)} interviewed`,
+    stats.offers && `${formatNumber(stats.offers)} got offers`,
+    stats.matriculants && `${formatNumber(stats.matriculants)} enrolled`,
+  ].filter(Boolean);
+  return parts.join(', ');
+}
+
 function SchoolDetails({ school }) {
   const { details, travel, costs } = school;
-  const usNews = details && (details.usNewsResearch || details.usNewsPrimaryCare);
+  const usNews = describeUsNews(details);
+  const classLine = school.classStats ? classStatsLine(school.classStats) : '';
   const minimums = [
     school.mcatMin != null && `MCAT ${school.mcatMin}`,
     school.gpaMin != null && `GPA ${Number(school.gpaMin).toFixed(2)}`,
@@ -91,12 +102,27 @@ function SchoolDetails({ school }) {
         )}
         {usNews && (
           <Fact label={`U.S. News${details.usNewsEdition ? ` ${details.usNewsEdition}` : ''}`}>
-            {details.usNewsResearch && <span className="fact-line">{details.usNewsResearch} for research</span>}
-            {details.usNewsPrimaryCare && <span className="fact-line">{details.usNewsPrimaryCare} for primary care</span>}
+            {usNews.lines.map((line) => <span key={line} className="fact-line">{line}</span>)}
+            {usNews.note && <span className="fact-note">{usNews.note}</span>}
           </Fact>
         )}
         {details?.childrensHospital && <Fact label="Pediatric training">{details.childrensHospital}</Fact>}
-        {school.inStatePercent != null && <Fact label="From in state">{school.inStatePercent}% of the entering class</Fact>}
+        {classLine && (
+          <Fact label="Applicants">
+            <span className="fact-line">{classLine}</span>
+            {school.classStats.asOf && <span className="fact-note">{school.classStats.asOf}</span>}
+          </Fact>
+        )}
+        {school.inStatePercent != null && (
+          <Fact label={`From ${school.stateName ?? 'in state'}`}>
+            <span className="fact-line">{Math.round(school.inStatePercent)}% of the entering class</span>
+            {school.inStateApplicantPercent != null && (
+              <span className="fact-note">but only {Math.round(school.inStateApplicantPercent)}% of applicants</span>
+            )}
+          </Fact>
+        )}
+        {school.residencyNote && <Fact label="Residency">{school.residencyNote}</Fact>}
+        {school.accreditation && <Fact label="Accreditation">{school.accreditation}</Fact>}
         {minimums.length > 0 && <Fact label="Minimums">{minimums.join(', ')}</Fact>}
         {school.requirements && <Fact label="Also required">{school.requirements}</Fact>}
         {['Public', 'Private', 'State-related'].includes(school.ownership) && (
@@ -123,7 +149,9 @@ function SchoolDetails({ school }) {
             ))}
           </>
         )}
-        {school.asOf && ` Admissions numbers are for the ${school.asOf.charAt(0).toLowerCase()}${school.asOf.slice(1)}.`}
+        {school.asOf && ` GPA and MCAT: ${school.statsType ? `${school.statsType}s, ` : ''}${school.asOf.charAt(0).toLowerCase()}${school.asOf.slice(1)}.`}
+        {school.gpaNote && ` ${school.gpaNote}`}
+        {school.sourceType === 'aggregator' && ' The school does not publish these, so they come from a third-party compilation.'}
       </p>
     </div>
   );
@@ -131,6 +159,7 @@ function SchoolDetails({ school }) {
 
 function SchoolRow({ school, starred, inState, open, onToggleStar, onToggleOpen }) {
   const estimated = school.dataQuality !== 'curated';
+  const acceptEstimated = school.acceptRateSource ? /^estimate/i.test(school.acceptRateSource) : estimated;
   const numClass = `num${estimated ? ' est' : ''}`;
   const estTitle = estimated ? 'Estimated from how selective the school is' : undefined;
   const travelText = describeTravel(school.travel);
@@ -178,7 +207,10 @@ function SchoolRow({ school, starred, inState, open, onToggleStar, onToggleOpen 
       <span className={`${numClass} cell-mcat`} title={estTitle}>
         <span className="cell-label">MCAT</span> {school.mcat}
       </span>
-      <span className={`${numClass} cell-accept`} title={estTitle}>
+      <span
+        className={`num cell-accept${acceptEstimated ? ' est' : ''}`}
+        title={acceptEstimated ? 'Estimated: most schools do not publish how many offers they make' : undefined}
+      >
         <span className="cell-label">Accepts</span> {formatRate(school.acceptRate)}
       </span>
       <div className="odds">
@@ -346,9 +378,11 @@ export default function SchoolMatcher({ onNavigate }) {
       </div>
 
       <p className="fine-print section-body">
-        School list from{' '}
-        <ExternalLink href={MED_SCHOOL_SOURCE_INFO.schoolListUrl}>Wikipedia's list of U.S. medical schools</ExternalLink>,
-        which cites the LCME and AOA directories. {MED_SCHOOL_SOURCE_INFO.note}
+        School list from the{' '}
+        <ExternalLink href={MED_SCHOOL_SOURCE_INFO.schoolListUrl}>
+          {MED_SCHOOL_SOURCE_INFO.schoolListSource ?? "list of U.S. medical schools on Wikipedia, which cites the LCME and AOA directories"}
+        </ExternalLink>
+        . {MED_SCHOOL_SOURCE_INFO.note}
       </p>
       <Sources ids={['msar', 'chooseDo', 'lcme', 'coca', 'mcatPercentiles']} />
     </>

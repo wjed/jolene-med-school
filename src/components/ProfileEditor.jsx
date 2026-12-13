@@ -66,7 +66,7 @@ export default function ProfileEditor() {
 
   function handleReset() {
     const ok = window.confirm(
-      'Reset to the starting profile? This replaces the grades, hours, starred schools, and checklist progress saved in this browser. Snapshots are kept. Export first if you want a copy.'
+      'Reset to the starting profile? This replaces the grades, hours, starred schools, start year, and timeline progress saved in this browser. Export first if you want a copy.'
     );
     if (ok) {
       resetToDefault();
@@ -93,7 +93,7 @@ export default function ProfileEditor() {
           </>
         )}
       >
-        Your numbers drive the school odds and the checklist. Changes save on their own in this browser; export a copy to back it up or move it to another device.
+        Your numbers drive the school odds and the timeline. Changes save on their own in this browser; export a copy to back it up or move it to another device.
       </PageHeader>
 
       {importMessage && (

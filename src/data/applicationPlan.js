@@ -127,7 +127,7 @@ export function isTaskDone(item, taskStatus = {}) {
   return item.autoComplete || Boolean(taskStatus[item.id]);
 }
 
-// The first few unfinished tasks, in checklist order.
+// The first few unfinished tasks, in timeline order.
 export function getNextTasks(profile, count = 3) {
   return getApplicationTasks(profile)
     .filter((item) => !isTaskDone(item, profile.taskStatus))

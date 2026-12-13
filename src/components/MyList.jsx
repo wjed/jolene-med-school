@@ -3,7 +3,7 @@ import { Star } from 'lucide-react';
 import { useProfileStore } from '../store/profileStore';
 import { CLASSIFICATION_LABELS, getRankedSchools } from '../utils/scoring';
 import { formatNumber, formatOdds } from '../utils/summary';
-import { formatHoursShort, formatMoney, withSchoolFacts } from '../utils/schoolFacts';
+import { describeUsNews, formatHoursShort, formatMoney, withSchoolFacts } from '../utils/schoolFacts';
 import { AACOMAS_FEES, AMCAS_FEES, FEE_ASSISTANCE_SCHOOLS, applicationFees } from '../data/cycle';
 import { PageHeader, Meter } from './ui';
 import OddsSplit from './OddsSplit';
@@ -44,6 +44,10 @@ function balanceAdvice(buckets, total) {
 function CompareRow({ school, onRemove }) {
   const cost = yearlyCost(school);
   const { travel } = school;
+  const usNews = describeUsNews(school.details);
+  const ranking = usNews && usNews.lines.some((line) => line.startsWith('Tier'))
+    ? `U.S. News: ${usNews.lines.filter((line) => line.startsWith('Tier')).join(', ')}`
+    : null;
   let costNote = '';
   if (school.costs?.total != null) costNote = 'Tuition plus living costs';
   else if (school.costs?.tuition != null) costNote = 'Tuition and fees only';
@@ -67,6 +71,7 @@ function CompareRow({ school, onRemove }) {
       <div className="compare-name">
         <span className="name">{school.name}</span>
         <span className="where">{school.degree}, {school.city}, {school.state}</span>
+        {ranking && <span className="ranking">{ranking}</span>}
       </div>
       <div className="compare-cell compare-odds">
         <span className="compare-label">Your odds</span>

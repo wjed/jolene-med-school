@@ -1050,6 +1050,7 @@ strong { font-weight: 700; }
 .compare-row .star { margin-top: -0.35rem; }
 .compare-name .name { display: block; font-weight: 700; }
 .compare-name .where { display: block; font-size: 0.9375rem; color: var(--ink-2); }
+.compare-name .ranking { display: block; margin-top: 0.15rem; font-size: 0.8125rem; color: var(--muted); }
 
 .compare-cell {
   display: grid;

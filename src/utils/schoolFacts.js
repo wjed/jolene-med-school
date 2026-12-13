@@ -106,3 +106,21 @@ export function formatHoursShort(hours) {
   if (hours < 0.75) return 'Under 1 hr';
   return `${Math.round(hours * 2) / 2} hr`;
 }
+
+// U.S. News tiers, worded so that "Unranked" isn't read as a verdict on the school.
+export function describeUsNews(details) {
+  if (!details) return null;
+  const research = details.usNewsResearch;
+  const primaryCare = details.usNewsPrimaryCare;
+  if (!research && !primaryCare) return null;
+  const ranked = (value) => value && !/^unranked$/i.test(value);
+  const unrankedNote = "U.S. News only ranks schools that send it their data, and many well-known schools don't, so this says nothing about quality.";
+  if (!ranked(research) && !ranked(primaryCare)) return { lines: ['Not ranked'], note: unrankedNote };
+  return {
+    lines: [
+      ranked(research) ? `${research} for research` : 'Not ranked for research',
+      ranked(primaryCare) ? `${primaryCare} for primary care` : 'Not ranked for primary care',
+    ],
+    note: 'Tier 1 is the top group.',
+  };
+}
