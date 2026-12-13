@@ -13,7 +13,8 @@
 //
 // Optional fields (absent means not found; never guessed):
 //   asOf / statsType             which entering class gpa / mcat describe; 'median' or 'mean'
-//   gpaNote / mcatNote           e.g. a science-only (BCPM) GPA, or a number taken from a different source
+//   gpaNote / mcatNote           why a number is unusual or missing: a science-only (BCPM) GPA, a number from
+//                                a different source, or no class statistics yet (with the reason)
 //   acceptRateSource             where acceptRate comes from
 //   classStats                   school-published counts: asOf, applications, interviews, offers, matriculants
 //   applications, matriculants,  MD: AAMC FACTS Table A-1, 2025-26 (applications; matriculants; percent of
@@ -5247,12 +5248,26 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Estimate (tier placeholder; new school, no class stats yet). AACOM college profile.",
-    "sourceUrl": "https://www.aacom.org/detail-pages/com/the-valley-college-of-osteopathic-medicine",
+    "source": "Estimate (tier placeholder). The Valley COM's inaugural class started in 2026.",
+    "sourceUrl": "https://thevalleycom.org/",
     "sourceType": "estimate",
+    "gpaNote": "The Valley COM's first class started in 2026. The college has not published the class GPA.",
+    "mcatNote": "The Valley COM's first class started in 2026. The college has not published the class MCAT.",
     "acceptRateSource": "Estimate (school does not publish offers)",
-    "requirements": "Oldest MCAT accepted: May 4, 2023. No supplemental application. AACOMAS deadline April 1, 2027. Does not accept international students (per AACOM profile).",
-    "accreditation": "COCA pre-accreditation"
+    "mcatMin": 497,
+    "gpaMin": 2.8,
+    "requirements": "Minimum overall and science GPA of 2.8 and minimum MCAT of 497. U.S. citizens and permanent residents only. Applicants who previously matriculated into a DO or MD program are not eligible. Oldest MCAT accepted: May 4, 2023. No supplemental application. AACOMAS deadline April 1, 2027.",
+    "accreditation": "COCA pre-accreditation",
+    "otherSources": [
+      {
+        "label": "The Valley COM admissions",
+        "url": "https://thevalleycom.org/admissions"
+      },
+      {
+        "label": "AACOM college profile: The Valley College of Osteopathic Medicine",
+        "url": "https://www.aacom.org/detail-pages/com/the-valley-college-of-osteopathic-medicine"
+      }
+    ]
   },
   {
     "id": 165,
@@ -5399,17 +5414,24 @@ export const MED_SCHOOLS = [
     "ownership": "Public",
     "established": 2026,
     "additionalCampuses": "",
-    "gpa": 3.55,
-    "mcat": 505,
+    "gpa": 3.47,
+    "mcat": 506,
     "acceptRate": 12.0,
     "tier": 5,
     "inStateBonus": false,
     "pediatricsFocus": 3,
-    "dataQuality": "estimated",
-    "source": "Estimate (tier placeholder; new school, no class stats yet). AACOM college profile.",
-    "sourceUrl": "https://www.aacom.org/detail-pages/com/university-of-northern-colorado-college-of-osteopathic-medicine",
-    "sourceType": "estimate",
+    "dataQuality": "curated",
+    "source": "University of Northern Colorado: UNC welcomes inaugural class of 80 medical students",
+    "sourceUrl": "https://www.unco.edu/news/articles/university-of-northern-colorado-welcomes-inaugural-class-of-80-medical-students/",
+    "sourceType": "school",
+    "asOf": "Inaugural class, entering 2026 (Class of 2030)",
+    "statsType": "mean",
+    "gpaNote": "Cumulative GPA; the class's science GPA was 3.39.",
     "acceptRateSource": "Estimate (school does not publish offers)",
+    "classStats": {
+      "asOf": "Inaugural class entering 2026 (54% Colorado residents)",
+      "matriculants": 80
+    },
     "mcatMin": 498,
     "gpaMin": 3,
     "requirements": "Minimum MCAT 498 and minimum overall GPA 3.0 (BCPM GPA of 3.4+ recommended). Oldest MCAT accepted: July 1, 2024. Supplemental application required. AACOMAS deadline April 1, 2027.",
@@ -5486,9 +5508,11 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Estimate (tier placeholder; no published class stats found). School listed in the COCA directory.",
-    "sourceUrl": "https://osteopathic.org/wp-content/uploads/2018/03/colleges-of-osteopathic-medicine.pdf",
+    "source": "Estimate (tier placeholder). LECOM's Jacksonville campus opened in July 2026 for its first class of about 75 students.",
+    "sourceUrl": "https://lecom.edu/lecom-at-jacksonville-university-opens-expanding-access-to-medical-education-in-northeast-florida/",
     "sourceType": "estimate",
+    "gpaNote": "LECOM's Jacksonville campus opened in July 2026 for its first class of about 75 students. LECOM has not published a GPA for this campus.",
+    "mcatNote": "LECOM's Jacksonville campus opened in July 2026 for its first class of about 75 students. LECOM has not published an MCAT for this campus.",
     "acceptRateSource": "Estimate (school does not publish offers)"
   },
   {
@@ -5588,13 +5612,21 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Estimate (tier placeholder; AACOM profile lists no class GPA/MCAT). AACOM college profile.",
-    "sourceUrl": "https://www.aacom.org/detail-pages/com/illinois-college-of-osteopathic-medicine-at-the-chicago-school",
+    "source": "Estimate (tier placeholder). IllinoisCOM's first class of 91 students began in July 2026.",
+    "sourceUrl": "https://www.tcsedsystem.edu/news/blog/the-chicago-school-announces-opening-of-the-illinois-college-of-osteopathic-medicine-illinoiscom/",
     "sourceType": "estimate",
+    "gpaNote": "IllinoisCOM's first class of 91 students began in July 2026. The college has not published the class GPA.",
+    "mcatNote": "IllinoisCOM's first class of 91 students began in July 2026. The college has not published the class MCAT.",
     "acceptRateSource": "Estimate (school does not publish offers)",
     "requirements": "MCATs from January 1, 2024 accepted. Supplemental application required. AACOMAS deadline April 1, 2027. No international applicants. First class enrolls from the 2026-27 cycle.",
     "accreditation": "COCA pre-accreditation",
-    "formerName": "The Chicago School Illinois College of Osteopathic Medicine"
+    "formerName": "The Chicago School Illinois College of Osteopathic Medicine",
+    "otherSources": [
+      {
+        "label": "AACOM college profile: Illinois College of Osteopathic Medicine at The Chicago School",
+        "url": "https://www.aacom.org/detail-pages/com/illinois-college-of-osteopathic-medicine-at-the-chicago-school"
+      }
+    ]
   },
   {
     "id": 177,
@@ -5606,17 +5638,30 @@ export const MED_SCHOOLS = [
     "ownership": "Private",
     "established": 1900,
     "additionalCampuses": "",
-    "gpa": 3.55,
-    "mcat": 505,
+    "gpa": 3.66,
+    "mcat": 508.8,
     "acceptRate": 12.0,
     "tier": 5,
     "inStateBonus": false,
     "pediatricsFocus": 3,
-    "dataQuality": "estimated",
-    "source": "Estimate (tier placeholder; no published class stats found). School listed in the COCA directory.",
-    "sourceUrl": "https://osteopathic.org/wp-content/uploads/2018/03/colleges-of-osteopathic-medicine.pdf",
-    "sourceType": "estimate",
-    "acceptRateSource": "Estimate (school does not publish offers)"
+    "dataQuality": "curated",
+    "source": "AACOM college profile: Chicago College of Osteopathic Medicine at Midwestern University",
+    "sourceUrl": "https://www.aacom.org/detail-pages/com/chicago-college-of-osteopathic-medicine-at-midwestern-university",
+    "sourceType": "aacom",
+    "asOf": "AACOM profile, read Dec 2026",
+    "statsType": "mean",
+    "mcatNote": "Midwestern reports an average MCAT of 509 for students entering CCOM in 2025.",
+    "acceptRateSource": "Estimate (school does not publish offers)",
+    "matriculants": 210,
+    "inStatePercent": 51,
+    "gpaMin": 2.75,
+    "requirements": "Minimum cumulative and science GPAs of 2.75 (over 3.00 to be competitive). MCATs taken no more than three years before enrollment (January 1, 2024 or later for 2027). AACOMAS deadline April 1, 2027. Accepts international applicants.",
+    "otherSources": [
+      {
+        "label": "Midwestern University CCOM DO program",
+        "url": "https://www.midwestern.edu/academics/degrees-programs/doctor-osteopathic-medicine-program/doctor-osteopathic-medicine-do-chicago-college-osteopathic-medicine"
+      }
+    ]
   },
   {
     "id": 221,
@@ -5635,9 +5680,11 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Estimate (tier placeholder; first class planned for 2027). Listed in the COCA directory.",
+    "source": "Estimate (tier placeholder). The COCA directory lists Niazee College of Osteopathic Medicine (Schaumburg, Illinois) as established in 2027.",
     "sourceUrl": "https://osteopathic.org/wp-content/uploads/2018/03/colleges-of-osteopathic-medicine.pdf",
     "sourceType": "estimate",
+    "gpaNote": "The COCA directory lists Niazee as established in 2027, so there is no class GPA yet.",
+    "mcatNote": "The COCA directory lists Niazee as established in 2027, so there is no class MCAT yet.",
     "acceptRateSource": "Estimate (school does not publish offers)",
     "accreditation": "COCA pre-accreditation (granted Aug 2026)"
   },
@@ -5949,17 +5996,23 @@ export const MED_SCHOOLS = [
     "ownership": "Private",
     "established": 2023,
     "additionalCampuses": "",
-    "gpa": 3.55,
-    "mcat": 505,
+    "gpa": 3.48,
+    "mcat": 501.4,
     "acceptRate": 12.0,
     "tier": 5,
     "inStateBonus": false,
     "pediatricsFocus": 3,
-    "dataQuality": "estimated",
-    "source": "Estimate (tier placeholder; no published class stats found). School listed in the COCA directory.",
-    "sourceUrl": "https://osteopathic.org/wp-content/uploads/2018/03/colleges-of-osteopathic-medicine.pdf",
-    "sourceType": "estimate",
+    "dataQuality": "curated",
+    "source": "AACOM college profile: Touro College of Osteopathic Medicine (all campuses)",
+    "sourceUrl": "https://www.aacom.org/detail-pages/com/touro-college-of-osteopathic-medicine",
+    "sourceType": "aacom",
+    "asOf": "AACOM profile, read Dec 2026 (combined figures for the Harlem, Middletown and Great Falls campuses)",
+    "statsType": "mean",
+    "gpaNote": "AACOM publishes one GPA for all three Touro COM campuses (Harlem, Middletown and Great Falls, Montana). This is that combined figure.",
+    "mcatNote": "AACOM publishes one MCAT for all three Touro COM campuses (Harlem, Middletown and Great Falls, Montana). This is that combined figure.",
     "acceptRateSource": "Estimate (school does not publish offers)",
+    "matriculants": 126,
+    "requirements": "MCATs from January 1, 2024 accepted. Supplemental application required. AACOMAS deadline March 1, 2027. No international applicants. (The matriculant count is for the Great Falls campus.)",
     "formerName": "Touro University Montana College of Osteopathic Medicine"
   },
   {
@@ -5979,13 +6032,22 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Estimate (tier placeholder; AACOM profile lists no GPA/MCAT). AACOM college profile.",
+    "source": "Estimate (tier placeholder). Rocky Vista's Montana campus page and its AACOM profile give no class GPA or MCAT; AACOM lists 171 first-year students.",
     "sourceUrl": "https://www.aacom.org/detail-pages/com/montana-college-of-osteopathic-medicine",
     "sourceType": "estimate",
+    "gpaNote": "Rocky Vista's Montana campus page and its AACOM profile give no class GPA. AACOM lists 171 first-year students.",
+    "mcatNote": "Rocky Vista's Montana campus page and its AACOM profile give no class MCAT. AACOM lists 171 first-year students.",
     "acceptRateSource": "Estimate (school does not publish offers)",
     "matriculants": 171,
     "inStatePercent": 8.8,
-    "requirements": "Oldest MCAT accepted: January 1, 2024. Supplemental application required. AACOMAS deadline April 30, 2027."
+    "gpaMin": 3,
+    "requirements": "Minimum science and cumulative GPA of 3.0 (3.6 or higher preferred). MCAT required, taken within three years before matriculation, with no minimum score. MCATs from January 1, 2024 accepted. Supplemental application required. AACOMAS deadline April 30, 2027.",
+    "otherSources": [
+      {
+        "label": "Rocky Vista University Montana College of Osteopathic Medicine admissions",
+        "url": "https://www.rvu.edu/doctor-of-osteopathic-medicine/mcom/admissions/"
+      }
+    ]
   },
   {
     "id": 190,
@@ -6464,18 +6526,26 @@ export const MED_SCHOOLS = [
     "ownership": "Public",
     "established": 2019,
     "additionalCampuses": "",
-    "gpa": 3.55,
-    "mcat": 505,
+    "gpa": 3.75,
+    "mcat": 506,
     "acceptRate": 12.0,
     "tier": 5,
     "inStateBonus": true,
     "pediatricsFocus": 3,
-    "dataQuality": "estimated",
-    "source": "Estimate (tier placeholder; AACOM profile lists no class GPA/MCAT). AACOM college profile.",
-    "sourceUrl": "https://www.aacom.org/detail-pages/com/sam-houston-state-university-college-of-osteopathic-medicine",
-    "sourceType": "estimate",
+    "dataQuality": "curated",
+    "source": "Sam Houston State University College of Osteopathic Medicine: prospective students page (current average MCAT and overall GPA)",
+    "sourceUrl": "https://intranet.shsu.edu/academics/osteopathic-medicine/prospective-students/index.html",
+    "sourceType": "school",
+    "asOf": "Year not stated (labeled 'current average' on SHSU-COM's prospective students page)",
+    "statsType": "mean",
     "acceptRateSource": "Estimate (school does not publish offers)",
-    "requirements": "MCATs from January 1, 2021 accepted. Supplemental application required. Primary application deadline October 1, 2026. No international applicants."
+    "requirements": "MCATs from January 1, 2021 accepted. Supplemental application required. Primary application deadline October 1, 2026. No international applicants.",
+    "otherSources": [
+      {
+        "label": "AACOM college profile: Sam Houston State University College of Osteopathic Medicine",
+        "url": "https://www.aacom.org/detail-pages/com/sam-houston-state-university-college-of-osteopathic-medicine"
+      }
+    ]
   },
   {
     "id": 206,
@@ -6521,13 +6591,22 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Estimate (tier placeholder; AACOM profile lists no class GPA/MCAT). AACOM college profile.",
-    "sourceUrl": "https://www.aacom.org/detail-pages/com/university-of-north-texas-health-science-center-texas-college-of-osteopathic-medicine",
+    "source": "Estimate (tier placeholder). TCOM's admissions page gives no class GPA or MCAT, and its AACOM profile lists none.",
+    "sourceUrl": "https://www.unthealth.edu/tcom/doctor-of-osteopathic-medicine.html",
     "sourceType": "estimate",
+    "gpaNote": "TCOM's admissions page and its AACOM profile give no class GPA.",
+    "mcatNote": "TCOM's admissions page and its AACOM profile give no class MCAT.",
     "acceptRateSource": "Estimate (school does not publish offers)",
     "matriculants": 233,
     "inStatePercent": 93.6,
-    "requirements": "MCATs from January 21, 2022 accepted. Supplemental application required. Primary application deadline October 1, 2026. No international applicants."
+    "residencyNote": "As a state-supported school, TCOM reserves 90% of its seats for Texas residents.",
+    "requirements": "No strict GPA or MCAT cutoff, but the MCAT is required. Applications go through TMDSAS. MCATs from January 21, 2022 accepted. Supplemental application required. Primary application deadline October 1, 2026. No international applicants.",
+    "otherSources": [
+      {
+        "label": "AACOM college profile: UNT Health Science Center Texas College of Osteopathic Medicine",
+        "url": "https://www.aacom.org/detail-pages/com/university-of-north-texas-health-science-center-texas-college-of-osteopathic-medicine"
+      }
+    ]
   },
   {
     "id": 208,
