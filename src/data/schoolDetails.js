@@ -175,7 +175,7 @@ export const SCHOOL_DETAILS = {
     tuitionResident: 69212, tuitionNonresident: 69212,
     coaResident: 113232, coaNonresident: 113232,
     costYear: '2027-28',
-    costNote: 'Tuition includes books and supplies, and the school provides health and disability insurance at no cost.',
+    costNote: 'Tuition is waived for all four years for students who enroll through 2026, and the figure shown is the 2027-28 rate for later classes. Tuition includes books and supplies, and the school provides health and disability insurance at no cost.',
     usNewsResearch: 'Unranked', usNewsPrimaryCare: 'Unranked', usNewsEdition: '2026',
     usNewsNote: 'Unranked: the school declined to fill out the U.S. News statistical survey.',
     sources: [
