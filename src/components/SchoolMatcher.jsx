@@ -82,7 +82,11 @@ function SchoolDetails({ school }) {
                 {formatMoney(costs.tuition)} tuition and fees{costs.rate ? `, at the ${costs.rate} rate` : ''}
               </span>
             )}
-            {costs.total != null && <span className="fact-line">{formatMoney(costs.total)} with housing, food, and other costs</span>}
+            {costs.total != null && (
+              <span className="fact-line">
+                {formatMoney(costs.total)} with housing, food, and other costs{costs.totalYear ? ` (${costs.totalYear} figure)` : ''}
+              </span>
+            )}
             {details.costNote && <span className="fact-line">{details.costNote}</span>}
             {costs.year && <span className="fact-note">{costs.year} figures</span>}
           </Fact>
@@ -126,7 +130,7 @@ function SchoolDetails({ school }) {
         {school.accreditation && <Fact label="Accreditation">{school.accreditation}</Fact>}
         {minimums.length > 0 && <Fact label="Minimums">{minimums.join(', ')}</Fact>}
         {school.requirements && <Fact label="Also Required">{school.requirements}</Fact>}
-        {['Public', 'Private', 'State-related'].includes(school.ownership) && (
+        {['Public', 'Private', 'State-related', 'Federal'].includes(school.ownership) && (
           <Fact label="Type">
             {school.ownership}{school.established ? `, opened in ${school.established}` : ''}
           </Fact>
@@ -379,11 +383,10 @@ export default function SchoolMatcher({ onNavigate }) {
       </div>
 
       <p className="fine-print section-body">
-        School list from the{' '}
-        <ExternalLink href={MED_SCHOOL_SOURCE_INFO.schoolListUrl}>
-          {MED_SCHOOL_SOURCE_INFO.schoolListSource ?? "list of U.S. medical schools on Wikipedia, which cites the LCME and AOA directories"}
-        </ExternalLink>
-        . {MED_SCHOOL_SOURCE_INFO.note}
+        School list checked against the{' '}
+        <ExternalLink href={MED_SCHOOL_SOURCE_INFO.lcmeUrl}>LCME directory</ExternalLink> of MD programs and the{' '}
+        <ExternalLink href={MED_SCHOOL_SOURCE_INFO.aoaUrl}>COCA directory</ExternalLink> of DO schools
+        {MED_SCHOOL_SOURCE_INFO.generatedAt ? ` (${MED_SCHOOL_SOURCE_INFO.generatedAt})` : ''}. {MED_SCHOOL_SOURCE_INFO.note}
       </p>
       <Sources ids={['msar', 'chooseDo', 'lcme', 'coca', 'mcatPercentiles']} />
     </>

@@ -20,6 +20,7 @@
 //   'Unranked' where U.S. News lists the school without a tier. usNewsNote gives U.S. News's reason
 //   when it shows one. Branch campuses U.S. News does not list separately have no tier.
 // - childrensHospital: the main pediatric teaching hospital, taken from the school's or hospital's site.
+// - costNote: a sentence shown next to the cost when the number needs explaining (USUHS's $0).
 
 export const SCHOOL_DETAILS_META = {
   origin: { label: 'Northern Virginia', lat: 39.0, lon: -77.4 },
@@ -821,12 +822,14 @@ export const SCHOOL_DETAILS = {
     driveHours: 0.7, driveMiles: 25,
     tuitionResident: 0, tuitionNonresident: 0,
     costYear: '2026-27',
+    costNote: 'No tuition or fees. Students are paid as uniformed officers while in school and owe seven years of service (ten for the Public Health Service).',
     usNewsResearch: 'Unranked', usNewsPrimaryCare: 'Unranked', usNewsEdition: '2026',
     usNewsNote: 'Unranked: the school declined to fill out the U.S. News statistical survey.',
     website: 'https://medschool.usuhs.edu/admissions',
     sources: [
       { label: 'AAMC Tuition and Student Fees report, 2026-27 (first-year tuition + fees; health insurance not included)', url: 'https://www.aamc.org/data-reports/reporting-tools/report/tuition-and-student-fees-reports' },
       { label: 'USU School of Medicine: no tuition; MD students are active-duty officers paid as junior officers and owe service after graduation', url: 'https://medschool.usuhs.edu/academics' },
+      { label: 'USU degree catalog, MD program: $0 tuition and fees, O-1 officer pay, and the service requirement', url: 'https://reg.usuhs.edu/degree-catalog/md-program-description' },
       { label: 'U.S. News 2026 Best Medical Schools: Research', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/research-rankings' },
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],

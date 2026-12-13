@@ -13,16 +13,16 @@ import { Sources } from './Evidence';
 
 const SORTS = [
   { id: 'odds', label: 'Best Odds' },
-  { id: 'cost', label: 'Lowest Cost' },
+  { id: 'cost', label: 'Lowest Tuition' },
   { id: 'distance', label: 'Closest to Home' },
 ];
 
-function yearlyCost(school) {
-  return school.costs?.total ?? school.costs?.tuition ?? null;
+function yearlyTuition(school) {
+  return school.costs?.tuition ?? null;
 }
 
 function sortKey(school, sortBy) {
-  if (sortBy === 'cost') return yearlyCost(school) ?? Number.MAX_VALUE;
+  if (sortBy === 'cost') return yearlyTuition(school) ?? Number.MAX_VALUE;
   if (sortBy === 'distance') {
     if (school.travel?.flight) return Number.MAX_VALUE / 2;
     return school.travel?.hours ?? Number.MAX_VALUE;
@@ -36,16 +36,15 @@ function balanceLine(buckets, total) {
 }
 
 function CompareRow({ school, onRemove }) {
-  const cost = yearlyCost(school);
+  const cost = yearlyTuition(school);
   const { travel } = school;
   const usNews = describeUsNews(school.details);
   const ranking = usNews && usNews.lines.some((line) => line.startsWith('Tier'))
     ? `U.S. News: ${usNews.lines.filter((line) => line.startsWith('Tier')).join(', ')}`
     : null;
   let costNote = '';
-  if (school.costs?.total != null) costNote = 'Tuition plus living costs';
-  else if (school.costs?.tuition != null) costNote = 'Tuition and fees only';
-  if (school.costs?.rate) costNote += `, ${school.costs.rate}`;
+  if (school.costs?.tuition != null) costNote = school.costs.rate ? `Tuition and fees, ${school.costs.rate}` : 'Tuition and fees';
+  if (school.costs?.total != null) costNote += `. ${formatMoney(school.costs.total)} with living costs`;
   if (school.details?.costNote) costNote = school.details.costNote;
 
   let distance = 'Not listed';
@@ -161,7 +160,7 @@ export default function MyList({ onNavigate }) {
       <section className="section" aria-labelledby="list-map">
         <h2 id="list-map">Cost and Distance</h2>
         <CostDistanceChart schools={schools} />
-        {!schools.some((s) => yearlyCost(s) != null) && (
+        {!schools.some((s) => yearlyTuition(s) != null) && (
           <p className="section-note">Costs and drive times will show up here as they're added for each school.</p>
         )}
       </section>

@@ -85,6 +85,7 @@ export function getCosts(profile, school, details) {
     total,
     rate: tiered ? (inState ? 'in-state' : 'out-of-state') : null,
     year: details.costYear ?? null,
+    totalYear: details.coaYear ?? null,
   };
 }
 

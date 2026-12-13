@@ -112,7 +112,7 @@ export default function CostDistanceChart({ schools }) {
       <figcaption className="chart-caption">
         Each dot is a school on your list. Lower is cheaper and further left is closer to home.
         {useTotal ? ' Costs include tuition, housing, food, and other expenses.' : ' Costs are tuition and fees only.'}
-        {missing > 0 && ` ${missing} of your schools aren't shown because they have no ${useTotal ? 'total cost' : 'tuition'} figure yet or you'd need to fly.`}
+        {missing > 0 && ` ${missing === 1 ? "1 school on your list isn't" : `${missing} schools on your list aren't`} shown: there's no ${useTotal ? 'total cost' : 'tuition'} figure yet, or you'd need to fly.`}
       </figcaption>
     </figure>
   );
