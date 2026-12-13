@@ -4218,7 +4218,7 @@ export const MED_SCHOOLS = [
     "gpa": 3.88,
     "mcat": 522,
     "acceptRate": 5.6,
-    "tier": 1,
+    "tier": 2,
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
