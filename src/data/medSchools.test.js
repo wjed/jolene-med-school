@@ -74,6 +74,19 @@ describe('medSchools data', () => {
     }
   });
 
+  it('keeps text notes as strings and apply restrictions to known values', () => {
+    const textFields = ['asOf', 'gpaNote', 'mcatNote', 'acceptRateSource', 'residencyNote', 'eligibilityNote', 'requirements', 'accreditation', 'formerName'];
+    for (const s of MED_SCHOOLS) {
+      for (const k of textFields) {
+        if (s[k] !== undefined) expect(typeof s[k]).toBe('string');
+      }
+      if (s.applyRestriction !== undefined) {
+        expect(['in-state-only', 'bs-md-only']).toContain(s.applyRestriction);
+        expect(typeof s.eligibilityNote).toBe('string');
+      }
+    }
+  });
+
   it('keeps the source info keys and tier tables the UI reads', () => {
     for (const k of ['generatedAt', 'schoolListSource', 'schoolListUrl', 'lcmeUrl', 'aoaUrl', 'aamcFactsUrl', 'note']) {
       expect(typeof MED_SCHOOL_SOURCE_INFO[k]).toBe('string');
