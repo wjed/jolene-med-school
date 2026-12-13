@@ -1180,18 +1180,34 @@ export const MED_SCHOOLS = [
     "ownership": "Public",
     "established": 2026,
     "additionalCampuses": "",
-    "gpa": 3.76,
-    "mcat": 512,
+    "gpa": 3.85,
+    "mcat": 514,
     "acceptRate": 8.0,
-    "tier": 4,
-    "inStateBonus": false,
+    "tier": 3,
+    "inStateBonus": true,
     "pediatricsFocus": 3,
-    "dataQuality": "estimated",
-    "source": "Estimate (tier placeholder; new school, no class stats yet). Listed in the LCME directory.",
-    "sourceUrl": "https://lcme.org/directory/accredited-programs/",
-    "sourceType": "estimate",
+    "dataQuality": "curated",
+    "source": "University of Georgia: UGA School of Medicine welcomes inaugural class (UGA Today, July 28, 2026)",
+    "sourceUrl": "https://news.uga.edu/uga-school-of-medicine-welcomes-inaugural-class/",
+    "sourceType": "school",
+    "asOf": "Inaugural class, entering 2026 (Class of 2030)",
+    "statsType": "mean",
     "acceptRateSource": "Estimate (school does not publish offers)",
-    "accreditation": "LCME Preliminary (initial accreditation 2026)"
+    "classStats": {
+      "asOf": "Inaugural class entering 2026 (95% Georgia residents)",
+      "interviews": 235,
+      "matriculants": 64
+    },
+    "residencyNote": "Prioritizes Georgia residents and applicants with a tie to Georgia. Competitive out-of-state applicants typically have an MCAT of 511 or higher.",
+    "mcatMin": 502,
+    "requirements": "U.S. citizens and permanent residents only. A secondary application requires a BCPM GPA of 3.0 and an MCAT of 502 or higher. MCAT within the past three years. Regular decision: AMCAS due October 15, 2026, all materials by November 15, 2026. Early decision: MCAT by July 11, 2026, AMCAS due August 3, 2026.",
+    "accreditation": "LCME Preliminary (initial accreditation 2026)",
+    "otherSources": [
+      {
+        "label": "UGA School of Medicine admissions process",
+        "url": "https://medicine.uga.edu/future-students/admissions/admissions-process/"
+      }
+    ]
   },
   {
     "id": 39,
@@ -2722,9 +2738,11 @@ export const MED_SCHOOLS = [
     "inStateBonus": true,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
-    "sourceUrl": "https://lcme.org/directory/accredited-programs/",
+    "source": "Estimate (tier placeholder). CUNY's MD program admits only students from its own seven-year BS/MD program, who enter the MD years without taking the MCAT.",
+    "sourceUrl": "https://medicine.cuny.edu/education/education-bs-md-program-overview/",
     "sourceType": "estimate",
+    "gpaNote": "CUNY's MD program admits only students from its own seven-year BS/MD program.",
+    "mcatNote": "Students move from the BS/MD program into the MD program without taking the MCAT.",
     "acceptRateSource": "Estimate (school does not publish offers)",
     "applications": 59,
     "matriculants": 59,
@@ -3320,11 +3338,20 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Estimate (tier placeholder; new school, no class stats yet). Listed in the LCME directory.",
-    "sourceUrl": "https://lcme.org/directory/accredited-programs/",
+    "source": "Estimate (tier placeholder). The first class of 64 students began in July 2026; the school has not published its GPA or MCAT.",
+    "sourceUrl": "https://www.methodist.edu/news/first-year-scholarship-som/",
     "sourceType": "estimate",
+    "gpaNote": "The first class of 64 students began in July 2026. The school has not published the class GPA.",
+    "mcatNote": "The first class of 64 students began in July 2026. The school has not published the class MCAT.",
     "acceptRateSource": "Estimate (school does not publish offers)",
-    "accreditation": "LCME Preliminary (initial accreditation 2025)"
+    "requirements": "MCAT scores from the last three years accepted. U.S. citizens and permanent residents only. No specific prerequisite courses are required.",
+    "accreditation": "LCME Preliminary (initial accreditation 2025)",
+    "otherSources": [
+      {
+        "label": "Methodist University School of Medicine admissions FAQ",
+        "url": "https://www.methodist.edu/academics/medicine/admissions/faq/"
+      }
+    ]
   },
   {
     "id": 106,
@@ -4166,17 +4193,25 @@ export const MED_SCHOOLS = [
     "ownership": "Private",
     "established": 2023,
     "additionalCampuses": "",
-    "gpa": 3.78,
-    "mcat": 513,
+    "gpa": 3.81,
+    "mcat": 510,
     "acceptRate": 6.5,
     "tier": 4,
     "inStateBonus": false,
     "pediatricsFocus": 3,
-    "dataQuality": "estimated",
-    "source": "Estimate (tier placeholder; no published class stats found). School listed in the LCME directory.",
-    "sourceUrl": "https://lcme.org/directory/accredited-programs/",
-    "sourceType": "estimate",
+    "dataQuality": "curated",
+    "source": "Belmont University Thomas F. Frist, Jr. College of Medicine: Class of 2029 admissions profile",
+    "sourceUrl": "https://www.belmont.edu/medicine/admissions/class-profile-ada.html",
+    "sourceType": "school",
+    "asOf": "Class entering 2025 (Class of 2029)",
+    "statsType": "median",
     "acceptRateSource": "Estimate (school does not publish offers)",
+    "classStats": {
+      "asOf": "Class entering 2025 (Class of 2029)",
+      "applications": 2832,
+      "interviews": 257,
+      "matriculants": 54
+    },
     "applications": 2831,
     "matriculants": 54,
     "inStatePercent": 22.2,
@@ -4228,14 +4263,17 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Unverified numbers carried over from the earlier list (which cited only Wikipedia); no school or AAMC source found. School listed in the LCME directory.",
-    "sourceUrl": "https://lcme.org/directory/accredited-programs/",
+    "source": "Estimate (tier placeholder). Vanderbilt publishes only GPA and MCAT percentile ranges for its entering class, not averages or medians.",
+    "sourceUrl": "https://medschool.vanderbilt.edu/md/admissions/process/",
     "sourceType": "estimate",
+    "gpaNote": "Vanderbilt publishes only a GPA range for its most recent entering class: 3.5 to 4.0.",
+    "mcatNote": "Vanderbilt publishes only an MCAT percentile range for its most recent entering class: 74th to 100th percentile.",
     "acceptRateSource": "Estimate (school does not publish offers)",
     "applications": 7685,
     "matriculants": 95,
     "inStatePercent": 6.3,
-    "inStateApplicantPercent": 5
+    "inStateApplicantPercent": 5,
+    "requirements": "No minimum GPA or MCAT. MCAT scores are accepted for three years; with more than one score, the highest section scores are combined (superscored)."
   },
   {
     "id": 136,
@@ -5976,12 +6014,25 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Estimate (tier placeholder; AACOM profile lists no class GPA/MCAT yet). AACOM college profile.",
-    "sourceUrl": "https://www.aacom.org/detail-pages/com/d%27youville-university-college-of-osteopathic-medicine",
+    "source": "Estimate (tier placeholder). D'Youville's first class began in August 2026; the school has not published its GPA or MCAT.",
+    "sourceUrl": "https://www.dyu.edu/news/2026/08/03/dyouville-university-welcomes-inaugural-class-its-college-osteopathic-medicine",
     "sourceType": "estimate",
+    "gpaNote": "The first class began in August 2026. D'Youville has not published the class's GPA.",
+    "mcatNote": "The first class began in August 2026. D'Youville has not published the class's MCAT.",
     "acceptRateSource": "Estimate (school does not publish offers)",
-    "requirements": "MCATs from March 31, 2024 accepted. Supplemental application required. AACOMAS deadline April 30, 2027. No international applicants.",
-    "accreditation": "COCA pre-accreditation"
+    "mcatMin": 501,
+    "requirements": "An MCAT of 501 or higher is required, and a GPA of 3.2 or higher (science and overall) is strongly preferred. U.S. citizens and permanent residents only. MCATs from March 31, 2024 accepted. Supplemental application required. AACOMAS deadline April 30, 2027.",
+    "accreditation": "COCA pre-accreditation",
+    "otherSources": [
+      {
+        "label": "D'Youville osteopathic medicine admissions requirements",
+        "url": "https://www.dyu.edu/academics/degrees-programs/osteopathic-medicine-do"
+      },
+      {
+        "label": "AACOM college profile: D'Youville University College of Osteopathic Medicine",
+        "url": "https://www.aacom.org/detail-pages/com/d%27youville-university-college-of-osteopathic-medicine"
+      }
+    ]
   },
   {
     "id": 194,
@@ -6105,9 +6156,11 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Estimate (tier placeholder; first class enrolls 2027). AACOM college profile.",
-    "sourceUrl": "https://www.aacom.org/detail-pages/com/xavier-university-college-of-osteopathic-medicine",
+    "source": "Estimate (tier placeholder). Xavier University College of Osteopathic Medicine enrolls its first class (Class of 2031) in fall 2027.",
+    "sourceUrl": "https://www.xavier.edu/college-of-medicine/",
     "sourceType": "estimate",
+    "gpaNote": "Xavier enrolls its first class in fall 2027, so there is no class GPA yet.",
+    "mcatNote": "Xavier enrolls its first class in fall 2027, so there is no class MCAT yet.",
     "acceptRateSource": "Estimate (school does not publish offers)",
     "requirements": "Oldest MCAT accepted: January 12, 2024. Supplemental application required. AACOMAS deadline April 15, 2027.",
     "accreditation": "COCA pre-accreditation (granted June 2026)"
@@ -6238,9 +6291,11 @@ export const MED_SCHOOLS = [
     "inStateBonus": false,
     "pediatricsFocus": 3,
     "dataQuality": "estimated",
-    "source": "Estimate (tier placeholder; first class enrolls 2027). AACOM college profile.",
-    "sourceUrl": "https://www.aacom.org/detail-pages/com/indiana-university-of-pennsylvania-college-of-osteopathic-medicine",
+    "source": "Estimate (tier placeholder). IUP College of Osteopathic Medicine enrolls its first class in August 2027.",
+    "sourceUrl": "https://www.iup.edu/com/about.html",
     "sourceType": "estimate",
+    "gpaNote": "IUP College of Osteopathic Medicine enrolls its first class in August 2027, so there is no class GPA yet.",
+    "mcatNote": "IUP College of Osteopathic Medicine enrolls its first class in August 2027, so there is no class MCAT yet.",
     "acceptRateSource": "Estimate (school does not publish offers)",
     "requirements": "Oldest MCAT accepted: July 1, 2024. No supplemental application. AACOMAS deadline April 1, 2027.",
     "accreditation": "COCA pre-accreditation"
