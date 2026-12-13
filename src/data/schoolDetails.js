@@ -31,7 +31,7 @@ export const SCHOOL_DETAILS_META = {
 
 // Keyed by the numeric `id` in medSchools.js.
 export const SCHOOL_DETAILS = {
-  // University of Alabama at Birmingham School of Medicine (MD, Birmingham, AL)
+  // University of Alabama at Birmingham Marnix E. Heersink School of Medicine (MD, Birmingham, AL)
   1: {
     lat: 33.52, lon: -86.81,
     driveHours: 13.5, driveMiles: 731,
@@ -83,6 +83,20 @@ export const SCHOOL_DETAILS = {
       { label: 'AAMC Tuition and Student Fees report, 2026-27 (first-year tuition + fees; health insurance not included)', url: 'https://www.aamc.org/data-reports/reporting-tools/report/tuition-and-student-fees-reports' },
       { label: 'U.S. News 2026 Best Medical Schools: Research', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/research-rankings' },
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
+    ],
+  },
+  // Arizona State University John Shufeldt School of Medicine and Medical Engineering (MD, Phoenix, AZ)
+  213: {
+    lat: 33.45, lon: -112.07,
+    driveHours: 40.9, driveMiles: 2291,
+    tuitionResident: 49312, tuitionNonresident: 82127,
+    coaResident: 95227, coaNonresident: 128042,
+    costYear: '2026-27',
+    childrensHospital: 'Phoenix Children\'s',
+    website: 'https://medicine.asu.edu/future-students/admissions',
+    sources: [
+      { label: 'ASU John Shufeldt School of Medicine 2026-27 estimated cost of attendance, first year (tuition and program fee + student-initiated and graduate student support fees + $41 required disability insurance; health insurance not included; resident = Arizona)', url: 'https://medicine.asu.edu/future-students/tuition-fees' },
+      { label: 'ASU John Shufeldt School of Medicine clinical affiliates: pediatric training is anchored by Phoenix Children\'s', url: 'https://medicine.asu.edu/about/clinical-affiliates' },
     ],
   },
   // Alice L. Walton School of Medicine (MD, Bentonville, AR)
@@ -548,6 +562,18 @@ export const SCHOOL_DETAILS = {
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
   },
+  // University of Georgia School of Medicine (MD, Athens, GA)
+  214: {
+    lat: 33.95, lon: -83.38,
+    driveHours: 11.6, driveMiles: 567,
+    tuitionResident: 32090, tuitionNonresident: 65954,
+    coaResident: 61604, coaNonresident: 96098,
+    costYear: '2026-27',
+    website: 'https://medicine.uga.edu/future-students/admissions/',
+    sources: [
+      { label: 'UGA School of Medicine cost of attendance, first year (tuition + student fees, disability and needlestick insurance; the page states no year, but its tuition and fees match the 2026-27 AAMC figures; resident = Georgia)', url: 'https://medicine.uga.edu/students/financial-aid/costs/' },
+    ],
+  },
   // University of Hawaiʻi at Mānoa John A. Burns School of Medicine (MD, Honolulu, HI)
   39: {
     lat: 21.3, lon: -157.86,
@@ -779,6 +805,16 @@ export const SCHOOL_DETAILS = {
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
   },
+  // Xavier Ochsner College of Medicine (MD, New Orleans, LA)
+  215: {
+    lat: 29.98, lon: -90.08,
+    driveHours: 19.6, driveMiles: 1072,
+    costNote: 'Xavier Ochsner lists tuition of $56,034 and fees of $4,854 as an estimate as of December 2026, without naming the school year.',
+    website: 'https://www.xula.edu/xocom/student-affairs/admissions.html',
+    sources: [
+      { label: 'Xavier Ochsner College of Medicine Office of Admissions: tuition and fees', url: 'https://www.xula.edu/xocom/student-affairs/admissions.html' },
+    ],
+  },
   // Johns Hopkins School of Medicine (MD, Baltimore, MD)
   56: {
     lat: 39.3, lon: -76.59,
@@ -862,7 +898,7 @@ export const SCHOOL_DETAILS = {
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
   },
-  // University of Massachusetts Chan Medical School (MD, Worcester, MA)
+  // University of Massachusetts T.H. Chan School of Medicine (MD, Worcester, MA)
   61: {
     lat: 42.28, lon: -71.76,
     driveHours: 8.9, driveMiles: 423,
@@ -888,7 +924,7 @@ export const SCHOOL_DETAILS = {
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
   },
-  // Central Michigan University College of Medicine (MD, Mount Pleasant, MI)
+  // Covenant HealthCare College of Medicine at Central Michigan University (MD, Mount Pleasant, MI)
   63: {
     lat: 43.59, lon: -84.78,
     driveHours: 12, driveMiles: 642,
@@ -1409,7 +1445,7 @@ export const SCHOOL_DETAILS = {
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
   },
-  // State University of New York Upstate Medical University Norton College of Medicine (MD, Syracuse, NY)
+  // State University of New York Upstate Medical University Alan and Marlene Norton College of Medicine (MD, Syracuse, NY)
   100: {
     lat: 43.04, lon: -76.14,
     driveHours: 7.7, driveMiles: 362,
@@ -1503,6 +1539,18 @@ export const SCHOOL_DETAILS = {
       { label: 'U.S. News 2026 Best Medical Schools: Research', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/research-rankings' },
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
       { label: 'Wake Forest University School of Medicine Department of Pediatrics', url: 'https://school.wakehealth.edu/departments/pediatrics' },
+    ],
+  },
+  // Methodist University Cape Fear Valley Health School of Medicine (MD, Fayetteville, NC)
+  216: {
+    lat: 35.05, lon: -78.88,
+    driveHours: 6.3, driveMiles: 329,
+    tuitionResident: 70554, tuitionNonresident: 70554,
+    coaResident: 105248, coaNonresident: 105248,
+    costYear: '2026-27',
+    website: 'https://www.methodist.edu/academics/medicine/admissions/',
+    sources: [
+      { label: 'Methodist University Cape Fear Valley Health School of Medicine estimated cost of attendance 2026-27 (tuition + fees + disability insurance)', url: 'https://www.methodist.edu/academics/medicine/student-experience/aid/cost/' },
     ],
   },
   // University of North Dakota School of Medicine and Health Sciences (MD, Grand Forks, ND)
@@ -1658,7 +1706,7 @@ export const SCHOOL_DETAILS = {
       { label: 'Geisinger Commonwealth pediatric sub-internship', url: 'https://www.geisinger.edu/gchs/education/departments/visiting-students/pediatric-sub-internship' },
     ],
   },
-  // Thomas Jefferson University Sidney Kimmel Medical College (MD, Philadelphia, PA)
+  // Sidney Kimmel Medical College at Thomas Jefferson University (MD, Philadelphia, PA)
   117: {
     lat: 39.95, lon: -75.16,
     driveHours: 3.5, driveMiles: 161,
@@ -1694,7 +1742,7 @@ export const SCHOOL_DETAILS = {
       { label: 'Penn State College of Medicine Department of Pediatrics', url: 'https://med.psu.edu/departments-faculty/pediatrics' },
     ],
   },
-  // University of Pennsylvania Perelman School of Medicine (MD, Philadelphia, PA)
+  // Raymond and Ruth Perelman School of Medicine at the University of Pennsylvania (MD, Philadelphia, PA)
   119: {
     lat: 39.95, lon: -75.19,
     driveHours: 3.4, driveMiles: 158,
@@ -1729,7 +1777,7 @@ export const SCHOOL_DETAILS = {
       { label: 'Pitt Department of Pediatrics', url: 'https://www.pediatrics.pitt.edu/' },
     ],
   },
-  // Temple University Lewis Katz School of Medicine (MD, Philadelphia, PA)
+  // Lewis Katz School of Medicine at Temple University (MD, Philadelphia, PA)
   121: {
     lat: 40.01, lon: -75.15,
     driveHours: 3.6, driveMiles: 165,
@@ -1823,7 +1871,7 @@ export const SCHOOL_DETAILS = {
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
   },
-  // University of South Carolina School of Medicine Columbia (MD, Columbia, SC)
+  // USC Kay and C. Edward Floyd, M.D. School of Medicine (MD, Columbia, SC)
   128: {
     lat: 34, lon: -81.03,
     driveHours: 9.3, driveMiles: 491,
@@ -1958,7 +2006,7 @@ export const SCHOOL_DETAILS = {
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
   },
-  // McGovern Medical School at The University of Texas Health Science Center at Houston (MD, Houston, TX)
+  // McGovern Medical School at UTHealth Houston (MD, Houston, TX)
   138: {
     lat: 29.71, lon: -95.4,
     driveHours: 25.7, driveMiles: 1401,
@@ -1984,7 +2032,7 @@ export const SCHOOL_DETAILS = {
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
   },
-  // Texas A&M Health Science Center College of Medicine (MD, Bryan, TX)
+  // Texas A&M University Naresh K. Vashisht College of Medicine (MD, Bryan, TX)
   140: {
     lat: 30.67, lon: -96.37,
     driveHours: 26, driveMiles: 1420,
@@ -2051,7 +2099,7 @@ export const SCHOOL_DETAILS = {
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
   },
-  // University of Texas Medical Branch (MD, Galveston, TX)
+  // University of Texas Medical Branch John Sealy School of Medicine (MD, Galveston, TX)
   145: {
     lat: 29.31, lon: -94.78,
     driveHours: 26.1, driveMiles: 1419,
@@ -2078,7 +2126,7 @@ export const SCHOOL_DETAILS = {
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
   },
-  // University of Texas Health Sciences Center at San Antonio Long School of Medicine (MD, San Antonio, TX)
+  // The University of Texas at San Antonio Joe R. and Teresa Lozano Long School of Medicine (MD, San Antonio, TX)
   147: {
     lat: 29.51, lon: -98.58,
     driveHours: 28.6, driveMiles: 1593,
@@ -2104,7 +2152,7 @@ export const SCHOOL_DETAILS = {
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
   },
-  // University of Utah School of Medicine (MD, Salt Lake City, UT)
+  // Spencer Fox Eccles School of Medicine at the University of Utah (MD, Salt Lake City, UT)
   149: {
     lat: 40.77, lon: -111.84,
     driveHours: 36.8, driveMiles: 2071,
@@ -2117,7 +2165,21 @@ export const SCHOOL_DETAILS = {
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
   },
-  // University of Vermont Larner College of Medicine (MD, Burlington, VT)
+  // Brigham Young University School of Medicine (MD, Provo, UT)
+  217: {
+    lat: 40.23, lon: -111.66,
+    driveHours: 37.2, driveMiles: 2092,
+    tuitionResident: 50000, tuitionNonresident: 50000,
+    coaResident: 85637, coaNonresident: 85637,
+    costYear: '2027-28',
+    costNote: 'Tuition is $25,000 for Latter-day Saint students and $50,000 for other students, starting with the first class in July 2027.',
+    website: 'https://medicine.byu.edu/admissions',
+    sources: [
+      { label: 'BYU School of Medicine 1st year cost of attendance 2027-28 (tuition for students who are not Latter-day Saints, no separate fees listed; cost of attendance is the off-campus budget)', url: 'https://medicine.byu.edu/admissions/tuition-and-financial-aid' },
+      { label: 'BYU School of Medicine tuition and financial aid', url: 'https://medicine.byu.edu/admissions/tuition-and-financial-aid' },
+    ],
+  },
+  // Robert Larner, M.D. College of Medicine at the University of Vermont (MD, Burlington, VT)
   150: {
     lat: 44.48, lon: -73.2,
     driveHours: 11.5, driveMiles: 546,
@@ -2130,7 +2192,7 @@ export const SCHOOL_DETAILS = {
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
   },
-  // Eastern Virginia Medical School at Old Dominion University (MD, Norfolk, VA)
+  // Macon & Joan Brock Virginia Health Sciences Eastern Virginia Medical School at Old Dominion University (MD, Norfolk, VA)
   151: {
     lat: 36.86, lon: -76.3,
     driveHours: 4.2, driveMiles: 201,
@@ -2342,6 +2404,18 @@ export const SCHOOL_DETAILS = {
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
   },
+  // The Valley College of Osteopathic Medicine (DO, Phoenix, AZ)
+  218: {
+    lat: 33.45, lon: -112.07,
+    driveHours: 40.9, driveMiles: 2291,
+    tuitionResident: 58430, tuitionNonresident: 58430,
+    coaResident: 100231, coaNonresident: 100231,
+    costYear: '2026-27',
+    website: 'https://thevalleycom.org/admissions',
+    sources: [
+      { label: 'The Valley College of Osteopathic Medicine cost of attendance 2026-27, first year (tuition + fees, including the registration fee; health insurance not included)', url: 'https://thevalleycom.org/admissions/financial-aid' },
+    ],
+  },
   // Arkansas College of Osteopathic Medicine (DO, Fort Smith, AR)
   165: {
     lat: 35.31, lon: -94.33,
@@ -2406,6 +2480,19 @@ export const SCHOOL_DETAILS = {
       { label: 'AACOM Choose DO Explorer, 2025-26 tuition + annual fees; health insurance not included', url: 'https://aacom.org/detail-pages/com/rocky-vista-university-college-of-osteopathic-medicine' },
       { label: 'U.S. News 2026 Best Medical Schools: Research', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/research-rankings' },
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
+    ],
+  },
+  // University of Northern Colorado College of Osteopathic Medicine (DO, Greeley, CO)
+  219: {
+    lat: 40.42, lon: -104.7,
+    driveHours: 30.2, driveMiles: 1671,
+    tuitionResident: 57000, tuitionNonresident: 57000,
+    coaResident: 91641, coaNonresident: 91641,
+    costYear: '2026-27',
+    website: 'https://www.unco.edu/osteopathic-medicine/admission/',
+    sources: [
+      { label: 'University of Northern Colorado College of Osteopathic Medicine tuition and aid (annual tuition + year 1 and 2 annual fee; cost of attendance is the off-campus year 1 budget; the page states no year)', url: 'https://www.unco.edu/osteopathic-medicine/tuition-fees/' },
+      { label: 'AACOM Choose DO Explorer: the same tuition and fee for 2026-27', url: 'https://aacom.org/detail-pages/com/university-of-northern-colorado-college-of-osteopathic-medicine' },
     ],
   },
   // Lake Erie College of Osteopathic Medicine Bradenton (DO, Bradenton, FL)
@@ -2477,7 +2564,7 @@ export const SCHOOL_DETAILS = {
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
   },
-  // The Chicago School Illinois College of Osteopathic Medicine , (DO, Chicago, IL)
+  // Illinois College of Osteopathic Medicine (DO, Chicago, IL)
   176: {
     lat: 41.88, lon: -87.63,
     driveHours: 13, driveMiles: 689,
@@ -2498,7 +2585,12 @@ export const SCHOOL_DETAILS = {
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
   },
-  // Marian University College of Osteopathic Medicine (DO, Indianapolis, IN)
+  // Niazee College of Osteopathic Medicine (DO, Schaumburg, IL)
+  221: {
+    lat: 42.03, lon: -88.08,
+    driveHours: 13.7, driveMiles: 720,
+  },
+  // Marian University Tom and Julie Wood College of Osteopathic Medicine (DO, Indianapolis, IN)
   178: {
     lat: 39.81, lon: -86.2,
     driveHours: 11.2, driveMiles: 584,
@@ -2526,7 +2618,7 @@ export const SCHOOL_DETAILS = {
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
   },
-  // Kansas Health Science Center-Kansas College of Osteopathic Medicine (DO, Wichita, KS)
+  // Kansas Health Science University Kansas College of Osteopathic Medicine (DO, Wichita, KS)
   180: {
     lat: 37.69, lon: -97.34,
     driveHours: 23.5, driveMiles: 1259,
@@ -2650,7 +2742,7 @@ export const SCHOOL_DETAILS = {
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
   },
-  // Touro University Montana College of Osteopathic Medicine (DO, Great Falls, MT)
+  // Touro College of Osteopathic Medicine Montana (DO, Great Falls, MT)
   189: {
     lat: 47.49, lon: -111.29,
     driveHours: 37.5, driveMiles: 2070,
@@ -2658,6 +2750,18 @@ export const SCHOOL_DETAILS = {
     costYear: '2026-27',
     sources: [
       { label: 'AACOM Choose DO Explorer, 2026-27 tuition + annual fees; health insurance not included', url: 'https://aacom.org/detail-pages/com/tourocom-montana' },
+    ],
+  },
+  // Rocky Vista University Montana College of Osteopathic Medicine (DO, Billings, MT)
+  223: {
+    lat: 45.78, lon: -108.51,
+    driveHours: 34.8, driveMiles: 1940,
+    tuitionResident: 72526, tuitionNonresident: 72526,
+    coaResident: 121907, coaNonresident: 121907,
+    costYear: '2026-27',
+    website: 'https://www.rvu.edu/doctor-of-osteopathic-medicine/mcom/',
+    sources: [
+      { label: 'Rocky Vista University Montana College of Osteopathic Medicine cost of attendance 2026-27, OMS I (tuition; no separate year 1 fees listed)', url: 'https://www.rvu.edu/wp-content/uploads/COA-2026-27-DO-Final-MT.pdf' },
     ],
   },
   // Touro University Nevada College of Osteopathic Medicine (DO, Henderson, NV)
@@ -2685,7 +2789,7 @@ export const SCHOOL_DETAILS = {
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
   },
-  // Burrell College of Osteopathic Medicine at New Mexico State University (DO, Las Cruces, NM)
+  // Burrell College of Health Sciences School of Osteopathic Medicine (DO, Las Cruces, NM)
   192: {
     lat: 32.28, lon: -106.75,
     driveHours: 35.2, driveMiles: 2005,
@@ -2699,7 +2803,7 @@ export const SCHOOL_DETAILS = {
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
   },
-  // D'Youville University College of Osteopathic Medicine [ 7 ] (DO, Buffalo, NY)
+  // D'Youville University College of Osteopathic Medicine (DO, Buffalo, NY)
   193: {
     lat: 42.9, lon: -78.89,
     driveHours: 8.1, driveMiles: 374,
@@ -2736,7 +2840,7 @@ export const SCHOOL_DETAILS = {
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
   },
-  // Campbell University School of Osteopathic Medicine (DO, Lillington, NC)
+  // Campbell University Jerry M. Wallace School of Osteopathic Medicine (DO, Lillington, NC)
   196: {
     lat: 35.41, lon: -78.76,
     driveHours: 6.1, driveMiles: 311,
@@ -2761,6 +2865,20 @@ export const SCHOOL_DETAILS = {
     sources: [
       { label: 'U.S. News 2026 Best Medical Schools: Research', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/research-rankings' },
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
+    ],
+  },
+  // Xavier University College of Osteopathic Medicine (DO, Cincinnati, OH)
+  222: {
+    lat: 39.1, lon: -84.51,
+    driveHours: 9.8, driveMiles: 512,
+    tuitionResident: 62545, tuitionNonresident: 62545,
+    coaResident: 99011, coaNonresident: 99011,
+    costYear: '2027-28',
+    costNote: 'These are 2027-28 rates for the first class, which starts in 2027.',
+    website: 'https://www.xavier.edu/doctor-of-osteopathic-medicine/',
+    sources: [
+      { label: 'Xavier University College of Osteopathic Medicine cost of attendance, OMS year 1, 2027-28 (tuition + student ID and graduate student association fees; health insurance not included)', url: 'https://www.xavier.edu/college-of-medicine/tuition/do-cost-of-attendance' },
+      { label: 'Xavier University College of Osteopathic Medicine cost of attendance, effective 2027 to 2031', url: 'https://www.xavier.edu/college-of-medicine/tuition/do-cost-of-attendance' },
     ],
   },
   // Oklahoma State University Center for Health Sciences College of Osteopathic Medicine (DO, Tulsa, OK)
@@ -2808,7 +2926,7 @@ export const SCHOOL_DETAILS = {
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
     ],
   },
-  // Duquesne University College of Osteopathic Medicine [ 8 ] (DO, Pittsburgh, PA)
+  // Duquesne University Nasuti College of Osteopathic Medicine (DO, Pittsburgh, PA)
   201: {
     lat: 40.44, lon: -79.99,
     driveHours: 4.8, driveMiles: 234,
@@ -2820,6 +2938,19 @@ export const SCHOOL_DETAILS = {
       { label: 'Duquesne tuition and fees 2026-27, College of Osteopathic Medicine (two semesters of tuition + network, technology and administrative fee)', url: 'https://www.duq.edu/admission-and-aid/tuition-and-fees/college-of-osteopathic-medicine.php' },
       { label: 'U.S. News 2026 Best Medical Schools: Research', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/research-rankings' },
       { label: 'U.S. News 2026 Best Medical Schools: Primary Care', url: 'https://www.usnews.com/best-graduate-schools/top-medical-schools/primary-care-rankings' },
+    ],
+  },
+  // Indiana University of Pennsylvania College of Osteopathic Medicine (DO, Indiana, PA)
+  220: {
+    lat: 40.62, lon: -79.15,
+    driveHours: 4.4, driveMiles: 206,
+    tuitionResident: 44770, tuitionNonresident: 66720,
+    costYear: '2027-28',
+    costNote: 'These are 2027-28 rates for the first class, which starts in fall 2027.',
+    website: 'https://www.iup.edu/com/',
+    sources: [
+      { label: 'IUP College of Osteopathic Medicine tuition and fees 2027-28, first year (tuition + institutional fees; IUP lists health and malpractice insurance as costs outside the bill; resident = Pennsylvania)', url: 'https://www.iup.edu/student-billing/tuitionfees/com-do-tuition.html' },
+      { label: 'IUP College of Osteopathic Medicine tuition and aid: the inaugural class starts in fall 2027', url: 'https://www.iup.edu/com/tuition-and-aid.html' },
     ],
   },
   // Edward Via College of Osteopathic Medicine Carolinas (DO, Spartanburg, SC)
