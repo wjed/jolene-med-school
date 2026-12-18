@@ -1,10 +1,14 @@
 // How many schools have a typical (median or average) entering MCAT at or below each score.
-// Schools still on placeholder numbers (sourceType 'estimate') are left out: they haven't published one.
+// A missing value is never counted, even at the bottom of the scale.
 
 export const COVERAGE_DEGREES = ['MD', 'DO'];
 
-export function publishedMcatSchools(schools) {
-  return schools.filter((school) => school.sourceType !== 'estimate' && COVERAGE_DEGREES.includes(school.degree));
+export function publishedMcatSchools(schools, primaryOnly = false) {
+  return schools.filter((school) => {
+    const source = school.mcatSourceType ?? school.sourceType;
+    const usable = ['school', 'aacom', 'aamc'].includes(source) || (!primaryOnly && source === 'aggregator');
+    return usable && Number.isFinite(school.mcat) && COVERAGE_DEGREES.includes(school.degree);
+  });
 }
 
 // One point below the lowest typical MCAT to one point above the highest, inside the 472 to 528 scale.

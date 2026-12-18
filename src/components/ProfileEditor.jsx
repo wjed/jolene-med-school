@@ -5,18 +5,35 @@ import { ACTIVITY_CATEGORIES } from '../data/activities';
 import { PageHeader } from './ui';
 import { Sources } from './Evidence';
 
-const US_STATES = [
-  ['AL', 'Alabama'], ['AK', 'Alaska'], ['AZ', 'Arizona'], ['AR', 'Arkansas'], ['CA', 'California'], ['CO', 'Colorado'],
-  ['CT', 'Connecticut'], ['DE', 'Delaware'], ['DC', 'District of Columbia'], ['FL', 'Florida'], ['GA', 'Georgia'],
-  ['HI', 'Hawaii'], ['ID', 'Idaho'], ['IL', 'Illinois'], ['IN', 'Indiana'], ['IA', 'Iowa'], ['KS', 'Kansas'],
-  ['KY', 'Kentucky'], ['LA', 'Louisiana'], ['ME', 'Maine'], ['MD', 'Maryland'], ['MA', 'Massachusetts'],
-  ['MI', 'Michigan'], ['MN', 'Minnesota'], ['MS', 'Mississippi'], ['MO', 'Missouri'], ['MT', 'Montana'],
-  ['NE', 'Nebraska'], ['NV', 'Nevada'], ['NH', 'New Hampshire'], ['NJ', 'New Jersey'], ['NM', 'New Mexico'],
-  ['NY', 'New York'], ['NC', 'North Carolina'], ['ND', 'North Dakota'], ['OH', 'Ohio'], ['OK', 'Oklahoma'],
-  ['OR', 'Oregon'], ['PA', 'Pennsylvania'], ['RI', 'Rhode Island'], ['SC', 'South Carolina'], ['SD', 'South Dakota'],
-  ['TN', 'Tennessee'], ['TX', 'Texas'], ['UT', 'Utah'], ['VT', 'Vermont'], ['VA', 'Virginia'], ['WA', 'Washington'],
-  ['WV', 'West Virginia'], ['WI', 'Wisconsin'], ['WY', 'Wyoming'],
-];
+import { US_STATES } from '../data/states';
+import { importBackup, validGpa, validCount } from '../utils/profileDefaults';
+import { validMcat } from '../utils/admissions';
+
+function NumberField({ id, value, valid, onSave, min, max, step = 1, hint, optional = false }) {
+  const [draft, setDraft] = useState(null);
+  const text = draft ?? String(value ?? '');
+  const empty = text.trim() === '';
+  const error = text === ' ' || (empty ? !optional : !valid(Number(text)) || /[eE]/.test(text));
+  function commit() {
+    if (draft == null || error) return;
+    const next = empty ? null : Number(text);
+    if (value !== next) onSave(next);
+    setDraft(null);
+  }
+  return (
+    <div>
+      <input id={id} className="input" type="number" inputMode={step === 1 ? 'numeric' : 'decimal'}
+        value={text} min={min} max={max} step={step} placeholder={optional ? 'Pending' : undefined}
+        aria-invalid={error} aria-describedby={error ? id + '-error' : undefined}
+        onChange={(e) => setDraft(e.target.validity.badInput ? ' ' : e.target.value)}
+        onBlur={commit} onKeyDown={(e) => {
+          if (e.key === 'Enter') e.target.blur();
+          if (e.key === 'Escape') setDraft(null);
+        }} />
+      {error && <span className="field-error" role="alert" id={id + '-error'}>{hint} Previous value retained.</span>}
+    </div>
+  );
+}
 
 const SPECIALTIES = ['Pediatrics', 'Family Medicine', 'Internal Medicine', 'Emergency Medicine', 'Surgery', 'Psychiatry', 'OB/GYN', 'Neurology', 'Orthopedics', 'Radiology', 'Pathology', 'Other'];
 const CLASS_YEARS = ['Freshman', 'Sophomore', 'Junior', 'Senior', 'Graduate', 'Post-bacc'];
@@ -31,7 +48,8 @@ function TextField({ id, label, value, onChange }) {
 }
 
 export default function ProfileEditor() {
-  const { profile, updateProfile, updateActivity, resetToDefault, importProfile } = useProfileStore();
+  const { profile, updateProfile, updateActivity, resetToDefault, importProfile, scenario, setScenario } = useProfileStore();
+  const [revision, setRevision] = useState(0);
   const [importMessage, setImportMessage] = useState(null);
   const fileRef = useRef(null);
 
@@ -53,7 +71,10 @@ export default function ProfileEditor() {
       try {
         const data = JSON.parse(loaded.target.result);
         if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('not a profile');
-        importProfile(data);
+        const backup = importBackup(data);
+        if (!window.confirm('Replace this browser’s profile, saved schools and timeline with the selected backup?')) return;
+        importProfile(backup);
+        setRevision((n) => n + 1);
         setImportMessage({ error: false, text: `Loaded ${file.name}.` });
       } catch {
         setImportMessage({ error: true, text: `${file.name} isn't a profile export. Choose a .json file made with the Export button.` });
@@ -69,6 +90,7 @@ export default function ProfileEditor() {
     );
     if (ok) {
       resetToDefault();
+      setRevision((n) => n + 1);
       setImportMessage(null);
     }
   }
@@ -92,13 +114,14 @@ export default function ProfileEditor() {
           </>
         )}
       >
-        Your numbers drive the school odds and the timeline. Changes save on their own in this browser; export a copy to back it up or move it to another device.
+        Valid entries save in this browser when you leave the field. Export a copy to back up your work or move it to another device.
       </PageHeader>
 
       {importMessage && (
         <p className={`notice${importMessage.error ? ' is-error' : ''}`} role="status">{importMessage.text}</p>
       )}
 
+      <div key={revision}>
       <section className="form-section" aria-labelledby="about">
         <h2 id="about">About You</h2>
         <div className="form-grid">
@@ -114,22 +137,16 @@ export default function ProfileEditor() {
           </div>
           <div className="field">
             <label htmlFor="grad-year">Graduation Year</label>
-            <input
-              id="grad-year"
-              className="input"
-              type="number"
-              min="2024"
-              max="2032"
-              value={profile.gradYear ?? ''}
-              onChange={(e) => updateProfile({ gradYear: Number(e.target.value) || null })}
-            />
+            <NumberField id="grad-year" value={profile.gradYear} min={2000} max={2100}
+              valid={(year) => Number.isInteger(year) && year >= 2000 && year <= 2100}
+              hint="Enter a year from 2000 to 2100." onSave={(gradYear) => updateProfile({ gradYear })} />
           </div>
           <div className="field">
             <label htmlFor="state">State of Residence</label>
             <select id="state" className="select" value={profile.state} onChange={(e) => updateProfile({ state: e.target.value })}>
               {US_STATES.map(([code, name]) => <option key={code} value={code}>{name}</option>)}
             </select>
-            <span className="field-hint">Public schools favor their own state's residents.</span>
+            <span className="field-hint">Used for residency checks and tuition. Drive times start in Northern Virginia.</span>
           </div>
           <div className="field">
             <label htmlFor="specialty">Intended Specialty</label>
@@ -145,34 +162,50 @@ export default function ProfileEditor() {
         <div className="form-grid">
           <div className="field">
             <label htmlFor="gpa">Cumulative GPA</label>
-            <input id="gpa" className="input" type="number" min="0" max="4" step="0.01" value={profile.gpa}
-              onChange={(e) => updateProfile({ gpa: parseFloat(e.target.value) || 0 })} />
-            <span className="field-hint">0 to 4.00</span>
+            <NumberField id="gpa" min={0} max={4} step={0.01} value={profile.gpa} valid={validGpa}
+              hint="Use 0 to 4.00 with up to two decimals." onSave={(gpa) => updateProfile({ gpa })} />
+            <span className="field-hint">Undergraduate, on a 4.00 scale</span>
           </div>
           <div className="field">
-            <label htmlFor="sgpa">Science GPA</label>
-            <input id="sgpa" className="input" type="number" min="0" max="4" step="0.01" value={profile.scienceGpa}
-              onChange={(e) => updateProfile({ scienceGpa: parseFloat(e.target.value) || 0 })} />
-            <span className="field-hint">Biology, chemistry, physics, and math</span>
+            <label htmlFor="sgpa">AMCAS Science GPA</label>
+            <NumberField id="sgpa" min={0} max={4} step={0.01} value={profile.scienceGpa} valid={validGpa}
+              hint="Use 0 to 4.00 with up to two decimals." onSave={(scienceGpa) => updateProfile({ scienceGpa, scienceConfirmed: false })} />
+            <span className="field-hint">Biology, chemistry, physics and math</span>
+            <label className="check"><input type="checkbox" checked={profile.scienceConfirmed}
+              onChange={(e) => updateProfile({ scienceConfirmed: e.target.checked })} /> Confirm Science GPA</label>
+          </div>
+          <div className="field">
+            <label htmlFor="do-science">AACOMAS Science GPA</label>
+            <NumberField id="do-science" optional min={0} max={4} step={0.01} value={profile.aacomasScienceGpa} valid={validGpa}
+              hint="Use 0 to 4.00 with up to two decimals." onSave={(aacomasScienceGpa) => updateProfile({ aacomasScienceGpa })} />
+            <span className="field-hint">Optional for DO schools. AACOMAS excludes math from science GPA.</span>
           </div>
           <div className="field">
             <label htmlFor="mcat">MCAT Score</label>
-            <input id="mcat" className="input" type="number" min="472" max="528" value={profile.mcat ?? ''} placeholder="Not taken yet"
-              onChange={(e) => updateProfile({ mcat: e.target.value ? parseInt(e.target.value, 10) : null })} />
-            <span className="field-hint">472 to 528. A practice score works too.</span>
+            <NumberField id="mcat" optional min={472} max={528} valid={validMcat} value={profile.mcat}
+              hint="Enter a whole score from 472 to 528." onSave={(mcat) => updateProfile({ mcat, mcatType: 'unconfirmed' })} />
+            <span className="field-hint">Leave blank until you have a result.</span>
+          </div>
+          <div className="field">
+            <label htmlFor="score-type">Score Type</label>
+            <select id="score-type" className="select" value={profile.mcatType} disabled={profile.mcat == null}
+              onChange={(e) => updateProfile({ mcatType: e.target.value })}>
+              <option value="unconfirmed">Choose Type</option>
+              <option value="official">Official</option>
+              <option value="practice">Practice</option>
+            </select>
+            <span className="field-hint">Only official scores complete the exam task automatically.</span>
           </div>
         </div>
-        {!profile.mcat && (
-          <p className="notice">
-            With no MCAT score, the school odds assume you'd score right at each school's median.
-            Add a practice score to see the odds at that score.
-          </p>
-        )}
-        <Sources ids={['aamcFacts2025', 'mcatPercentiles', 'msar']} />
+        {!profile.scienceConfirmed && <p className="notice">AMCAS science GPA is excluded until you confirm it.</p>}
+        {profile.mcat && profile.mcatType === 'unconfirmed' && <p className="notice">Select the score type to use this MCAT in comparisons.</p>}
+        {scenario != null && <p className="notice">Comparisons currently use scenario {scenario}. <button type="button" className="link-button" onClick={() => setScenario(null)}>Use Profile Instead</button></p>}
+        <Sources ids={['amcasGpa', 'aacomasGpa', 'mcatPercentiles']} />
       </section>
 
       <section className="form-section" aria-labelledby="experience">
         <h2 id="experience">Experience</h2>
+        <p className="section-note">Starting hour totals are estimates. Confirm each total against your own log.</p>
         <ul>
           {ACTIVITY_CATEGORIES.map((category) => {
             const inputId = `activity-${category.id}`;
@@ -181,22 +214,21 @@ export default function ProfileEditor() {
                 <div>
                   <label htmlFor={inputId} className="field-label">{category.label}</label>
                   <p className="activity-desc">{category.description}</p>
+                  {category.unit === 'hours' && <label className="check">
+                    <input type="checkbox" aria-label={'Confirm ' + category.label} checked={!!profile.verifiedActivities[category.id]}
+                      onChange={(e) => updateProfile({ verifiedActivities: { ...profile.verifiedActivities, [category.id]: e.target.checked } })} />
+                    {profile.verifiedActivities[category.id] ? 'Confirmed' : 'Estimated · Confirm Total'}
+                  </label>}
                 </div>
-                <input
-                  id={inputId}
-                  className="input"
-                  type="number"
-                  min="0"
-                  value={profile.activities[category.id] ?? 0}
-                  onChange={(e) => updateActivity(category.id, e.target.value)}
-                />
+                <NumberField id={inputId} min={0} value={profile.activities[category.id]}
+                  valid={validCount} hint="Use a nonnegative whole number." onSave={(value) => updateActivity(category.id, value)} />
               </li>
             );
           })}
         </ul>
         <Sources ids={['competencies', 'aamc2025Enrollment']} />
       </section>
-
+      </div>
     </>
   );
 }

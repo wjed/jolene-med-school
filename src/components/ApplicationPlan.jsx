@@ -1,7 +1,10 @@
 import { useMemo } from 'react';
 import { useProfileStore } from '../store/profileStore';
 import { getApplicationTasks, getPlanProgress, isTaskDone } from '../data/applicationPlan';
-import { describeWait, getMilestones, monthName, planYears } from '../utils/timeline';
+import { usePlan } from '../utils/usePlan';
+import { SchoolCalendar, TestCalendar } from './SchoolCalendar';
+import { PUBLISHED_CYCLE } from '../data/cycle';
+import { describeWait, programMilestones, monthName, planYears } from '../utils/timeline';
 import { PageHeader, Meter } from './ui';
 import { Sources } from './Evidence';
 
@@ -22,7 +25,7 @@ function TaskItem({ task, done, onToggle }) {
         <p className="task-detail">{task.detail}</p>
         <p className="task-meta">
           {task.autoComplete && <span className="task-done-note">Done, based on your profile. </span>}
-          Goal: {task.target}.
+          {task.target}.
         </p>
       </div>
     </li>
@@ -31,38 +34,37 @@ function TaskItem({ task, done, onToggle }) {
 
 function gapNote(year, gradYear) {
   const gap = year - (Number(gradYear) || year);
-  if (gap <= 0) return 'Right after you graduate';
+  if (gap < 0) return 'Before graduation';
+  if (gap === 0) return 'Right after you graduate';
   return `After ${gap} gap ${gap === 1 ? 'year' : 'years'}`;
 }
 
 export default function Timeline() {
-  const profile = useProfileStore((state) => state.profile);
+  const { profile, saved } = usePlan();
   const updateProfile = useProfileStore((state) => state.updateProfile);
   const toggleTaskStatus = useProfileStore((state) => state.toggleTaskStatus);
   const tasks = useMemo(() => getApplicationTasks(profile), [profile]);
   const progress = useMemo(() => getPlanProgress(profile, profile.taskStatus), [profile]);
   const { startYear, applyYear, options } = planYears(profile);
-  const milestones = getMilestones(startYear);
+  const milestones = programMilestones(startYear, saved, profile.testDate);
   const taskStatus = profile.taskStatus ?? {};
   const today = new Date();
 
   const phase = (id, title, when, note) => ({ kind: 'phase', id, title, when, note });
-  const [opens, submit, sent, ...rest] = milestones;
+  const late = new Date(applyYear, 6, 1);
   const entries = [
     phase('Now', 'Now', `${monthName(today.getMonth())} ${today.getFullYear()}`, ''),
     phase('Next', 'Before Applications Open', `Through April ${applyYear}`, ''),
-    opens,
-    submit,
-    sent,
+    ...milestones.filter((m) => m.date < late),
     phase('Later', 'While You Apply', `Summer ${applyYear}`, 'Secondary applications arrive once schools have your application.'),
-    ...rest,
+    ...milestones.filter((m) => m.date >= late),
   ];
   const sourceIds = [...new Set([...tasks.flatMap((task) => task.sourceIds), ...milestones.flatMap((m) => m.sourceIds)])];
 
   return (
     <>
       <PageHeader title="Timeline">
-        Everything between now and your first day of medical school, with the official dates.
+        Select your entry year. Deadlines depend on the application service and the school.
       </PageHeader>
 
       <fieldset className="start-picker">
@@ -83,9 +85,13 @@ export default function Timeline() {
           ))}
         </div>
         <p className="start-note">
-          Application cycle: summer {applyYear}. AMCAS opens: {opens.when}.
+          Apply in {applyYear} for fall {startYear} entry. {startYear !== PUBLISHED_CYCLE.startYear &&
+            'Service dates are projections based on the 2027 cycle. School deadlines stay blank until confirmed for this year.'}
+          {startYear < profile.gradYear && ' Check your graduation year. This start date precedes graduation.'}
         </p>
       </fieldset>
+      <SchoolCalendar schools={saved} profile={profile} startYear={startYear} />
+      <TestCalendar profile={profile} updateProfile={updateProfile} />
 
       <div className="progress">
         <p className="progress-text"><strong>{progress.completed} of {progress.total}</strong> tasks done</p>
@@ -117,13 +123,13 @@ export default function Timeline() {
               </li>
             );
           }
-          const past = entry.date < today;
+          const past = entry.date < new Date(today.getFullYear(), today.getMonth(), today.getDate());
           return (
             <li key={entry.id} className={`tl-item tl-milestone${past ? ' is-past' : ''}${entry.id === 'start' ? ' is-goal' : ''}`}>
               <span className="tl-marker" aria-hidden="true" />
               <div className="tl-body">
                 <p className="tl-when">
-                  {entry.when}
+                  {entry.projected && 'Projected · '}{entry.when}
                   <span className="tl-wait">{describeWait(entry.date)}</span>
                 </p>
                 <h3 className="tl-title">{entry.title}</h3>

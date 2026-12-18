@@ -8,13 +8,16 @@ describe('timeline', () => {
   it('offers her graduation year and two gap years', () => {
     expect(planYears({ gradYear: 2028 }, DEC_2026)).toEqual({ startYear: 2028, applyYear: 2027, options: [2028, 2029, 2030] });
     expect(planYears({ gradYear: 2028, startYear: 2029 }, DEC_2026).startYear).toBe(2029);
-    expect(planYears({ gradYear: 2028, startYear: 2035 }, DEC_2026).startYear).toBe(2028);
+    expect(planYears({ gradYear: 2028, startYear: 2035 }, DEC_2026).startYear).toBe(2035);
   });
 
-  it('never offers a cycle that has already opened', () => {
-    expect(planYears({ gradYear: 2026 }, DEC_2026).options[0]).toBe(2028);
-    expect(planYears({ gradYear: 2026 }, new Date(2027, 1, 1)).options[0]).toBe(2028);
-    expect(planYears({ gradYear: 2026 }, new Date(2027, 5, 1)).options[0]).toBe(2029);
+  it('preserves an active cycle across the opening date and year rollover', () => {
+    const profile = { gradYear: 2028, startYear: 2028 };
+    expect(planYears({ gradYear: 2026 }, DEC_2026).options[0]).toBe(2027);
+    for (const date of [new Date(2027, 3, 30), new Date(2027, 4, 1), new Date(2028, 1, 1)]) {
+      expect(planYears(profile, date).startYear).toBe(2028);
+      expect(planYears(profile, date).options).toContain(2028);
+    }
   });
 
   it('moves weekend dates to the next business day', () => {

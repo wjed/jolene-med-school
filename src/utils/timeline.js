@@ -1,4 +1,6 @@
 import { PUBLISHED_CYCLE } from '../data/cycle';
+import { MCAT_DATES } from '../data/mcatDates';
+import { asLocalDate, getDeadlines, service } from './applications';
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
@@ -27,21 +29,19 @@ export function monthsUntil(date, today = new Date()) {
 
 export function describeWait(date, today = new Date()) {
   const months = monthsUntil(date, today);
-  if (date < today && months <= 0) return 'Done';
+  if (date < new Date(today.getFullYear(), today.getMonth(), today.getDate())) return 'Past';
+  if (date.toDateString() === today.toDateString()) return 'Today';
   if (months <= 0) return 'This month';
   if (months === 1) return 'Next month';
   if (months < 24) return `In about ${months} months`;
   return `In about ${Math.round(months / 12)} years`;
 }
 
-// The start years she can still aim for: the year she graduates, or one or two gap years.
-// AMCAS opens in May, so once May has passed the soonest start is two years out.
+// Keep the selected entry year even when a cycle opens or the calendar rolls over.
 export function planYears(profile, today = new Date()) {
-  const soonest = today.getFullYear() + (today.getMonth() < 4 ? 1 : 2);
-  const first = Math.max(Number(profile.gradYear) || soonest, soonest);
-  const options = [first, first + 1, first + 2];
-  const chosen = Number(profile.startYear);
-  const startYear = options.includes(chosen) ? chosen : first;
+  const first = Math.max(Number(profile.gradYear) || 0, today.getFullYear() + (today.getMonth() < 7 ? 0 : 1));
+  const startYear = Number.isInteger(profile.startYear) ? profile.startYear : first;
+  const options = [...new Set([first, first + 1, first + 2, startYear])].sort((a, b) => a - b);
   return { startYear, applyYear: startYear - 1, options };
 }
 
@@ -122,8 +122,8 @@ export function getMilestones(startYear) {
       id: 'school-deadlines',
       date: new Date(applyYear, 8, 1),
       when: `September to December ${applyYear}`,
-      title: 'School Deadlines',
-      detail: 'Each school sets its own, so check every school on your list.',
+      title: 'Main MD Deadline Season',
+      detail: 'Deadlines vary. Some programs close before September or after December. Check your saved schools separately.',
       sourceIds: ['amcasDates'],
     },
     {
@@ -158,9 +158,48 @@ export function getMilestones(startYear) {
       detail: '',
       sourceIds: [],
     },
-  ];
+  ].map((event) => ({ ...event, projected: !cycle.exact && event.id !== 'start' }));
 }
 
-export function getNextMilestone(startYear, today = new Date()) {
-  return getMilestones(startYear).find((milestone) => milestone.date >= today) ?? null;
+export function programMilestones(startYear, schools = [], testDate = null) {
+  const channels = new Set(schools.map(service));
+  const applyYear = startYear - 1;
+  const projected = startYear !== PUBLISHED_CYCLE.startYear;
+  const events = getMilestones(startYear).filter((event) =>
+    !schools.length || channels.has('AMCAS') || event.id === 'start');
+  const serviceDate = (id, title, month, day, estimate, detail, sourceId) => {
+    const date = new Date(applyYear, month, day);
+    events.push({ id, date, title, projected, when: projected ? estimate + ' ' + applyYear : formatDate(date), detail, sourceIds: [sourceId] });
+  };
+  if (channels.has('AACOMAS')) {
+    serviceDate('aacomas-open', 'AACOMAS Opens', 4, 4, 'Early May',
+      'Start the DO application. Check each school’s deadline for the primary and supplemental applications.', 'aacomasDates');
+  }
+  if (channels.has('TMDSAS')) {
+    serviceDate('texas-open', 'TMDSAS Opens', 4, 1, 'Early May', 'Texas uses a separate application for participating schools.', 'tmdsasDates');
+    serviceDate('texas-submit', 'TMDSAS Submissions Begin', 4, 15, 'Mid-May', 'Check special program deadlines separately.', 'tmdsasDates');
+    serviceDate('texas-due', 'TMDSAS Medical Deadline', 9, 1, 'Early October', 'Regular medical application deadline.', 'tmdsasDates');
+  }
+  const selected = MCAT_DATES.find(([exam]) => exam === testDate);
+  if (selected) {
+    for (const [id, title, iso] of [['test', 'Planned MCAT', selected[0]], ['scores', 'MCAT Score Release', selected[1]]]) {
+      const date = asLocalDate(iso);
+      events.push({ id, date, title, when: formatDate(date), sourceIds: ['mcatCalendar'] });
+    }
+  }
+  return events.sort((a, b) => a.date - b.date);
+}
+
+export function getNextMilestone(startYear, today = new Date(), schools = [], profile = {}) {
+  const events = programMilestones(startYear, schools, profile.testDate);
+  for (const school of schools) {
+    const row = getDeadlines(school, profile, startYear);
+    for (const kind of ['primary', 'secondary']) {
+      if (!row[kind]) continue;
+      const date = asLocalDate(row[kind]);
+      events.push({ date, when: formatDate(date), title: school.name + ' · ' + kind + ' deadline' });
+    }
+  }
+  const midnight = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+  return events.filter((event) => event.date >= midnight).sort((a,b) => a.date - b.date)[0] ?? null;
 }

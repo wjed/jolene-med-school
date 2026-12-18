@@ -1,4 +1,6 @@
-import { planYears } from '../utils/timeline';
+import { scoreContext } from '../utils/admissions';
+import { service } from '../utils/applications';
+import { MED_SCHOOLS } from './medSchools';
 
 function hours(profile, id) {
   return Number(profile.activities?.[id]) || 0;
@@ -9,73 +11,64 @@ function task(id, phase, title, detail, target, sourceIds) {
 }
 
 function mcatTask(profile) {
-  if (!profile.mcat) {
-    const { applyYear } = planYears(profile);
-    return task(
-      'mcat-date',
-      'Now',
-      'Pick an MCAT Test Date',
-      `To submit in late May ${applyYear}, test by early spring: scores come out 30 to 35 days after the test. Plan content review, practice passages, and full-length practice tests around that date. The Overview chart shows acceptance rates by MCAT score for applicants with your GPA.`,
-      'A test date and a goal score',
-      ['mcatScores', 'mcatPercentiles', 'aamcGrid']
-    );
-  }
-  if (profile.mcat < 511) {
-    return task(
-      'mcat-retake',
-      'Now',
-      'Decide Whether to Retake the MCAT',
-      `You have a ${profile.mcat}. The Overview chart shows acceptance rates by MCAT score for applicants with your GPA.`,
-      'A decision, and a new date if you retake',
-      ['mcatPercentiles', 'aamcFacts2025']
-    );
-  }
-  return task('mcat-date', 'Now', 'Take the MCAT', `Your score is ${profile.mcat}.`, 'An official score', ['mcatPercentiles']);
+  const official = scoreContext(profile).label === 'Official';
+  return {
+    ...task('mcat-official', 'Now', 'Take the MCAT',
+      official ? 'Official score recorded in Profile.' : 'Choose a test date and check the score release date before scheduling.',
+      'Complete the exam', ['mcatScores', 'mcatCalendar']),
+    autoComplete: official,
+  };
 }
 
-const AUTO_COMPLETE = {
-  'mcat-date': (profile) => Number(profile.mcat) >= 511,
-  'school-shortlist': (profile) => (profile.schoolShortlist ?? []).length >= 15,
-  'shadowing-pediatrics': (profile) => hours(profile, 'shadowing_hours') >= 80,
-  'service-thread': (profile) => hours(profile, 'volunteering_hours') >= 150,
-  'research-output': (profile) => hours(profile, 'publications') >= 1,
-};
-
 export function getApplicationTasks(profile) {
-  const starred = (profile.schoolShortlist ?? []).length;
+  const ids = new Set(profile.schoolShortlist);
+  const starred = ids.size;
+  const services = new Set(MED_SCHOOLS.filter((s) => ids.has(s.id)).map(service));
 
   const tasks = [
     mcatTask(profile),
     task(
       'school-shortlist',
       'Now',
-      'Star 15 to 25 Schools',
-      `You've starred ${starred} so far. Include the public schools in your home state, where you count as in-state, plus Pennsylvania and other nearby schools, DO schools, and a few reaches.`,
-      '15 or more starred',
+      'Review Your School List',
+      starred + ' saved. Check residency, minimums, costs and travel before deciding where to apply.',
+      'Review every saved program',
       ['msarReports', 'msar', 'chooseDo']
     ),
     task(
       'shadowing-pediatrics',
       'Now',
       'Shadow in Pediatrics',
-      `You have ${hours(profile, 'shadowing_hours')} shadowing hours. Add time with a pediatrician, a family doctor, or another setting with kids and teens.`,
-      '80 to 100 hours in total',
+      hours(profile, 'shadowing_hours') + ' hours' + (profile.verifiedActivities.shadowing_hours ? ' confirmed.' : ' estimated.') + ' Record the setting and the physician you shadowed.',
+      'Confirm your hours',
       ['competencies']
     ),
     task(
       'service-thread',
       'Now',
-      'Do More Non-Clinical Volunteering',
-      `You have ${hours(profile, 'volunteering_hours')} hours. Service orientation is one of the AAMC's core competencies for applicants.`,
-      '150 hours or more',
+      'Document Non-Clinical Volunteering',
+      hours(profile, 'volunteering_hours') + ' hours' + (profile.verifiedActivities.volunteering_hours ? ' confirmed.' : ' estimated.') + ' Record service dates and responsibilities.',
+      'Verify your service log',
       ['competencies', 'aamc2025Enrollment']
     ),
+    ...(services.has('AACOMAS') ? [task(
+      'aacomas-prep', 'Next', 'Prepare the AACOMAS Application',
+      'Check DO campus choices and transcript requirements. Review your AACOMAS science GPA and arrange for official MCAT scores to reach AACOMAS.',
+      'Check each DO program and score release',
+      ['aacomasInstructions', 'aacomasGpa', 'aacomasDates']
+    )] : []),
+    ...(services.has('TMDSAS') ? [task(
+      'tmdsas-prep', 'Next', 'Prepare the Texas Application',
+      'Confirm which saved programs use TMDSAS. Check the statewide deadline and any separate school forms.',
+      'Verify TMDSAS selections and deadlines',
+      ['tmdsasDates', 'tmdsasFees']
+    )] : []),
     task(
       'research-output',
       'Next',
-      'Get a Poster or Paper from Your Research',
+      'Document Research Contributions',
       'Ask your lab about a poster, an abstract, helping on a paper, or a conference talk.',
-      'At least one',
+      'Confirm your role',
       ['competencies']
     ),
     task(
@@ -83,7 +76,7 @@ export function getApplicationTasks(profile) {
       'Next',
       'Line Up Letter Writers',
       'Pick a science professor, your research mentor, a clinical supervisor, and someone who has seen you teach or lead.',
-      '4 or 5 people',
+      'Check letter requirements by school',
       ['msarReports']
     ),
     task(
@@ -91,7 +84,7 @@ export function getApplicationTasks(profile) {
       'Next',
       'Write Notes on Each Activity',
       "For EMT work, research, teaching, volunteering, and leadership, write down the problem, what you did, and what changed. You'll use these for essays and interviews.",
-      '15 notes',
+      'A note for each activity',
       ['competencies', 'amcasProgram']
     ),
     task(
@@ -107,7 +100,7 @@ export function getApplicationTasks(profile) {
       'Later',
       'Pre-Write Secondary Essays',
       'Draft answers to the common prompts (diversity, adversity, service, teamwork, research, and why this school) before the secondaries arrive.',
-      '6 essays you can reuse',
+      'Draft responses',
       ['msarReports', 'amcasDeadlines']
     ),
     task(
@@ -120,7 +113,7 @@ export function getApplicationTasks(profile) {
     ),
   ];
 
-  return tasks.map((item) => ({ ...item, autoComplete: Boolean(AUTO_COMPLETE[item.id]?.(profile)) }));
+  return tasks.map((item) => ({ ...item, autoComplete: Boolean(item.autoComplete) }));
 }
 
 export function isTaskDone(item, taskStatus = {}) {
@@ -134,7 +127,7 @@ export function getNextTasks(profile, count = 3) {
     .slice(0, count);
 }
 
-export function getPlanProgress(profile, taskStatus = {}) {
+export function getPlanProgress(profile, taskStatus = profile.taskStatus) {
   const tasks = getApplicationTasks(profile);
   const completed = tasks.filter((item) => isTaskDone(item, taskStatus)).length;
   return {

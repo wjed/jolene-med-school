@@ -1,42 +1,41 @@
 import { useState } from 'react';
-import { CLASSIFICATION_LABELS } from '../../utils/scoring';
-import { formatOdds } from '../../utils/summary';
+
 import { formatHoursShort, formatMoney, formatMoneyShort } from '../../utils/schoolFacts';
-import { ODDS_ORDER } from '../../utils/odds';
+
 import { makeTicks } from './ticks';
 
-// Her starred schools by yearly cost and drive time, colored by her odds.
-export default function CostDistanceChart({ schools }) {
+// Keep the same cost basis regardless of which schools are selected.
+export default function CostDistanceChart({ schools, years = 1 }) {
   const [activeId, setActiveId] = useState(null);
   const drivable = schools.filter((s) => s.travel && !s.travel.flight && Number.isFinite(s.travel.hours));
-  const withTotal = drivable.filter((s) => s.costs?.total != null);
+
   const withTuition = drivable.filter((s) => s.costs?.tuition != null);
-  const useTotal = withTotal.length >= withTuition.length;
-  const points = (useTotal ? withTotal : withTuition).map((school) => ({
+
+  const points = withTuition.map((school) => ({
     school,
     x: school.travel.hours,
-    y: useTotal ? school.costs.total : school.costs.tuition,
+    y: school.costs.tuition * years,
   }));
 
-  if (points.length < 2) return null;
+  if (points.length < 2) return <p className="section-note">Save two schools with a drive time and tuition to compare costs by distance.</p>;
 
   const xTicks = makeTicks(0, Math.max(...points.map((p) => p.x)));
   const yValues = points.map((p) => p.y);
-  const yTicks = makeTicks(Math.min(...yValues), Math.max(...yValues));
+  const yTicks = makeTicks(0, Math.max(10000, ...yValues));
   const xMax = xTicks[xTicks.length - 1];
   const yMin = yTicks[0];
   const yMax = yTicks[yTicks.length - 1];
   const left = (x) => (x / xMax) * 100;
   const bottom = (y) => ((y - yMin) / (yMax - yMin)) * 100;
-  const present = ODDS_ORDER.filter((id) => points.some((p) => p.school.classification === id));
+  const present = ['MD', 'DO'].filter((id) => points.some((p) => p.school.degree === id));
   const active = points.find((p) => p.school.id === activeId);
   const missing = schools.length - points.length;
-  const costLabel = useTotal ? 'Total Cost per Year' : 'Tuition and Fees per Year';
+  const costLabel = years === 4 ? 'Four-Year Tuition and Fees Estimate' : 'First-Year Tuition and Fees';
 
   function describe(point) {
     const { school } = point;
     const note = school.details?.costNote ? ` ${school.details.costNote}` : '';
-    return `${school.name}: ${formatMoney(point.y)} a year, ${formatHoursShort(point.x)} by car, ${CLASSIFICATION_LABELS[school.classification].toLowerCase()} odds (${formatOdds(school.probability)}).${note}`;
+    return [school.name, school.degree, formatMoney(point.y), school.costs.year + ' rates', formatHoursShort(point.x) + ' by car'].join(' · ') + note;
   }
 
   return (
@@ -53,7 +52,7 @@ export default function CostDistanceChart({ schools }) {
             <button
               key={point.school.id}
               type="button"
-              className={`dot odds-${point.school.classification}${point.school.id === activeId ? ' is-active' : ''}`}
+              className={'dot degree-' + point.school.degree + (point.school.id === activeId ? ' is-active' : '')}
               style={{ left: `${left(point.x)}%`, bottom: `${bottom(point.y)}%` }}
               aria-label={describe(point)}
               onMouseEnter={() => setActiveId(point.school.id)}
@@ -69,9 +68,9 @@ export default function CostDistanceChart({ schools }) {
               aria-hidden="true"
             >
               <strong>{active.school.name}</strong>
-              <span>{formatMoney(active.y)} a year</span>
+              <span>{formatMoney(active.y)} · {active.school.costs.year} rates</span>
               <span>{formatHoursShort(active.x)} by car</span>
-              <span>{CLASSIFICATION_LABELS[active.school.classification]} odds, {formatOdds(active.school.probability)}</span>
+
             </div>
           )}
         </div>
@@ -79,22 +78,22 @@ export default function CostDistanceChart({ schools }) {
           {xTicks.map((tick) => <span key={tick} style={{ left: `${left(tick)}%` }}>{tick} hr</span>)}
         </div>
       </div>
-      <p className="axis-title is-x">Hours by Car from Home</p>
+      <p className="axis-title is-x">Drive Hours from Northern Virginia</p>
       <p className="chart-readout" aria-live="polite">
         {active ? describe(active) : 'Tap or hover over a dot to see which school it is.'}
       </p>
-      <ul className="chart-legend" aria-label="Your odds">
+      <ul className="chart-legend" aria-label="Degree">
         {present.map((id) => (
-          <li key={id} className={`odds-${id}`}>
+          <li key={id} className={'degree-' + id}>
             <span className="swatch" aria-hidden="true" />
-            {CLASSIFICATION_LABELS[id]}
+            {id}
           </li>
         ))}
       </ul>
       <figcaption className="chart-caption">
-        Each dot is a school on your list. Lower is cheaper and further left is closer to home.
-        {useTotal ? ' Costs include tuition, housing, food, and other expenses.' : ' Costs are tuition and fees only.'}
-        {missing > 0 && ` ${missing === 1 ? "1 school on your list isn't" : `${missing} schools on your list aren't`} shown: there's no ${useTotal ? 'total cost' : 'tuition'} figure yet, or you'd need to fly.`}
+        Tuition and fees only. Each dot uses the school’s listed first-year rate{years === 4 ? ' multiplied by four' : ''}.
+
+        {missing > 0 && ' Omitted for missing tuition or no road route · ' + missing + '.'}
       </figcaption>
     </figure>
   );

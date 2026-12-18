@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useState } from 'react';
 import Layout from './components/Layout';
 import { NAV_ITEMS } from './navigation';
 import './index.css';
+import './planner.css';
 
 const Dashboard = lazy(() => import('./components/Dashboard'));
 const SchoolMatcher = lazy(() => import('./components/SchoolMatcher'));
@@ -19,6 +20,7 @@ function tabFromHash() {
 
 export default function App() {
   const [activeTab, setActiveTab] = useState(tabFromHash);
+  const [browseState, setBrowseState] = useState('');
 
   useEffect(() => {
     function onHashChange() {
@@ -34,7 +36,8 @@ export default function App() {
     document.title = activeTab === 'overview' || !label ? SITE_TITLE : `${label} | ${SITE_TITLE}`;
   }, [activeTab]);
 
-  function openTab(id) {
+  function openTab(id, state = '') {
+    if (id === 'schools') setBrowseState(state);
     if (id === activeTab) {
       window.scrollTo({ top: 0 });
       return;
@@ -46,7 +49,7 @@ export default function App() {
     <Layout activeTab={activeTab} onNavigate={openTab}>
       <Suspense fallback={<p className="loading">Loading...</p>}>
         {activeTab === 'overview' && <Dashboard onNavigate={openTab} />}
-        {activeTab === 'schools' && <SchoolMatcher onNavigate={openTab} />}
+        {activeTab === 'schools' && <SchoolMatcher onNavigate={openTab} initialState={browseState} />}
         {activeTab === 'my-list' && <MyList onNavigate={openTab} />}
         {activeTab === 'timeline' && <Timeline />}
         {activeTab === 'profile' && <ProfileEditor />}

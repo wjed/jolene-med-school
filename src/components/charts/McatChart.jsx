@@ -12,31 +12,27 @@ function shortLabel(band, index) {
 }
 
 function rateText(cell) {
-  return `${Math.round(cell[2])}%`;
+  return `${cell[2].toFixed(1)}%`;
 }
 
 // Share of MD applicants accepted somewhere, by MCAT score, for applicants in her GPA range.
-export default function McatChart({ gpa, mcat }) {
+export default function McatChart({ gpa, mcat, scoreLabel }) {
   const [active, setActive] = useState(null);
   const band = gpaBand(Number(gpa));
   const cells = band ? band.cells : ALL_APPLICANTS.cells;
   const group = band ? `a GPA of ${band.label}` : 'any GPA';
   const yours = mcatBandIndex(Number(mcat) || NaN);
-  const firstOverHalf = cells.findIndex((cell) => cell && cell[2] >= 50);
   const shownIndex = active ?? (yours >= 0 ? yours : null);
   const shownCell = shownIndex != null ? cells[shownIndex] : null;
-
-  let takeaway;
-  if (yours >= 0 && cells[yours]) {
-    takeaway = `Your ${mcat} falls in the ${MCAT_BANDS[yours].label} range. ${rateText(cells[yours])} of applicants with ${group} who scored there got in somewhere.`;
-  } else if (firstOverHalf > 0) {
-    const below = cells[firstOverHalf - 1];
-    takeaway = `With ${group}, applicants got in more often than not once they scored ${MCAT_BANDS[firstOverHalf].min} or higher: ${rateText(cells[firstOverHalf])} at ${MCAT_BANDS[firstOverHalf].label}, against ${rateText(below)} at ${MCAT_BANDS[firstOverHalf - 1].label}.`;
-  }
+  const summary = shownCell
+    ? 'MCAT ' + MCAT_BANDS[shownIndex].label + ' · ' + rateText(shownCell) + ' accepted (' + formatNumber(shownCell[0]) + ' of ' + formatNumber(shownCell[1]) + ').'
+    : shownIndex != null ? 'Fewer than 10 applicants in this band. AAMC withholds the rate.'
+    : 'Select a bar for the number of applicants and acceptances.';
 
   return (
     <figure className="chart">
-      <p className="chart-takeaway">{takeaway}</p>
+      <p className="chart-takeaway">Applicants with {group}, fall 2023 through 2025 combined.</p>
+      <p className="chart-readout" aria-live="polite">{summary}</p>
       <div className="col-chart">
         <div className="col-y" aria-hidden="true">
           {TICKS.map((tick) => <span key={tick} style={{ bottom: `${tick}%` }}>{tick}%</span>)}
@@ -58,18 +54,18 @@ export default function McatChart({ gpa, mcat }) {
                 onClick={() => setActive(index)}
               >
                 <span className="col-bar" style={{ height: `${cell[2]}%` }}>
-                  {index === yours && <span className="col-you">You</span>}
+                  {index === yours && <span className="col-you" title={scoreLabel}>{mcat}</span>}
                 </span>
               </button>
             );
           })}
-          {shownCell && (
+          {active != null && shownCell && (
             <div
               className={`chart-tip${shownIndex > 6 ? ' is-left' : ''}${shownIndex < 2 ? ' is-right' : ''}`}
               style={{ left: `${(shownIndex + 0.5) * 10}%`, bottom: `calc(${shownCell[2]}% + 0.75rem)` }}
               aria-hidden="true"
             >
-              <strong>{rateText(shownCell)} got in</strong>
+              <strong>{rateText(shownCell)} accepted</strong>
               <span>MCAT {MCAT_BANDS[shownIndex].label}</span>
               <span>{formatNumber(shownCell[0])} of {formatNumber(shownCell[1])} applicants</span>
             </div>
@@ -80,8 +76,7 @@ export default function McatChart({ gpa, mcat }) {
         </div>
       </div>
       <figcaption className="chart-caption">
-        Share of MD applicants with {group} who were accepted to at least one U.S. MD school, by MCAT score.
-        Applicants for fall 2023, 2024, and 2025, combined. Tap or hover over a bar for the counts.
+        National MD results by MCAT band. Each label marks the start of a band. These groups do not measure personal chances, individual school outcomes or DO admissions.
       </figcaption>
       <details className="chart-table">
         <summary>Show the Numbers as a Table</summary>

@@ -10,11 +10,6 @@ const UNIT_WORDS = {
   awards: ['honor', 'honors'],
 };
 
-// "12%", or "under 1%" for the smallest odds.
-export function formatOdds(probability) {
-  return probability >= 1 ? `${probability.toFixed(0)}%` : 'under 1%';
-}
-
 // "1,300 hours", "2 leadership roles", "1 poster or paper"
 export function formatActivityAmount(category, value) {
   const words = UNIT_WORDS[category.id];

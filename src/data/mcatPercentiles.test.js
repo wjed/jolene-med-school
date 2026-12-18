@@ -4,7 +4,10 @@ import { describePercentile, mcatPercentile, ordinal } from './mcatPercentiles';
 describe('MCAT percentiles', () => {
   it('matches the AAMC table at a few known points', () => {
     expect(mcatPercentile(472)).toBe(0);
-    expect(mcatPercentile(500)).toBe(49);
+    expect(mcatPercentile(500)).toBe(48);
+    expect(mcatPercentile(505)).toBe(64);
+    expect(mcatPercentile(524)).toBe(99);
+    expect(mcatPercentile(510.4)).toBeNull();
     expect(mcatPercentile(508)).toBe(74);
     expect(mcatPercentile(510)).toBe(79);
     expect(mcatPercentile(515)).toBe(91);

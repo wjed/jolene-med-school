@@ -89,7 +89,7 @@ export function getCosts(profile, school, details) {
   };
 }
 
-// Adds cost, travel, and the curated facts to each ranked school.
+// Adds cost, travel, and the curated facts to each school.
 export function withSchoolFacts(schools, profile) {
   return schools.map((school) => {
     const details = getSchoolDetails(school.id);
@@ -115,7 +115,7 @@ export function describeUsNews(details) {
   const primaryCare = details.usNewsPrimaryCare;
   if (!research && !primaryCare) return null;
   const ranked = (value) => value && !/^unranked$/i.test(value);
-  const unrankedNote = "U.S. News only ranks schools that send it their data, and many well-known schools don't, so this says nothing about quality.";
+  const unrankedNote = "U.S. News lists no tier. Participation in its survey varies by school.";
   if (!ranked(research) && !ranked(primaryCare)) return { lines: ['Not ranked'], note: unrankedNote };
   return {
     lines: [
@@ -130,8 +130,7 @@ export function describeUsNews(details) {
 // somewhere else, that share, rounded. Otherwise null.
 export function inStateShare(school, homeState) {
   if (school.inStatePercent == null || school.state === homeState) return null;
-  const share = Math.round(school.inStatePercent);
-  return share >= 90 ? share : null;
+  return school.inStatePercent >= 90 ? Math.round(school.inStatePercent) : null;
 }
 
 // "97% California residents", with a longer version for a tooltip.

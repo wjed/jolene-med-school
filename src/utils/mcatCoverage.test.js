@@ -14,6 +14,14 @@ describe('MCAT coverage', () => {
     expect(publishedMcatSchools(sample)).toHaveLength(3);
   });
 
+  it('defaults the chart to school and AACOM figures for the MCAT specifically', () => {
+    const direct = publishedMcatSchools(MED_SCHOOLS, true);
+    expect(direct).toHaveLength(86);
+    expect(publishedMcatSchools(MED_SCHOOLS)).toHaveLength(206);
+    expect(direct.some((s) => s.id === 98)).toBe(false);
+    expect(direct.some((s) => s.id === 26)).toBe(true);
+  });
+
   it('counts schools with a typical MCAT at or below each score', () => {
     const { scores, series } = mcatCoverage(sample, 504, 516);
     const md = series.find((s) => s.degree === 'MD');

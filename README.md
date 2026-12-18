@@ -1,43 +1,51 @@
-# Jolene's med school plan
+# Jolene's Med School Plan
 
-A planner for Jolene's medical school applications, with five tabs. On a phone they sit in a bar at the bottom of the screen.
+[Open the planner](https://wjed.github.io/jolene-med-school/)
 
-- **Overview**: where she stands, a chart of how often applicants with her GPA got into MD school at each MCAT score (AAMC data), how her odds look across all schools, and what's coming up next.
-- **Schools**: every U.S. MD and DO school with her estimated odds. She can try different MCAT scores, star schools, and open a school to see its cost, drive time from home, and reputation.
-- **My list**: the starred schools side by side, with the balance of reaches and safer schools, a cost-and-distance chart, and what the applications will cost in fees.
-- **Timeline**: every task and official date from now until the first day of medical school, for whichever start year she picks.
-- **Profile**: her grades, MCAT, and experience. The odds and the timeline update from these.
+Compare U.S. MD and DO programs, save a list and track application deadlines. The site runs on GitHub Pages. Changes stay in the current browser.
 
-It's a plain static site with no backend, no login, and no API keys.
+## Using the Planner
 
-**Live site:** https://wjed.github.io/jolene-med-school/
+- **Overview** shows the profile, requirements for saved or in-state programs and national application outcomes. Try an MCAT scenario here, in Schools or in My List. Reset the scenario to use the profile again.
+- **Schools** filters by state, degree, requirements, source, first-year price and driving time. Open a program for its admissions policies, reported class figures, historical counts and sources.
+- **My List** compares saved programs on a map and charts. A four-year estimate multiplies first-year tuition and fees by four. It excludes living costs, inflation, changes in fees and aid. Application fees count shared campus designations once.
+- **Timeline** separates projected application-service dates from school deadlines. Dates you enter apply only to that school and entry year. An invitation may set a shorter deadline. The MCAT calendar pairs each listed 2027 U.S. test date with its scheduled score release.
+- **Profile** stores grades, activities and the type of MCAT score. The AMCAS science GPA requires confirmation. AACOMAS has a separate science field because it classifies math differently.
 
-## Where the data lives
+## Reading the Numbers
 
-What Jolene enters is saved in her browser (localStorage) and never sent anywhere.
+Class averages and medians describe earlier groups. The planner checks only the documented minimums, residency rules and pathways it lists. A missing rule means the planner cannot verify it. Meeting a cutoff does not guarantee an interview or offer.
 
-- To back up or move to another device, use **Export** on the Profile tab to download a JSON file, then **Import** it on the other device.
-- Clearing browser data or switching browsers starts over from the default profile, so export now and then.
+The planner does not calculate personal acceptance probabilities. Individual application outcomes would be needed to validate such predictions. [AAMC FACTS Table A-23](https://www.aamc.org/data-reports/students-residents/data/facts-applicants-and-matriculants) describes applicants accepted by **at least one U.S. MD program** across the 2023 through 2025 entering classes. It excludes DO admissions. Schoolwide offer rates appear only with a school-reported rate or offer count and matching application count. Enrollment and interview counts stay separate.
 
-School data is in `src/data/medSchools.js` (admissions numbers) and `src/data/schoolDetails.js` (cost, drive time, and reputation), and each school names its source. The national MCAT and GPA grid is in `src/data/aamcGrid.js`, and application dates and fees are in `src/data/cycle.js`. The odds come from a simple model in `src/utils/scoring.js`. They're estimates, so check each school in MSAR or Choose DO before applying.
+The December 2026 catalog has 223 entries. Of these, 84 have both GPA and MCAT from a school or AACOM, 122 use a third party for at least one figure, and 17 lack a comparable pair. Three mixed-source entries identify the source for each metric. The MCAT chart defaults to 86 school or AACOM values. The additional two schools report their own MCAT but rely on third-party GPA data.
 
-## Run it locally
+## Maintaining the Data
 
-```bash
-npm install
+- [Class figures](src/data/medSchools.js) and [admissions policies](src/data/admissionRules.js) link to original sources, including [AAMC public reports](https://students-residents.aamc.org/medical-school-admission-requirements/medical-school-admission-requirements-reports-applicants-and-advisors) and [AACOM](https://www.aacom.org/become-a-doctor/prepare-for-medical-school/us-colleges-of-osteopathic-medicine). Keep program IDs stable so saved lists survive updates.
+- [Tuition, location and training](src/data/schoolDetails.js) include the source and year when available. Drive times start in Northern Virginia. The map uses local [US Atlas](https://github.com/topojson/us-atlas) state outlines under the [ISC license](public/us-atlas-LICENSE.txt).
+- [School deadlines](src/data/deadlines.js), [service dates and fees](src/data/cycle.js), [MCAT dates](src/data/mcatDates.js) and [percentiles](src/data/mcatPercentiles.js) are dated snapshots. Check school pages and service directories each cycle. Preserve conflicting dates and mark the earlier planning date. Do not copy a deadline into another year without an exact-year source.
+- [National outcomes](src/data/aamcGrid.js) preserve the AAMC numerator, denominator and published percentage. Suppressed cells stay empty.
+- The [tests](src/utils/admissions.test.js) cover documented policy boundaries and missing inputs. The [calendar tests](src/utils/applications.test.js) cover entry years, conflicting dates and fee calculations.
+
+## Saving and Moving Data
+
+The starting profile and school data are public. Edits, lists and tasks are saved locally under `jolene-predictor-v2`. Use **Profile > Export** to create a private JSON backup before clearing browser data or moving devices. Import it on the destination browser. A comparison scenario stays on the original device. Keep personal exports out of this public repository.
+
+## Development
+
+```sh
+npm ci
 npm run dev
 ```
 
-Then open http://localhost:5173.
+Run the checks before publishing.
 
-## Publishing changes
-
-Push to `main`. The GitHub Action in `.github/workflows/deploy.yml` runs the tests, builds the site, and publishes it to GitHub Pages, usually in about a minute. You can watch it in the repo's **Actions** tab.
-
-## Checks
-
-```bash
+```sh
 npm run lint
 npm test
 npm run build
+npm run preview
 ```
+
+The development server uses the root path. The production preview uses `/jolene-med-school/`. Pushes to `main` run the [Pages workflow](.github/workflows/deploy.yml), which tests, builds and publishes the site.

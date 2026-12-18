@@ -14,7 +14,7 @@ export default function Layout({ activeTab, onNavigate, children }) {
 
   return (
     <>
-      <a className="skip-link" href="#main">Skip to Content</a>
+      <a className="skip-link" href="#main" onClick={(e) => { e.preventDefault(); document.getElementById('main')?.focus(); }}>Skip to Content</a>
       <header className="site-header">
         <div className="site-header-inner">
           <button type="button" className="brand" onClick={() => onNavigate('overview')}>
@@ -55,8 +55,7 @@ export default function Layout({ activeTab, onNavigate, children }) {
 
       <footer className="site-footer">
         <p>
-          The odds here come from a simple model and are only estimates. Check every school in MSAR or Choose DO, and on its
-          own website, before you apply.
+          The comparisons cover selected requirements and historical class data. Confirm the current rules with each admissions office before applying.
         </p>
         <p>
           National numbers from <ExternalLink href={DATA_SOURCES.aamcFacts2025.url}>AAMC FACTS</ExternalLink>. What you enter

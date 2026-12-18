@@ -6,6 +6,14 @@ export const DATA_SOURCES = {
     url: 'https://www.aamc.org/data-reports/students-residents/data/facts-applicants-and-matriculants',
     note: 'National MD applicant, matriculant, GPA, MCAT, residence, and demographic tables.',
   },
+  amcasGpa: {
+    id: 'amcasGpa', label: 'AMCAS Course Categories', publisher: 'AAMC',
+    url: 'https://students-residents.aamc.org/applying-medical-school-amcas/publication-chapters/course-classification-guide',
+  },
+  aacomasGpa: {
+    id: 'aacomasGpa', label: 'AACOMAS GPA Calculation', publisher: 'Liaison',
+    url: 'https://help.liaisonedu.com/AACOMAS_Applicant_Help_Center/Submitting_and_Monitoring_Your_AACOMAS_Application/Verification_and_GPA_Calculations_for_AACOMAS/3_Calculating_Your_GPAs',
+  },
   aamcGrid: {
     id: 'aamcGrid',
     label: 'AAMC FACTS Table A-23',
@@ -40,6 +48,34 @@ export const DATA_SOURCES = {
     publisher: 'AAMC',
     url: 'https://students-residents.aamc.org/applying-medical-school-amcas/application-and-acceptance-protocols-admission-officers',
     note: 'Regular MD acceptances go out on or after October 15.',
+  },
+  mcatCalendar: {
+    id: 'mcatCalendar', label: '2027 MCAT dates', publisher: 'AAMC',
+    url: 'https://students-residents.aamc.org/register-mcat-exam/us-mcat-calendar-scheduling-deadlines-and-score-release-dates-0',
+  },
+  mcatRegistration: {
+    id: 'mcatRegistration', label: 'MCAT registration', publisher: 'AAMC',
+    url: 'https://students-residents.aamc.org/register-mcat-exam/2027-mcat-registration-opening',
+  },
+  aacomasInstructions: {
+    id: 'aacomasInstructions', label: 'AACOMAS Application Instructions', publisher: 'AACOM',
+    url: 'https://www.aacom.org/become-a-doctor/apply-to-medical-school/application-instructions',
+  },
+  aacomasDates: {
+    id: 'aacomasDates', label: 'AACOMAS dates', publisher: 'AACOM',
+    url: 'https://www.aacom.org/become-a-doctor/apply-to-medical-school',
+  },
+  tmdsasDates: {
+    id: 'tmdsasDates', label: 'TMDSAS dates', publisher: 'TMDSAS',
+    url: 'https://www.tmdsas.com/apply-now/deadlines.html',
+  },
+  tmdsasFees: {
+    id: 'tmdsasFees', label: 'Texas fees', publisher: 'TMDSAS',
+    url: 'https://www.tmdsas.com/application-guide/app-certification.html',
+  },
+  vcomFees: {
+    id: 'vcomFees', label: 'VCOM campuses', publisher: 'VCOM',
+    url: 'https://www.vcom.edu/admissions/applying',
   },
   mcatScores: {
     id: 'mcatScores',
@@ -80,8 +116,8 @@ export const DATA_SOURCES = {
     id: 'mcatPercentiles',
     label: 'MCAT percentile ranks',
     publisher: 'AAMC',
-    url: 'https://www.aamc.org/services/mcat-admissions-officers/resources/percentile-ranks',
-    note: 'Current MCAT total and section score percentiles, updated annually by AAMC.',
+    url: 'https://students-residents.aamc.org/media/19701/download',
+    note: 'AAMC MCAT percentiles in effect May 1, 2026 through April 30, 2027.',
   },
   msarReports: {
     id: 'msarReports',

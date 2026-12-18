@@ -1,54 +1,71 @@
 import { useState } from 'react';
 import { MED_SCHOOLS } from '../../data/medSchools';
-import { mcatCoverage, mcatRange, steepestStretch } from '../../utils/mcatCoverage';
+import { mcatCoverage, mcatRange, publishedMcatSchools, steepestStretch } from '../../utils/mcatCoverage';
 import { makeTicks } from './ticks';
 
-const { low: LOW, high: HIGH } = mcatRange(MED_SCHOOLS);
-const { scores: SCORES, series: SERIES } = mcatCoverage(MED_SCHOOLS, LOW, HIGH);
-const Y_TICKS = makeTicks(0, Math.max(...SERIES.map((s) => s.total)), 4);
-const Y_MAX = Y_TICKS[Y_TICKS.length - 1];
-const X_TICKS = SCORES.filter((score) => score % 5 === 0);
-const MD = SERIES.find((s) => s.degree === 'MD');
-const DO = SERIES.find((s) => s.degree === 'DO');
-const PLACEHOLDERS = MED_SCHOOLS.filter((s) => s.sourceType === 'estimate').length;
-const THIRD_PARTY_MD = MED_SCHOOLS.filter((s) => s.degree === 'MD' && s.sourceType === 'aggregator').length;
-const MIDDLE = Math.round((LOW + HIGH) / 2);
+const REPORTED = publishedMcatSchools(MED_SCHOOLS);
+const DIRECT = publishedMcatSchools(MED_SCHOOLS, true);
+const MISSING = MED_SCHOOLS.length - REPORTED.length;
+const THIRD_PARTY = REPORTED.length - DIRECT.length;
 
-const left = (score) => ((Math.min(HIGH, Math.max(LOW, score)) - LOW) / (HIGH - LOW)) * 100;
-const bottom = (count) => (count / Y_MAX) * 100;
-const round = (value) => Math.round(value * 100) / 100;
-
-// A step line in a 100 x 100 box: each count holds until the next score.
-function stepPath(counts) {
-  return counts.map((count, i) => {
-    const x = round(left(SCORES[i]));
-    const y = round(100 - bottom(count));
-    return i === 0 ? `M${x} ${y}` : `H${x} V${y}`;
-  }).join(' ');
-}
-
-const PATHS = Object.fromEntries(SERIES.map((s) => [s.degree, stepPath(s.counts)]));
-
-function countAt(series, score) {
-  if (score < LOW) return 0;
-  if (score > HIGH) return series.total;
-  return series.counts[score - LOW];
-}
-
-function describe(score) {
-  return `At ${score}: ${countAt(MD, score)} of ${MD.total} MD schools and ${countAt(DO, score)} of ${DO.total} DO schools have a typical MCAT at or below ${score}.`;
-}
-
-// How many schools have a typical entering MCAT at or below each score, MD and DO.
 export default function SchoolsByMcatChart({ mcat }) {
+  const [includeThirdParty, setIncludeThirdParty] = useState(false);
+  const schools = includeThirdParty ? REPORTED : DIRECT;
+  const { low, high } = mcatRange(schools);
+  return (
+    <>
+      <label className="check coverage-toggle">
+        <input type="checkbox" checked={includeThirdParty} onChange={(e) => setIncludeThirdParty(e.target.checked)} />
+        Include {THIRD_PARTY} Third-Party MCAT Figures
+      </label>
+      <CoveragePlot key={String(includeThirdParty) + '-' + mcat} schools={schools} mcat={mcat}
+        low={Math.min(low, mcat ?? low)} high={Math.max(high, mcat ?? high)} />
+    </>
+  );
+}
+
+// Include the selected score even if it falls outside every class in the data.
+function CoveragePlot({ schools, mcat, low: LOW, high: HIGH }) {
   const [active, setActive] = useState(null);
-  const yours = Number(mcat) || null;
+  const yours = mcat;
+  const { scores: SCORES, series: SERIES } = mcatCoverage(schools, LOW, HIGH);
+  const Y_TICKS = makeTicks(0, Math.max(...SERIES.map((s) => s.total)), 4);
+  const Y_MAX = Y_TICKS[Y_TICKS.length - 1];
+  const X_TICKS = SCORES.filter((score) => score % (HIGH - LOW > 34 ? 10 : 5) === 0);
+  const MD = SERIES.find((s) => s.degree === 'MD');
+  const DO = SERIES.find((s) => s.degree === 'DO');
+  const MIDDLE = Math.round((LOW + HIGH) / 2);
+
+  const left = (score) => ((Math.min(HIGH, Math.max(LOW, score)) - LOW) / (HIGH - LOW)) * 100;
+  const bottom = (count) => (count / Y_MAX) * 100;
+  const round = (value) => Math.round(value * 100) / 100;
+
+  // A step line in a 100 x 100 box: each count holds until the next score.
+  function stepPath(counts) {
+    return counts.map((count, i) => {
+      const x = round(left(SCORES[i]));
+      const y = round(100 - bottom(count));
+      return i === 0 ? `M${x} ${y}` : `H${x} V${y}`;
+    }).join(' ');
+  }
+
+  const PATHS = Object.fromEntries(SERIES.map((s) => [s.degree, stepPath(s.counts)]));
+
+  function countAt(series, score) {
+    if (score < LOW) return 0;
+    if (score > HIGH) return series.total;
+    return series.counts[score - LOW];
+  }
+
+  function describe(score) {
+    return `At ${score}, ${countAt(MD, score)} of ${MD.total} MD schools and ${countAt(DO, score)} of ${DO.total} DO schools have a typical MCAT at or below ${score}.`;
+  }
   const base = yours ?? MIDDLE;
   const shown = active ?? yours;
 
   let takeaway;
   if (yours) {
-    takeaway = `Your ${yours} is at or above the typical MCAT at ${countAt(MD, yours)} of ${MD.total} MD schools and ${countAt(DO, yours)} of ${DO.total} DO schools.`;
+    takeaway = `A ${yours} is at or above the typical MCAT at ${countAt(MD, yours)} of ${MD.total} MD schools and ${countAt(DO, yours)} of ${DO.total} DO schools.`;
   } else {
     const stretch = steepestStretch(SCORES, MD.counts);
     takeaway = `From ${stretch.from} to ${stretch.to}, the number of MD schools with a typical MCAT at or below the score goes from ${stretch.fromCount} to ${stretch.toCount} of ${MD.total}.`;
@@ -105,7 +122,7 @@ export default function SchoolsByMcatChart({ mcat }) {
           </svg>
           {yours && (
             <span className="ref-line" style={{ left: `${left(yours)}%` }} aria-hidden="true">
-              <span className="ref-label">You: {yours}</span>
+              <span className="ref-label" style={{ transform: yours < 480 ? "none" : yours > 520 ? "translateX(-100%)" : undefined }}>MCAT {yours}</span>
             </span>
           )}
           {shown != null && SERIES.map((s) => (
@@ -151,11 +168,8 @@ export default function SchoolsByMcatChart({ mcat }) {
         {active != null ? describe(active) : 'Tap or hover over the chart to read any score.'}
       </p>
       <figcaption className="chart-caption">
-        Each line counts the schools whose entering class has a typical MCAT (median or average) at or below each score:
-        {` ${MD.total} MD and ${DO.total} DO schools.`}
-        {PLACEHOLDERS > 0 && ` It leaves out ${PLACEHOLDERS} ${PLACEHOLDERS === 1 ? 'school that hasn\'t' : 'schools that haven\'t'} published one.`}
-        {THIRD_PARTY_MD > 0 && ` ${THIRD_PARTY_MD} of the MD numbers come from a third-party table, because most schools don't publish their own.`}
-        {' '}Each school's source is on the Schools tab.
+        {schools === DIRECT ? 'School and AACOM data only.' : 'Includes third-party figures with unconfirmed reporting years.'}
+        {' '}Cohorts vary. Class figures do not establish eligibility. {MISSING} schools lack a comparable MCAT.
       </figcaption>
       <details className="chart-table">
         <summary>Show the Numbers as a Table</summary>
